@@ -53,6 +53,14 @@
       "problemMatcher": []
     },
     {
+      "label": "Lab multi-pays : interface web (http://127.0.0.1:8765)",
+      "type": "shell",
+      "command": "python scripts/run_multinational_ui.py",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe scripts\\run_multinational_ui.py" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
       "label": "Lab multi-pays : question libre",
       "type": "shell",
       "command": "python scripts/demo_multinational.py --user ${input:userId} --question \"${input:question}\"",

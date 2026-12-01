@@ -8,6 +8,31 @@ Documents associés :
 - [Note de cadrage](note-de-cadrage.md) : pourquoi, pour qui, périmètre, livrables, risques.
 - [Besoins métier](besoins-metier.md) : personas, user stories, règles d'accès, critères d'acceptation.
 
+## Interface web
+
+Interface « Maison » (charte champagne) pour la démonstration :
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_multinational_ui.py
+# avec le moteur PostgreSQL (migrations 0001-0004 + lab chargé) :
+.\.venv\Scripts\python.exe scripts\run_multinational_ui.py --dsn "postgresql://..."
+```
+
+Puis ouvrir http://127.0.0.1:8765 (tâche VS Code « Lab multi-pays : interface web »).
+
+- Profil suisse mis en avant, 7 profils d'autres pays, 5 profils de contrôle
+  (KAM, stagiaire, consultant externe, direction de zone, direction groupe).
+- Saisie libre de la demande, ou questions suggérées.
+- Résultat : ✅ accès autorisé / 🔒 accès refusé / 🧭 précision requise / 🔎 preuves insuffisantes,
+  ⏱️ temps de réponse (serveur et aller-retour), ⚖️ document faisant foi, 📅 date d'effet,
+  🏷️ version, 🔐 classification et habilitation requise, 🛡️ refus RBAC/ABAC, 🧾 contexte transmis au LLM,
+  ⚠️ versions écartées.
+- « Comparer les accès » : la même demande posée aux 13 profils affichés.
+- Bascule moteur local / PostgreSQL.
+
+Les identités sont choisies dans l'interface : c'est une **simulation**, pas une
+authentification. L'interface ne décide de rien ; elle relaie le moteur.
+
 ## Objectif
 
 Montrer, en 5 minutes, qu'un assistant documentaire d'entreprise peut répondre
@@ -147,14 +172,28 @@ La démo affiche quatre blocs :
 | `scripts/multinational_lab.py sql` | produit `.local/multinational/load.sql` |
 | `scripts/multinational_lab.py sql --apply <DSN>` | charge le lab dans PostgreSQL (idempotent, aucune suppression) |
 
-Chemin SQL : appliquer `database/migrations/0001` à `0003`, puis charger le lab.
-La fonction `search_authorized_chunks_in_scope(query, groups, countries, embedding, limit)`
-applique l'ACL, puis le périmètre pays, puis le ranking hybride.
+Chemin SQL : appliquer `database/migrations/0001` à `0004`, puis charger le lab.
+
+- `search_governed_chunks(query, groups, roles, clearance, countries, embedding, limit)` :
+  ACL → RBAC → ABAC (`document_access_decision`), puis périmètre pays, puis ranking hybride.
+- `governed_access_summary(groups, roles, clearance, countries)` : décisions agrégées
+  (refus vs absence de source, trace d'audit), sans contenu.
+- Les fonctions ACL seules (`search_authorized_chunks`, `search_authorized_chunks_in_scope`)
+  sont **fail closed** : elles n'exposent plus aucun document portant une exigence RBAC/ABAC.
+- Le rechargement réaligne les exigences d'accès par un UPDATE ciblé, tracé dans `audit_events`.
+- `SqlGovernedIndex` (Python) expose le même contrat que le moteur local ; parité testée
+  sur les 59 profils.
 
 ## Ce qui est vérifié
 
-- 30 tests dédiés (`tests/test_multinational_lab.py`), dont un test d'intégration
-  PostgreSQL 16 + pgvector exécuté en CI (`postgres-integration`).
+- 35 tests sur le moteur et le SQL (`tests/test_multinational_lab.py`), dont 2 tests
+  d'intégration PostgreSQL 16 + pgvector exécutés en CI (`postgres-integration`) ;
+  8 tests sur l'API web (`tests/test_multinational_web.py`).
+- Parité moteur local / PostgreSQL : même décision et même document en tête pour
+  les 59 profils sur 4 questions types.
+- Aucune politique contradictoire en vigueur : une seule version active par type,
+  BU et pays (le test de parité a révélé deux notes de conformité espagnoles
+  actives en même temps ; le générateur chaîne désormais les versions).
 - Pour les 59 profils et 7 questions types, aucun document refusé par
   ACL, RBAC ou ABAC n'apparaît dans le contexte transmis au LLM.
 - Ordre des refus vérifié : `ACL_NO_MATCH`, puis `RBAC_ROLE_MISSING`, puis
@@ -163,10 +202,12 @@ applique l'ACL, puis le périmètre pays, puis le ranking hybride.
 
 ## Limites à annoncer
 
-- **RBAC/ABAC appliqués sur le moteur local uniquement.** La fonction SQL
-  `search_authorized_chunks_in_scope` n'applique que l'ACL ; les exigences de
-  rôle et d'habilitation sont seulement exportées dans `metadata` pour trace.
-  Un appel SQL direct par un stagiaire Wholesale renverrait les avenants.
+- La base ne connaît pas l'identité de l'appelant : groupes, rôles et habilitation
+  sont **passés en paramètres** par l'application. En cible, ils viendraient du jeton
+  Entra ID, et l'accès direct aux tables serait fermé (rôles PostgreSQL, ou
+  Row-Level Security) pour forcer le passage par les fonctions gouvernées.
+- Les questions des utilisateurs ne sont pas encore journalisées dans `audit_events`
+  (seuls les réalignements d'exigences d'accès le sont).
 - ABAC limité à **un attribut** (habilitation). Le type de contrat
   (`employment_type`) est porté par le profil mais n'est pas une règle.
 - Identités **simulées** : en cible, groupes, rôles et habilitations viendraient
