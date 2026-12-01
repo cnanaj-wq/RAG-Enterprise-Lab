@@ -13,3 +13,9 @@ groups:
   dynamic_patterns:
     - RAG_CLIENT_{CLIENT_CODE}
     - RAG_PROJECT_{PROJECT_CODE}
+  # Lab multi-pays (Maison Nova, données fictives) — voir docs/multinational/README.md
+  multinational:
+    - RAG_GROUP_COMMERCIAL_DIRECTION
+    - RAG_ZONE_{ZONE}_MANAGEMENT        # EMEA, AMERICAS, APAC
+    - RAG_COUNTRY_{COUNTRY_CODE}        # 14 pays, ISO 3166-1 alpha-2
+    - RAG_COUNTRY_{COUNTRY_CODE}_{BU}   # RETAIL, WHOLESALE, ECOMMERCE, TRAVEL_RETAIL
