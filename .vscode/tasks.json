@@ -1,0 +1,79 @@
+{
+  "version": "2.0.0",
+  "options": { "env": { "PYTHONIOENCODING": "utf-8" } },
+  "tasks": [
+    {
+      "label": "Qualité : pytest + ruff + mypy",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Tests (pytest)", "Lint (ruff)", "Types (mypy)"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tests (pytest)",
+      "type": "shell",
+      "command": "python -m pytest -q",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe -m pytest -q" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Lint (ruff)",
+      "type": "shell",
+      "command": "python -m ruff check .",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe -m ruff check ." },
+      "problemMatcher": []
+    },
+    {
+      "label": "Types (mypy)",
+      "type": "shell",
+      "command": "python -m mypy src --ignore-missing-imports",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe -m mypy src --ignore-missing-imports" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Lab multi-pays : régénérer le seed",
+      "type": "shell",
+      "command": "python scripts/multinational_lab.py seed",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe scripts\\multinational_lab.py seed" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Lab multi-pays : générer les PDF",
+      "type": "shell",
+      "command": "python scripts/multinational_lab.py pdf",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe scripts\\multinational_lab.py pdf" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Lab multi-pays : démo",
+      "type": "shell",
+      "command": "python scripts/demo_multinational.py --from-pdf",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe scripts\\demo_multinational.py --from-pdf" },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Lab multi-pays : question libre",
+      "type": "shell",
+      "command": "python scripts/demo_multinational.py --user ${input:userId} --question \"${input:question}\"",
+      "windows": { "command": ".\\.venv\\Scripts\\python.exe scripts\\demo_multinational.py --user ${input:userId} --question \"${input:question}\"" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "userId",
+      "type": "pickString",
+      "description": "Profil",
+      "options": ["NV-FR-RETAIL", "NV-FR-WHOLESALE", "NV-CH-RETAIL", "NV-JP-RETAIL",
+                  "NV-US-ECOMMERCE", "NV-ZONE-EMEA", "NV-ZONE-APAC", "NV-GROUP-DIRECTION"],
+      "default": "NV-FR-RETAIL"
+    },
+    {
+      "id": "question",
+      "type": "promptString",
+      "description": "Question",
+      "default": "Quelle est la remise maximale autorisée pour un client VIP ?"
+    }
+  ]
+}

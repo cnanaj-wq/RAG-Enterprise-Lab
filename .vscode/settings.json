@@ -1,0 +1,24 @@
+{
+  // Interpréteur du projet : venv local créé par scripts/bootstrap.ps1
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.terminal.activateEnvironment": true,
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["tests", "-q"],
+  "python.analysis.extraPaths": ["src"],
+  "mypy-type-checker.args": ["--ignore-missing-imports"],
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.rulers": [100]
+  },
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.mypy_cache": true,
+    "**/.ruff_cache": true
+  },
+  // Les PDF générés restent locaux (.local/ est ignoré par Git)
+  "search.exclude": { ".local/**": true, ".venv/**": true }
+}

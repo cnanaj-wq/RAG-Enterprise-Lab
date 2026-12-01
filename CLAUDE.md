@@ -15,6 +15,7 @@ Construire et maintenir un système capable de :
 - Phase 2 — dataset documentaire synthétique : terminée
 - Phase 3 — Cloudflare R2 + Docling sur Google Cloud Run : validée
 - Phase 4 — PostgreSQL + pgvector + recherche hybride + autorité documentaire + Claude + LLM-as-a-Judge : démo fonctionnelle
+- Lab multi-pays — 14 pays, 4 BU, ACL pays/BU, PDF synthétiques : prototype de démonstration (`docs/multinational/README.md`)
 
 Le catalogue modélise **5 000 ressources documentaires**. La démo interactive utilise un sous-ensemble contrôlé réellement chargé, chunké et indexé.
 
@@ -163,6 +164,20 @@ Scénario de référence :
 - conflit documentaire : détecté
 - réponse : sourcée
 - Judge : PASS sur la démo validée
+
+## Démo multi-pays
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\demo_multinational.py --from-pdf
+```
+
+- Maison fictive « Maison Nova », 14 pays, 165 documents, 57 profils (`data/seed/multinational/`).
+- Volumes FR 22, CH 7, DE 17, IT 11, BE 5 ; autres pays aléatoires reproductibles (graine 2026).
+- Groupes : `RAG_COUNTRY_{PAYS}`, `RAG_COUNTRY_{PAYS}_{BU}`, `RAG_ZONE_{ZONE}_MANAGEMENT`, `RAG_GROUP_COMMERCIAL_DIRECTION`.
+- Chemin : ACL -> périmètre pays -> ranking -> autorité. ACL uniquement, pas de RBAC/ABAC branché.
+- Les PDF sont générés dans `.local/` (ignoré par Git) ; ne jamais les versionner.
+- Après modification du générateur : `python scripts/multinational_lab.py seed` puis tests.
+- SQL : migration `0003_multinational_scope.sql`, fonction `search_authorized_chunks_in_scope`.
 
 ## Shortcuts
 

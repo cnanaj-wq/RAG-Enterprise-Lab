@@ -8,6 +8,7 @@ search provides lexical retrieval.
 
 1. `database/migrations/0001_phase4_core.sql`
 2. `database/migrations/0002_phase4_hybrid_search.sql`
+3. `database/migrations/0003_multinational_scope.sql` (multi-country lab: `country_code` / `business_unit` columns and `search_authorized_chunks_in_scope`, ACL first, then country scope, then ranking)
 
 The migrations are intentionally plain SQL: they remain inspectable, portable
 and executable without introducing a migration framework before it is needed.
