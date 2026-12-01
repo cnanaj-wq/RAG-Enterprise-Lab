@@ -125,7 +125,7 @@ def test_context_never_contains_unauthorized_documents(dataset, index):
         for question in questions:
             answer = index.ask(user, question)
             for doc in answer.sources:
-                assert set(doc.allowed_groups) & set(user.groups), (user.user_id, question)
+                assert index.access_decision(user, doc).allowed, (user.user_id, question)
 
 
 def test_foreign_country_question_is_refused_with_standard_message(dataset, index):
@@ -154,6 +154,89 @@ def test_confidential_amendment_restricted_to_wholesale(dataset, index):
     wholesale = index.ask(dataset.user("NV-FR-WHOLESALE"), MARGIN)
     assert wholesale.outcome is Outcome.ANSWERED
     assert wholesale.sources[0].document_type is DocType.AVENANT_CONTRAT_DISTRIBUTION
+
+
+# --- RBAC / ABAC --------------------------------------------------------------
+
+
+def test_contract_documents_carry_rbac_and_abac_requirements(dataset):
+    from rag_enterprise_lab.domain.organization import Clearance
+
+    contractual = {DocType.AVENANT_CONTRAT_DISTRIBUTION, DocType.ACCORD_CONCESSION}
+    for doc in dataset.documents:
+        if doc.document_type in contractual:
+            assert "KEY_ACCOUNT_MANAGER" in doc.required_roles
+            assert "INTERN" not in doc.required_roles
+            assert doc.minimum_clearance is Clearance.ELEVATED
+        else:
+            assert doc.required_roles == [] and doc.minimum_clearance is None
+
+
+def test_rbac_denies_intern_with_same_groups(dataset, index):
+    kam, intern = dataset.user("NV-FR-WHOLESALE"), dataset.user("NV-FR-WHOLESALE-INTERN")
+    assert intern.groups == kam.groups
+    answer = index.ask(intern, MARGIN)
+    assert answer.outcome is Outcome.RESTRICTED
+    assert answer.message == RESTRICTED_MESSAGE
+    assert answer.context_document_ids == []
+    assert answer.denied_after_acl.get("RBAC_ROLE_MISSING", 0) > 0
+
+
+def test_abac_denies_external_kam_without_clearance(dataset, index):
+    kam, ext = dataset.user("NV-FR-WHOLESALE"), dataset.user("NV-FR-WHOLESALE-EXTERNAL")
+    assert ext.groups == kam.groups and ext.roles == kam.roles
+    answer = index.ask(ext, MARGIN)
+    assert answer.outcome is Outcome.RESTRICTED
+    assert answer.context_document_ids == []
+    assert answer.denied_after_acl.get("ABAC_CLEARANCE_INSUFFICIENT", 0) > 0
+
+
+def test_rbac_abac_only_restrict_contract_documents(dataset, index):
+    """Le stagiaire garde l'accès aux documents régis par l'ACL seule."""
+    answer = index.ask(dataset.user("NV-FR-WHOLESALE-INTERN"), VIP)
+    assert answer.outcome is Outcome.ANSWERED
+    assert answer.sources[0].document_type is DocType.POLITIQUE_COMMERCIALE
+
+
+def test_country_manager_reads_contracts(dataset, index):
+    answer = index.ask(dataset.user("NV-FR-MANAGER"), MARGIN)
+    assert answer.outcome is Outcome.ANSWERED
+    assert answer.sources[0].document_type is DocType.AVENANT_CONTRAT_DISTRIBUTION
+
+
+def test_decision_order_is_acl_then_rbac_then_abac(dataset, index):
+    intern = dataset.user("NV-FR-WHOLESALE-INTERN")
+    avenant = next(d for d in dataset.documents_for_country("FR")
+                   if d.document_type is DocType.AVENANT_CONTRAT_DISTRIBUTION)
+    swiss = next(d for d in dataset.documents_for_country("CH")
+                 if d.document_type is DocType.AVENANT_CONTRAT_DISTRIBUTION)
+    assert index.access_decision(intern, swiss).reason == "ACL_NO_MATCH"
+    assert index.access_decision(intern, avenant).reason == "RBAC_ROLE_MISSING"
+    ext = dataset.user("NV-FR-WHOLESALE-EXTERNAL")
+    assert index.access_decision(ext, avenant).reason == "ABAC_CLEARANCE_INSUFFICIENT"
+    kam = dataset.user("NV-FR-WHOLESALE")
+    assert index.access_decision(kam, avenant).reason == "ACL_RBAC_ABAC_MATCH"
+
+
+_MATRIX_USERS = ("NV-FR-RETAIL", "NV-FR-WHOLESALE", "NV-FR-WHOLESALE-INTERN",
+                 "NV-FR-WHOLESALE-EXTERNAL", "NV-FR-MANAGER", "NV-ZONE-EMEA", "NV-ZONE-APAC")
+# Reflet exact de la matrice de docs/multinational/besoins-metier.md (§ 5).
+_MATRIX = {
+    "MN-FR-0002": ("OK", "OK", "OK", "OK", "OK", "OK", "ACL"),
+    "MN-FR-0006": ("OK", "ACL", "ACL", "ACL", "OK", "OK", "ACL"),
+    "MN-FR-0003": ("ACL", "OK", "RBAC", "ABAC", "OK", "OK", "ACL"),
+    "MN-CH-0001": ("ACL", "ACL", "ACL", "ACL", "ACL", "OK", "ACL"),
+    "MN-GRP-0002": ("OK", "OK", "OK", "OK", "OK", "OK", "OK"),
+}
+
+
+def test_documented_access_matrix_matches_engine(dataset, index):
+    docs = {d.document_id: d for d in dataset.documents}
+    for doc_id, expected in _MATRIX.items():
+        for user_id, want in zip(_MATRIX_USERS, expected, strict=True):
+            decision = index.access_decision(dataset.user(user_id), docs[doc_id])
+            got = "OK" if decision.allowed else decision.reason.split("_")[0]
+            assert got == want, (doc_id, user_id, decision.reason)
 
 
 def test_superseded_policy_is_discarded(dataset, index):
@@ -223,7 +306,7 @@ def test_claude_prompt_contains_only_authorized_sources(dataset, index):
     prompt = client.calls[0]["messages"][0]["content"]
     for doc in dataset.documents:
         if doc.document_id in prompt:
-            assert set(doc.allowed_groups) & set(user.groups)
+            assert index.access_decision(user, doc).allowed
 
 
 def test_claude_is_never_called_on_restricted_answer(dataset, index):

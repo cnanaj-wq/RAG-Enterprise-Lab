@@ -2,8 +2,11 @@
 
 Ordre imposé par l'invariant de sécurité :
 
-    Identity -> Authorization (ACL) -> Candidate filtering (périmètre pays)
-    -> Ranking (BM25) -> Authority resolution -> Réponse / LLM
+    Identity -> Authorization (ACL -> RBAC -> ABAC) -> Candidate filtering
+    (périmètre pays) -> Ranking (BM25) -> Authority resolution -> Réponse / LLM
+
+L'autorisation réutilise le moteur commun ``security.authorization.decide`` :
+mêmes règles, même ordre, deny-by-default.
 
 Les documents non autorisés sont exclus AVANT le calcul des scores : ils
 n'influencent ni le classement, ni les statistiques, ni le contexte transmis
@@ -28,7 +31,9 @@ from rag_enterprise_lab.multinational.generator import (
     LabDocument,
     LabUser,
 )
-from rag_enterprise_lab.security.acl import RESTRICTED_MESSAGE, authorize_groups
+from rag_enterprise_lab.domain.models import AccessDecision
+from rag_enterprise_lab.security.acl import RESTRICTED_MESSAGE
+from rag_enterprise_lab.security.authorization import Resource, decide
 
 INSUFFICIENT_EVIDENCE_MESSAGE = (
     "Preuves insuffisantes : aucune source autorisée ne permet de répondre à cette question."
@@ -116,6 +121,8 @@ class GovernedAnswer:
     authorized_chunk_count: int
     hits: list[Hit] = field(default_factory=list)
     discarded_versions: list[str] = field(default_factory=list)
+    # Trace d'audit : documents passés par l'ACL mais refusés par RBAC ou ABAC.
+    denied_after_acl: dict[str, int] = field(default_factory=dict)
 
     @property
     def context_document_ids(self) -> list[str]:
@@ -161,13 +168,36 @@ class GovernedIndex:
         self.chunks = chunks if chunks is not None else build_chunks(dataset)
         self._tokens = {c.chunk_id: tokenize(c.searchable) for c in self.chunks}
 
-    # -- Étape 2 : autorisation --------------------------------------------
+    # -- Étape 2 : autorisation ACL -> RBAC -> ABAC -------------------------
+    @staticmethod
+    def access_decision(user: LabUser, doc: LabDocument) -> AccessDecision:
+        """Décision déterministe du moteur commun (security.authorization.decide)."""
+        return decide(
+            user_groups=user.groups,
+            user_roles=user.roles,
+            user_clearance=user.clearance,
+            resource=Resource(
+                resource_id=doc.document_id,
+                resource_type=doc.document_type.value,
+                allowed_groups=doc.allowed_groups,
+                required_roles=doc.required_roles,
+                minimum_clearance=doc.minimum_clearance,
+            ),
+        )
+
+    def _decisions(self, user: LabUser) -> dict[str, AccessDecision]:
+        return {d.document_id: self.access_decision(user, d) for d in self.dataset.documents}
+
     def authorized_chunks(self, user: LabUser) -> list[Chunk]:
-        return [
-            c
-            for c in self.chunks
-            if authorize_groups(user.groups, c.document.allowed_groups).allowed
-        ]
+        decisions = self._decisions(user)
+        return [c for c in self.chunks if decisions[c.document.document_id].allowed]
+
+    def _denied_after_acl(self, user: LabUser) -> dict[str, int]:
+        counts: Counter[str] = Counter(
+            decision.reason for decision in self._decisions(user).values()
+            if not decision.allowed and decision.reason.startswith(("RBAC", "ABAC"))
+        )
+        return dict(sorted(counts.items()))
 
     # -- Étape 4 : ranking BM25 sur l'ensemble DÉJÀ filtré ------------------
     def _bm25(self, query: list[str], candidates: list[Chunk], k: int) -> list[Hit]:
@@ -218,6 +248,11 @@ class GovernedIndex:
         return kept, discarded
 
     def ask(self, user: LabUser, question: str, *, top_k: int = 4) -> GovernedAnswer:
+        answer = self._ask(user, question, top_k=top_k)
+        answer.denied_after_acl = self._denied_after_acl(user)
+        return answer
+
+    def _ask(self, user: LabUser, question: str, *, top_k: int) -> GovernedAnswer:
         authorized = self.authorized_chunks(user)
         targets = detect_countries(question)
         query = tokenize(question)

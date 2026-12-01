@@ -65,7 +65,8 @@
       "id": "userId",
       "type": "pickString",
       "description": "Profil",
-      "options": ["NV-FR-RETAIL", "NV-FR-WHOLESALE", "NV-CH-RETAIL", "NV-JP-RETAIL",
+      "options": ["NV-FR-RETAIL", "NV-FR-WHOLESALE", "NV-FR-WHOLESALE-INTERN",
+                  "NV-FR-WHOLESALE-EXTERNAL", "NV-CH-RETAIL", "NV-JP-RETAIL",
                   "NV-US-ECOMMERCE", "NV-ZONE-EMEA", "NV-ZONE-APAC", "NV-GROUP-DIRECTION"],
       "default": "NV-FR-RETAIL"
     },

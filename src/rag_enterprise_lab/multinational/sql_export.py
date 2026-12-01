@@ -1,5 +1,9 @@
 """Export SQL du lab multi-pays vers le schéma Phase 4 (+ migration 0003).
 
+Attention : le chemin SQL applique l'ACL (pays/BU) avant le ranking, mais PAS
+encore RBAC/ABAC. Les exigences de rôle et d'habilitation sont exportées dans
+``metadata`` pour traçabilité ; seul le moteur local les applique aujourd'hui.
+
 Le script produit est idempotent (``ON CONFLICT DO NOTHING``) et ne supprime
 aucune donnée. Les embeddings ne sont pas calculés ici : le chemin SQL reste
 utilisable en lexical seul, et ``scripts/embed_phase4_chunks.py`` peut les
@@ -41,7 +45,11 @@ def export_sql(dataset: LabDataset) -> str:
     for doc in dataset.documents:
         metadata = json.dumps(
             {"lab": "multinational", "zone": doc.zone.value if doc.zone else None,
-             "facts": doc.facts, "logical_id": doc.logical_id},
+             "facts": doc.facts, "logical_id": doc.logical_id,
+             # Trace uniquement : le chemin SQL n'applique pas encore RBAC/ABAC.
+             "required_roles": doc.required_roles,
+             "minimum_clearance": doc.minimum_clearance.value if doc.minimum_clearance
+             else None},
             ensure_ascii=False,
         )
         lines.append(
