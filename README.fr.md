@@ -10,6 +10,8 @@
 
 Blueprint technique d'un RAG d'entreprise gouverné pour **GenAI Enterprise Lab**.
 
+> ▶ **[Vitrine et démo vidéo](https://cnanaj-wq.github.io/RAG-Enterprise-Lab/)** — même question, bonne réponse, bonne personne : 14 pays, ACL · RBAC · ABAC, journal d'audit.
+
 ## Objectif
 
 > Retrouver la bonne information, dans la bonne version, pour la bonne personne, avec des sources vérifiables.

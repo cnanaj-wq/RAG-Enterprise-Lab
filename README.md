@@ -10,6 +10,8 @@
 
 Technical blueprint for a governed enterprise RAG system built for **GenAI Enterprise Lab**.
 
+> ▶ **[Showcase and video demo](https://cnanaj-wq.github.io/RAG-Enterprise-Lab/)** (French) — same question, right answer, right person: 14 countries, ACL · RBAC · ABAC, audit journal.
+
 ## Objective
 
 > Retrieve the right information, in the right version, for the right person, with verifiable sources.
