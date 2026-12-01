@@ -749,3 +749,23 @@ Observed result:
 🧪 Judge verdict          : PASS
 📊 Judge overall          : 0.97
 ```
+
+---
+
+## Multi-country lab — same question, different profiles
+
+Demonstration prototype on fictional data ("Maison Nova"): **14 countries,
+4 business units, 165 synthetic PDF documents, 57 profiles**. The same question
+("What is the maximum discount allowed for a VIP client?") gets a different,
+sourced answer depending on the person's country and business unit. A document
+from another country or business unit never enters the LLM context.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\demo_multinational.py --from-pdf
+```
+
+Pipeline: identity → country/BU ACL → country scope → ranking → authoritative
+version → sourced answer (Claude optional). Only ACLs are enforced on this path;
+RBAC/ABAC are not wired in.
+
+Details, access model and limitations (French): [`docs/multinational/README.md`](docs/multinational/README.md).
