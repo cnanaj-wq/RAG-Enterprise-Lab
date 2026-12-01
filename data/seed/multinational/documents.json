@@ -186,14 +186,14 @@
   },
   {
     "document_id": "MN-FR-0004",
-    "logical_id": "MN-FR-GRILLE_TARIFAIRE-3",
+    "logical_id": "MN-FR-GRILLE_TARIFAIRE-WHOLESALE",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": "WHOLESALE",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire France 2026 - Distribution (Wholesale)",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v3",
+    "status": "SUPERSEDED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -203,7 +203,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-FR-0016",
     "facts": {
       "hausse_tarifaire_pct": "2,5",
       "mois_application": "septembre"
@@ -221,13 +221,13 @@
   },
   {
     "document_id": "MN-FR-0005",
-    "logical_id": "MN-FR-GRILLE_TARIFAIRE-4",
+    "logical_id": "MN-FR-GRILLE_TARIFAIRE-WHOLESALE",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": "WHOLESALE",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire France 2026 - Distribution (Wholesale)",
-    "version_label": "v1",
+    "version_label": "v4",
     "status": "APPROVED",
     "valid_from": "2026-09-01",
     "classification": "INTERNAL",
@@ -238,7 +238,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-FR-0004",
     "facts": {
       "hausse_tarifaire_pct": "4",
       "mois_application": "septembre"
@@ -256,14 +256,14 @@
   },
   {
     "document_id": "MN-FR-0006",
-    "logical_id": "MN-FR-POLITIQUE_RETOURS-5",
+    "logical_id": "MN-FR-POLITIQUE_RETOURS-RETAIL",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "POLITIQUE_RETOURS",
     "title": "Politique de retours et échanges France 2026 - Boutiques (Retail)",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v2",
+    "status": "SUPERSEDED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -273,7 +273,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-FR-0008",
     "facts": {
       "delai_echange_jours": "30"
     },
@@ -337,14 +337,14 @@
   },
   {
     "document_id": "MN-FR-0008",
-    "logical_id": "MN-FR-POLITIQUE_RETOURS-7",
+    "logical_id": "MN-FR-POLITIQUE_RETOURS-RETAIL",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "POLITIQUE_RETOURS",
     "title": "Politique de retours et échanges France 2025 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-03-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -371,13 +371,13 @@
   },
   {
     "document_id": "MN-FR-0009",
-    "logical_id": "MN-FR-CONDITIONS_GENERALES_VENTE-8",
+    "logical_id": "MN-FR-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente France 2026",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
@@ -388,7 +388,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-FR-0011",
     "facts": {
       "delai_retractation_jours": "14",
       "delai_livraison_jours": "5"
@@ -406,13 +406,13 @@
   },
   {
     "document_id": "MN-FR-0010",
-    "logical_id": "MN-FR-POLITIQUE_RETOURS-9",
+    "logical_id": "MN-FR-POLITIQUE_RETOURS-RETAIL",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "POLITIQUE_RETOURS",
     "title": "Politique de retours et échanges France 2026 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v3",
     "status": "APPROVED",
     "valid_from": "2026-09-01",
     "classification": "INTERNAL",
@@ -423,7 +423,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-FR-0006",
     "facts": {
       "delai_echange_jours": "30"
     },
@@ -440,14 +440,14 @@
   },
   {
     "document_id": "MN-FR-0011",
-    "logical_id": "MN-FR-CONDITIONS_GENERALES_VENTE-10",
+    "logical_id": "MN-FR-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente France 2026",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2026-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -475,13 +475,13 @@
   },
   {
     "document_id": "MN-FR-0012",
-    "logical_id": "MN-FR-NOTE_CONFORMITE_LOCALE-11",
+    "logical_id": "MN-FR-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "NOTE_CONFORMITE_LOCALE",
     "title": "Note de conformité locale France 2026",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
@@ -492,7 +492,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-FR-0013",
     "facts": {
       "plafond_especes": "1 000 EUR"
     },
@@ -509,14 +509,14 @@
   },
   {
     "document_id": "MN-FR-0013",
-    "logical_id": "MN-FR-NOTE_CONFORMITE_LOCALE-12",
+    "logical_id": "MN-FR-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "NOTE_CONFORMITE_LOCALE",
     "title": "Note de conformité locale France 2025",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-09-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -543,7 +543,7 @@
   },
   {
     "document_id": "MN-FR-0014",
-    "logical_id": "MN-FR-POLITIQUE_TRAVEL_RETAIL-13",
+    "logical_id": "MN-FR-POLITIQUE_TRAVEL_RETAIL-TRAVEL_RETAIL",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": "TRAVEL_RETAIL",
@@ -577,13 +577,13 @@
   },
   {
     "document_id": "MN-FR-0015",
-    "logical_id": "MN-FR-PROCEDURE_CLIENTELING_VIP-14",
+    "logical_id": "MN-FR-PROCEDURE_CLIENTELING_VIP-RETAIL",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "PROCEDURE_CLIENTELING_VIP",
     "title": "Procédure clienteling clients VIP France 2026 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-09-01",
     "classification": "INTERNAL",
@@ -594,7 +594,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-FR-0019",
     "facts": {
       "seuil_statut_vip": "15 000 EUR",
       "evenements_prives_an": "4"
@@ -612,14 +612,14 @@
   },
   {
     "document_id": "MN-FR-0016",
-    "logical_id": "MN-FR-GRILLE_TARIFAIRE-15",
+    "logical_id": "MN-FR-GRILLE_TARIFAIRE-WHOLESALE",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": "WHOLESALE",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire France 2025 - Distribution (Wholesale)",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v2",
+    "status": "SUPERSEDED",
     "valid_from": "2025-06-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -629,7 +629,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-FR-0021",
     "facts": {
       "hausse_tarifaire_pct": "5",
       "mois_application": "mars"
@@ -727,14 +727,14 @@
   },
   {
     "document_id": "MN-FR-0019",
-    "logical_id": "MN-FR-PROCEDURE_CLIENTELING_VIP-18",
+    "logical_id": "MN-FR-PROCEDURE_CLIENTELING_VIP-RETAIL",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "PROCEDURE_CLIENTELING_VIP",
     "title": "Procédure clienteling clients VIP France 2025 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-06-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -762,7 +762,7 @@
   },
   {
     "document_id": "MN-FR-0020",
-    "logical_id": "MN-FR-GRILLE_TARIFAIRE-19",
+    "logical_id": "MN-FR-GRILLE_TARIFAIRE-ECOMMERCE",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": "ECOMMERCE",
@@ -797,14 +797,14 @@
   },
   {
     "document_id": "MN-FR-0021",
-    "logical_id": "MN-FR-GRILLE_TARIFAIRE-20",
+    "logical_id": "MN-FR-GRILLE_TARIFAIRE-WHOLESALE",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": "WHOLESALE",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire France 2025 - Distribution (Wholesale)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-03-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -832,7 +832,7 @@
   },
   {
     "document_id": "MN-FR-0022",
-    "logical_id": "MN-FR-CONDITIONS_GENERALES_VENTE-21",
+    "logical_id": "MN-FR-CONDITIONS_GENERALES_VENTE-ECOMMERCE",
     "country_code": "FR",
     "zone": "EMEA",
     "business_unit": "ECOMMERCE",
@@ -955,7 +955,7 @@
   },
   {
     "document_id": "MN-CH-0003",
-    "logical_id": "MN-CH-NOTE_CONFORMITE_LOCALE-2",
+    "logical_id": "MN-CH-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "CH",
     "zone": "EMEA",
     "business_unit": null,
@@ -1036,7 +1036,7 @@
   },
   {
     "document_id": "MN-CH-0005",
-    "logical_id": "MN-CH-GRILLE_TARIFAIRE-4",
+    "logical_id": "MN-CH-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "CH",
     "zone": "EMEA",
     "business_unit": "RETAIL",
@@ -1111,7 +1111,7 @@
   },
   {
     "document_id": "MN-CH-0007",
-    "logical_id": "MN-CH-CONDITIONS_GENERALES_VENTE-6",
+    "logical_id": "MN-CH-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "CH",
     "zone": "EMEA",
     "business_unit": null,
@@ -1275,14 +1275,14 @@
   },
   {
     "document_id": "MN-DE-0004",
-    "logical_id": "MN-DE-CONDITIONS_GENERALES_VENTE-3",
+    "logical_id": "MN-DE-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "DE",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Allemagne 2026",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v2",
+    "status": "SUPERSEDED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -1292,7 +1292,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-DE-0005",
     "facts": {
       "delai_retractation_jours": "14",
       "delai_livraison_jours": "3"
@@ -1310,14 +1310,14 @@
   },
   {
     "document_id": "MN-DE-0005",
-    "logical_id": "MN-DE-CONDITIONS_GENERALES_VENTE-4",
+    "logical_id": "MN-DE-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "DE",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Allemagne 2026",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2026-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -1345,14 +1345,14 @@
   },
   {
     "document_id": "MN-DE-0006",
-    "logical_id": "MN-DE-GRILLE_TARIFAIRE-5",
+    "logical_id": "MN-DE-GRILLE_TARIFAIRE-WHOLESALE",
     "country_code": "DE",
     "zone": "EMEA",
     "business_unit": "WHOLESALE",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Allemagne 2026 - Distribution (Wholesale)",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v4",
+    "status": "SUPERSEDED",
     "valid_from": "2026-06-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -1362,7 +1362,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-DE-0015",
     "facts": {
       "hausse_tarifaire_pct": "4,5",
       "mois_application": "janvier"
@@ -1380,14 +1380,14 @@
   },
   {
     "document_id": "MN-DE-0007",
-    "logical_id": "MN-DE-GRILLE_TARIFAIRE-6",
+    "logical_id": "MN-DE-GRILLE_TARIFAIRE-WHOLESALE",
     "country_code": "DE",
     "zone": "EMEA",
     "business_unit": "WHOLESALE",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Allemagne 2025 - Distribution (Wholesale)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -1415,14 +1415,14 @@
   },
   {
     "document_id": "MN-DE-0008",
-    "logical_id": "MN-DE-GRILLE_TARIFAIRE-7",
+    "logical_id": "MN-DE-GRILLE_TARIFAIRE-WHOLESALE",
     "country_code": "DE",
     "zone": "EMEA",
     "business_unit": "WHOLESALE",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Allemagne 2025 - Distribution (Wholesale)",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v2",
+    "status": "SUPERSEDED",
     "valid_from": "2025-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -1432,7 +1432,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-DE-0007",
     "facts": {
       "hausse_tarifaire_pct": "6",
       "mois_application": "septembre"
@@ -1450,13 +1450,13 @@
   },
   {
     "document_id": "MN-DE-0009",
-    "logical_id": "MN-DE-CONDITIONS_GENERALES_VENTE-8",
+    "logical_id": "MN-DE-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "DE",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Allemagne 2026",
-    "version_label": "v1",
+    "version_label": "v3",
     "status": "APPROVED",
     "valid_from": "2026-09-01",
     "classification": "INTERNAL",
@@ -1467,7 +1467,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-DE-0004",
     "facts": {
       "delai_retractation_jours": "30",
       "delai_livraison_jours": "5"
@@ -1485,7 +1485,7 @@
   },
   {
     "document_id": "MN-DE-0010",
-    "logical_id": "MN-DE-NOTE_CONFORMITE_LOCALE-9",
+    "logical_id": "MN-DE-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "DE",
     "zone": "EMEA",
     "business_unit": null,
@@ -1519,13 +1519,13 @@
   },
   {
     "document_id": "MN-DE-0011",
-    "logical_id": "MN-DE-GRILLE_TARIFAIRE-10",
+    "logical_id": "MN-DE-GRILLE_TARIFAIRE-WHOLESALE",
     "country_code": "DE",
     "zone": "EMEA",
     "business_unit": "WHOLESALE",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Allemagne 2026 - Distribution (Wholesale)",
-    "version_label": "v1",
+    "version_label": "v5",
     "status": "APPROVED",
     "valid_from": "2026-06-01",
     "classification": "INTERNAL",
@@ -1536,7 +1536,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-DE-0006",
     "facts": {
       "hausse_tarifaire_pct": "4",
       "mois_application": "janvier"
@@ -1554,13 +1554,13 @@
   },
   {
     "document_id": "MN-DE-0012",
-    "logical_id": "MN-DE-CONDITIONS_GENERALES_VENTE-11",
+    "logical_id": "MN-DE-CONDITIONS_GENERALES_VENTE-ECOMMERCE",
     "country_code": "DE",
     "zone": "EMEA",
     "business_unit": "ECOMMERCE",
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Allemagne 2026 - E-commerce",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-09-01",
     "classification": "INTERNAL",
@@ -1571,7 +1571,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-DE-0014",
     "facts": {
       "delai_retractation_jours": "14",
       "delai_livraison_jours": "5"
@@ -1636,14 +1636,14 @@
   },
   {
     "document_id": "MN-DE-0014",
-    "logical_id": "MN-DE-CONDITIONS_GENERALES_VENTE-13",
+    "logical_id": "MN-DE-CONDITIONS_GENERALES_VENTE-ECOMMERCE",
     "country_code": "DE",
     "zone": "EMEA",
     "business_unit": "ECOMMERCE",
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Allemagne 2025 - E-commerce",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-03-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -1671,14 +1671,14 @@
   },
   {
     "document_id": "MN-DE-0015",
-    "logical_id": "MN-DE-GRILLE_TARIFAIRE-14",
+    "logical_id": "MN-DE-GRILLE_TARIFAIRE-WHOLESALE",
     "country_code": "DE",
     "zone": "EMEA",
     "business_unit": "WHOLESALE",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Allemagne 2026 - Distribution (Wholesale)",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v3",
+    "status": "SUPERSEDED",
     "valid_from": "2026-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -1688,7 +1688,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-DE-0008",
     "facts": {
       "hausse_tarifaire_pct": "6",
       "mois_application": "mars"
@@ -1706,7 +1706,7 @@
   },
   {
     "document_id": "MN-DE-0016",
-    "logical_id": "MN-DE-GRILLE_TARIFAIRE-15",
+    "logical_id": "MN-DE-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "DE",
     "zone": "EMEA",
     "business_unit": "RETAIL",
@@ -1741,7 +1741,7 @@
   },
   {
     "document_id": "MN-DE-0017",
-    "logical_id": "MN-DE-PROCEDURE_CLIENTELING_VIP-16",
+    "logical_id": "MN-DE-PROCEDURE_CLIENTELING_VIP-RETAIL",
     "country_code": "DE",
     "zone": "EMEA",
     "business_unit": "RETAIL",
@@ -1945,13 +1945,13 @@
   },
   {
     "document_id": "MN-IT-0005",
-    "logical_id": "MN-IT-GRILLE_TARIFAIRE-4",
+    "logical_id": "MN-IT-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "IT",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Italie 2026 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
@@ -1962,7 +1962,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-IT-0006",
     "facts": {
       "hausse_tarifaire_pct": "3",
       "mois_application": "mars"
@@ -1980,14 +1980,14 @@
   },
   {
     "document_id": "MN-IT-0006",
-    "logical_id": "MN-IT-GRILLE_TARIFAIRE-5",
+    "logical_id": "MN-IT-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "IT",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Italie 2025 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-03-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -2015,7 +2015,7 @@
   },
   {
     "document_id": "MN-IT-0007",
-    "logical_id": "MN-IT-GRILLE_TARIFAIRE-6",
+    "logical_id": "MN-IT-GRILLE_TARIFAIRE-ECOMMERCE",
     "country_code": "IT",
     "zone": "EMEA",
     "business_unit": "ECOMMERCE",
@@ -2050,7 +2050,7 @@
   },
   {
     "document_id": "MN-IT-0008",
-    "logical_id": "MN-IT-CONDITIONS_GENERALES_VENTE-7",
+    "logical_id": "MN-IT-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "IT",
     "zone": "EMEA",
     "business_unit": null,
@@ -2085,14 +2085,14 @@
   },
   {
     "document_id": "MN-IT-0009",
-    "logical_id": "MN-IT-NOTE_CONFORMITE_LOCALE-8",
+    "logical_id": "MN-IT-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "IT",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "NOTE_CONFORMITE_LOCALE",
     "title": "Note de conformité locale Italie 2025",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -2119,14 +2119,14 @@
   },
   {
     "document_id": "MN-IT-0010",
-    "logical_id": "MN-IT-NOTE_CONFORMITE_LOCALE-9",
+    "logical_id": "MN-IT-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "IT",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "NOTE_CONFORMITE_LOCALE",
     "title": "Note de conformité locale Italie 2025",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v2",
+    "status": "SUPERSEDED",
     "valid_from": "2025-09-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -2136,7 +2136,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-IT-0009",
     "facts": {
       "plafond_especes": "1 000 EUR"
     },
@@ -2153,13 +2153,13 @@
   },
   {
     "document_id": "MN-IT-0011",
-    "logical_id": "MN-IT-NOTE_CONFORMITE_LOCALE-10",
+    "logical_id": "MN-IT-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "IT",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "NOTE_CONFORMITE_LOCALE",
     "title": "Note de conformité locale Italie 2026",
-    "version_label": "v1",
+    "version_label": "v3",
     "status": "APPROVED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
@@ -2170,7 +2170,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-IT-0010",
     "facts": {
       "plafond_especes": "3 000 EUR"
     },
@@ -2275,7 +2275,7 @@
   },
   {
     "document_id": "MN-BE-0003",
-    "logical_id": "MN-BE-CONDITIONS_GENERALES_VENTE-2",
+    "logical_id": "MN-BE-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "BE",
     "zone": "EMEA",
     "business_unit": null,
@@ -2310,7 +2310,7 @@
   },
   {
     "document_id": "MN-BE-0004",
-    "logical_id": "MN-BE-PROCEDURE_CLIENTELING_VIP-3",
+    "logical_id": "MN-BE-PROCEDURE_CLIENTELING_VIP-RETAIL",
     "country_code": "BE",
     "zone": "EMEA",
     "business_unit": "RETAIL",
@@ -2345,7 +2345,7 @@
   },
   {
     "document_id": "MN-BE-0005",
-    "logical_id": "MN-BE-POLITIQUE_RETOURS-4",
+    "logical_id": "MN-BE-POLITIQUE_RETOURS-RETAIL",
     "country_code": "BE",
     "zone": "EMEA",
     "business_unit": "RETAIL",
@@ -2508,7 +2508,7 @@
   },
   {
     "document_id": "MN-ES-0004",
-    "logical_id": "MN-ES-CONDITIONS_GENERALES_VENTE-3",
+    "logical_id": "MN-ES-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "ES",
     "zone": "EMEA",
     "business_unit": null,
@@ -2543,13 +2543,13 @@
   },
   {
     "document_id": "MN-ES-0005",
-    "logical_id": "MN-ES-NOTE_CONFORMITE_LOCALE-4",
+    "logical_id": "MN-ES-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "ES",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "NOTE_CONFORMITE_LOCALE",
     "title": "Note de conformité locale Espagne 2026",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-06-01",
     "classification": "INTERNAL",
@@ -2560,7 +2560,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-ES-0009",
     "facts": {
       "plafond_especes": "10 000 EUR"
     },
@@ -2577,14 +2577,14 @@
   },
   {
     "document_id": "MN-ES-0006",
-    "logical_id": "MN-ES-GRILLE_TARIFAIRE-5",
+    "logical_id": "MN-ES-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "ES",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Espagne 2025 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-03-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -2612,7 +2612,7 @@
   },
   {
     "document_id": "MN-ES-0007",
-    "logical_id": "MN-ES-GRILLE_TARIFAIRE-6",
+    "logical_id": "MN-ES-GRILLE_TARIFAIRE-WHOLESALE",
     "country_code": "ES",
     "zone": "EMEA",
     "business_unit": "WHOLESALE",
@@ -2694,14 +2694,14 @@
   },
   {
     "document_id": "MN-ES-0009",
-    "logical_id": "MN-ES-NOTE_CONFORMITE_LOCALE-8",
+    "logical_id": "MN-ES-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "ES",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "NOTE_CONFORMITE_LOCALE",
     "title": "Note de conformité locale Espagne 2025",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -2728,7 +2728,7 @@
   },
   {
     "document_id": "MN-ES-0010",
-    "logical_id": "MN-ES-PROCEDURE_CLIENTELING_VIP-9",
+    "logical_id": "MN-ES-PROCEDURE_CLIENTELING_VIP-RETAIL",
     "country_code": "ES",
     "zone": "EMEA",
     "business_unit": "RETAIL",
@@ -2810,13 +2810,13 @@
   },
   {
     "document_id": "MN-ES-0012",
-    "logical_id": "MN-ES-GRILLE_TARIFAIRE-11",
+    "logical_id": "MN-ES-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "ES",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Espagne 2025 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v3",
     "status": "APPROVED",
     "valid_from": "2025-09-01",
     "classification": "INTERNAL",
@@ -2827,7 +2827,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-ES-0013",
     "facts": {
       "hausse_tarifaire_pct": "2,5",
       "mois_application": "septembre"
@@ -2845,14 +2845,14 @@
   },
   {
     "document_id": "MN-ES-0013",
-    "logical_id": "MN-ES-GRILLE_TARIFAIRE-12",
+    "logical_id": "MN-ES-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "ES",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Espagne 2025 - Boutiques (Retail)",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v2",
+    "status": "SUPERSEDED",
     "valid_from": "2025-06-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -2862,7 +2862,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-ES-0006",
     "facts": {
       "hausse_tarifaire_pct": "2,5",
       "mois_application": "janvier"
@@ -3015,14 +3015,14 @@
   },
   {
     "document_id": "MN-GB-0003",
-    "logical_id": "MN-GB-NOTE_CONFORMITE_LOCALE-2",
+    "logical_id": "MN-GB-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "GB",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "NOTE_CONFORMITE_LOCALE",
     "title": "Note de conformité locale Royaume-Uni 2025",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-06-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -3096,13 +3096,13 @@
   },
   {
     "document_id": "MN-GB-0005",
-    "logical_id": "MN-GB-NOTE_CONFORMITE_LOCALE-4",
+    "logical_id": "MN-GB-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "GB",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "NOTE_CONFORMITE_LOCALE",
     "title": "Note de conformité locale Royaume-Uni 2026",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-06-01",
     "classification": "INTERNAL",
@@ -3113,7 +3113,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-GB-0003",
     "facts": {
       "plafond_especes": "3 000 GBP"
     },
@@ -3212,13 +3212,13 @@
   },
   {
     "document_id": "MN-AE-0003",
-    "logical_id": "MN-AE-GRILLE_TARIFAIRE-2",
+    "logical_id": "MN-AE-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Émirats arabes unis 2026 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v4",
     "status": "APPROVED",
     "valid_from": "2026-06-01",
     "classification": "INTERNAL",
@@ -3229,7 +3229,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-AE-0015",
     "facts": {
       "hausse_tarifaire_pct": "3",
       "mois_application": "mars"
@@ -3247,14 +3247,14 @@
   },
   {
     "document_id": "MN-AE-0004",
-    "logical_id": "MN-AE-POLITIQUE_TRAVEL_RETAIL-3",
+    "logical_id": "MN-AE-POLITIQUE_TRAVEL_RETAIL-TRAVEL_RETAIL",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": "TRAVEL_RETAIL",
     "document_type": "POLITIQUE_TRAVEL_RETAIL",
     "title": "Politique Travel Retail Émirats arabes unis 2025 - Travel Retail",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -3281,14 +3281,14 @@
   },
   {
     "document_id": "MN-AE-0005",
-    "logical_id": "MN-AE-POLITIQUE_RETOURS-4",
+    "logical_id": "MN-AE-POLITIQUE_RETOURS-RETAIL",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "POLITIQUE_RETOURS",
     "title": "Politique de retours et échanges Émirats arabes unis 2025 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-06-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -3315,14 +3315,14 @@
   },
   {
     "document_id": "MN-AE-0006",
-    "logical_id": "MN-AE-CONDITIONS_GENERALES_VENTE-5",
+    "logical_id": "MN-AE-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Émirats arabes unis 2026",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v3",
+    "status": "SUPERSEDED",
     "valid_from": "2026-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -3332,7 +3332,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-AE-0011",
     "facts": {
       "delai_retractation_jours": "14",
       "delai_livraison_jours": "2"
@@ -3350,14 +3350,14 @@
   },
   {
     "document_id": "MN-AE-0007",
-    "logical_id": "MN-AE-GRILLE_TARIFAIRE-6",
+    "logical_id": "MN-AE-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Émirats arabes unis 2025 - Boutiques (Retail)",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v2",
+    "status": "SUPERSEDED",
     "valid_from": "2025-09-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -3367,7 +3367,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-AE-0018",
     "facts": {
       "hausse_tarifaire_pct": "4",
       "mois_application": "mars"
@@ -3385,14 +3385,14 @@
   },
   {
     "document_id": "MN-AE-0008",
-    "logical_id": "MN-AE-PROCEDURE_CLIENTELING_VIP-7",
+    "logical_id": "MN-AE-PROCEDURE_CLIENTELING_VIP-RETAIL",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "PROCEDURE_CLIENTELING_VIP",
     "title": "Procédure clienteling clients VIP Émirats arabes unis 2025 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -3420,13 +3420,13 @@
   },
   {
     "document_id": "MN-AE-0009",
-    "logical_id": "MN-AE-CONDITIONS_GENERALES_VENTE-8",
+    "logical_id": "MN-AE-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Émirats arabes unis 2026",
-    "version_label": "v1",
+    "version_label": "v5",
     "status": "APPROVED",
     "valid_from": "2026-09-01",
     "classification": "INTERNAL",
@@ -3437,7 +3437,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-AE-0014",
     "facts": {
       "delai_retractation_jours": "14",
       "delai_livraison_jours": "5"
@@ -3455,14 +3455,14 @@
   },
   {
     "document_id": "MN-AE-0010",
-    "logical_id": "MN-AE-CONDITIONS_GENERALES_VENTE-9",
+    "logical_id": "MN-AE-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Émirats arabes unis 2025",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -3490,14 +3490,14 @@
   },
   {
     "document_id": "MN-AE-0011",
-    "logical_id": "MN-AE-CONDITIONS_GENERALES_VENTE-10",
+    "logical_id": "MN-AE-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Émirats arabes unis 2025",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v2",
+    "status": "SUPERSEDED",
     "valid_from": "2025-09-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -3507,7 +3507,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-AE-0010",
     "facts": {
       "delai_retractation_jours": "14",
       "delai_livraison_jours": "5"
@@ -3525,13 +3525,13 @@
   },
   {
     "document_id": "MN-AE-0012",
-    "logical_id": "MN-AE-PROCEDURE_CLIENTELING_VIP-11",
+    "logical_id": "MN-AE-PROCEDURE_CLIENTELING_VIP-RETAIL",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "PROCEDURE_CLIENTELING_VIP",
     "title": "Procédure clienteling clients VIP Émirats arabes unis 2026 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v3",
     "status": "APPROVED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
@@ -3542,7 +3542,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-AE-0016",
     "facts": {
       "seuil_statut_vip": "200 000 AED",
       "evenements_prives_an": "3"
@@ -3560,14 +3560,14 @@
   },
   {
     "document_id": "MN-AE-0013",
-    "logical_id": "MN-AE-POLITIQUE_TRAVEL_RETAIL-12",
+    "logical_id": "MN-AE-POLITIQUE_TRAVEL_RETAIL-TRAVEL_RETAIL",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": "TRAVEL_RETAIL",
     "document_type": "POLITIQUE_TRAVEL_RETAIL",
     "title": "Politique Travel Retail Émirats arabes unis 2026 - Travel Retail",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v2",
+    "status": "SUPERSEDED",
     "valid_from": "2026-06-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -3577,7 +3577,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-AE-0004",
     "facts": {
       "ecart_prix_duty_free_pct": "12"
     },
@@ -3594,14 +3594,14 @@
   },
   {
     "document_id": "MN-AE-0014",
-    "logical_id": "MN-AE-CONDITIONS_GENERALES_VENTE-13",
+    "logical_id": "MN-AE-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Émirats arabes unis 2026",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v4",
+    "status": "SUPERSEDED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -3611,7 +3611,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-AE-0006",
     "facts": {
       "delai_retractation_jours": "14",
       "delai_livraison_jours": "5"
@@ -3629,14 +3629,14 @@
   },
   {
     "document_id": "MN-AE-0015",
-    "logical_id": "MN-AE-GRILLE_TARIFAIRE-14",
+    "logical_id": "MN-AE-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Émirats arabes unis 2026 - Boutiques (Retail)",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v3",
+    "status": "SUPERSEDED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -3646,7 +3646,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-AE-0007",
     "facts": {
       "hausse_tarifaire_pct": "4,5",
       "mois_application": "mars"
@@ -3664,14 +3664,14 @@
   },
   {
     "document_id": "MN-AE-0016",
-    "logical_id": "MN-AE-PROCEDURE_CLIENTELING_VIP-15",
+    "logical_id": "MN-AE-PROCEDURE_CLIENTELING_VIP-RETAIL",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "PROCEDURE_CLIENTELING_VIP",
     "title": "Procédure clienteling clients VIP Émirats arabes unis 2025 - Boutiques (Retail)",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v2",
+    "status": "SUPERSEDED",
     "valid_from": "2025-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -3681,7 +3681,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-AE-0008",
     "facts": {
       "seuil_statut_vip": "200 000 AED",
       "evenements_prives_an": "4"
@@ -3699,13 +3699,13 @@
   },
   {
     "document_id": "MN-AE-0017",
-    "logical_id": "MN-AE-POLITIQUE_RETOURS-16",
+    "logical_id": "MN-AE-POLITIQUE_RETOURS-RETAIL",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "POLITIQUE_RETOURS",
     "title": "Politique de retours et échanges Émirats arabes unis 2025 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2025-06-01",
     "classification": "INTERNAL",
@@ -3716,7 +3716,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-AE-0005",
     "facts": {
       "delai_echange_jours": "14"
     },
@@ -3733,14 +3733,14 @@
   },
   {
     "document_id": "MN-AE-0018",
-    "logical_id": "MN-AE-GRILLE_TARIFAIRE-17",
+    "logical_id": "MN-AE-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Émirats arabes unis 2025 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-06-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -3768,13 +3768,13 @@
   },
   {
     "document_id": "MN-AE-0019",
-    "logical_id": "MN-AE-POLITIQUE_TRAVEL_RETAIL-18",
+    "logical_id": "MN-AE-POLITIQUE_TRAVEL_RETAIL-TRAVEL_RETAIL",
     "country_code": "AE",
     "zone": "EMEA",
     "business_unit": "TRAVEL_RETAIL",
     "document_type": "POLITIQUE_TRAVEL_RETAIL",
     "title": "Politique Travel Retail Émirats arabes unis 2026 - Travel Retail",
-    "version_label": "v1",
+    "version_label": "v3",
     "status": "APPROVED",
     "valid_from": "2026-06-01",
     "classification": "INTERNAL",
@@ -3785,7 +3785,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-AE-0013",
     "facts": {
       "ecart_prix_duty_free_pct": "12"
     },
@@ -3931,13 +3931,13 @@
   },
   {
     "document_id": "MN-US-0004",
-    "logical_id": "MN-US-NOTE_CONFORMITE_LOCALE-3",
+    "logical_id": "MN-US-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "US",
     "zone": "AMERICAS",
     "business_unit": null,
     "document_type": "NOTE_CONFORMITE_LOCALE",
     "title": "Note de conformité locale États-Unis 2026",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
@@ -3948,7 +3948,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-US-0005",
     "facts": {
       "plafond_especes": "10 000 USD"
     },
@@ -3965,14 +3965,14 @@
   },
   {
     "document_id": "MN-US-0005",
-    "logical_id": "MN-US-NOTE_CONFORMITE_LOCALE-4",
+    "logical_id": "MN-US-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "US",
     "zone": "AMERICAS",
     "business_unit": null,
     "document_type": "NOTE_CONFORMITE_LOCALE",
     "title": "Note de conformité locale États-Unis 2025",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-09-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -3999,13 +3999,13 @@
   },
   {
     "document_id": "MN-US-0006",
-    "logical_id": "MN-US-GRILLE_TARIFAIRE-5",
+    "logical_id": "MN-US-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "US",
     "zone": "AMERICAS",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire États-Unis 2026 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
@@ -4016,7 +4016,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-US-0010",
     "facts": {
       "hausse_tarifaire_pct": "5",
       "mois_application": "septembre"
@@ -4034,7 +4034,7 @@
   },
   {
     "document_id": "MN-US-0007",
-    "logical_id": "MN-US-POLITIQUE_TRAVEL_RETAIL-6",
+    "logical_id": "MN-US-POLITIQUE_TRAVEL_RETAIL-TRAVEL_RETAIL",
     "country_code": "US",
     "zone": "AMERICAS",
     "business_unit": "TRAVEL_RETAIL",
@@ -4115,7 +4115,7 @@
   },
   {
     "document_id": "MN-US-0009",
-    "logical_id": "MN-US-POLITIQUE_RETOURS-8",
+    "logical_id": "MN-US-POLITIQUE_RETOURS-RETAIL",
     "country_code": "US",
     "zone": "AMERICAS",
     "business_unit": "RETAIL",
@@ -4149,14 +4149,14 @@
   },
   {
     "document_id": "MN-US-0010",
-    "logical_id": "MN-US-GRILLE_TARIFAIRE-9",
+    "logical_id": "MN-US-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "US",
     "zone": "AMERICAS",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire États-Unis 2026 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2026-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -4313,14 +4313,14 @@
   },
   {
     "document_id": "MN-BR-0004",
-    "logical_id": "MN-BR-POLITIQUE_RETOURS-3",
+    "logical_id": "MN-BR-POLITIQUE_RETOURS-RETAIL",
     "country_code": "BR",
     "zone": "AMERICAS",
     "business_unit": "RETAIL",
     "document_type": "POLITIQUE_RETOURS",
     "title": "Politique de retours et échanges Brésil 2025 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-03-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -4394,13 +4394,13 @@
   },
   {
     "document_id": "MN-BR-0006",
-    "logical_id": "MN-BR-GRILLE_TARIFAIRE-5",
+    "logical_id": "MN-BR-GRILLE_TARIFAIRE-WHOLESALE",
     "country_code": "BR",
     "zone": "AMERICAS",
     "business_unit": "WHOLESALE",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Brésil 2026 - Distribution (Wholesale)",
-    "version_label": "v1",
+    "version_label": "v3",
     "status": "APPROVED",
     "valid_from": "2026-06-01",
     "classification": "INTERNAL",
@@ -4411,7 +4411,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-BR-0015",
     "facts": {
       "hausse_tarifaire_pct": "5",
       "mois_application": "septembre"
@@ -4429,14 +4429,14 @@
   },
   {
     "document_id": "MN-BR-0007",
-    "logical_id": "MN-BR-POLITIQUE_RETOURS-6",
+    "logical_id": "MN-BR-POLITIQUE_RETOURS-RETAIL",
     "country_code": "BR",
     "zone": "AMERICAS",
     "business_unit": "RETAIL",
     "document_type": "POLITIQUE_RETOURS",
     "title": "Politique de retours et échanges Brésil 2026 - Boutiques (Retail)",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v2",
+    "status": "SUPERSEDED",
     "valid_from": "2026-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -4446,7 +4446,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-BR-0004",
     "facts": {
       "delai_echange_jours": "21"
     },
@@ -4510,7 +4510,7 @@
   },
   {
     "document_id": "MN-BR-0009",
-    "logical_id": "MN-BR-NOTE_CONFORMITE_LOCALE-8",
+    "logical_id": "MN-BR-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "BR",
     "zone": "AMERICAS",
     "business_unit": null,
@@ -4544,13 +4544,13 @@
   },
   {
     "document_id": "MN-BR-0010",
-    "logical_id": "MN-BR-PROCEDURE_CLIENTELING_VIP-9",
+    "logical_id": "MN-BR-PROCEDURE_CLIENTELING_VIP-RETAIL",
     "country_code": "BR",
     "zone": "AMERICAS",
     "business_unit": "RETAIL",
     "document_type": "PROCEDURE_CLIENTELING_VIP",
     "title": "Procédure clienteling clients VIP Brésil 2026 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-06-01",
     "classification": "INTERNAL",
@@ -4561,7 +4561,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-BR-0012",
     "facts": {
       "seuil_statut_vip": "75 000 BRL",
       "evenements_prives_an": "2"
@@ -4579,7 +4579,7 @@
   },
   {
     "document_id": "MN-BR-0011",
-    "logical_id": "MN-BR-GRILLE_TARIFAIRE-10",
+    "logical_id": "MN-BR-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "BR",
     "zone": "AMERICAS",
     "business_unit": "RETAIL",
@@ -4614,14 +4614,14 @@
   },
   {
     "document_id": "MN-BR-0012",
-    "logical_id": "MN-BR-PROCEDURE_CLIENTELING_VIP-11",
+    "logical_id": "MN-BR-PROCEDURE_CLIENTELING_VIP-RETAIL",
     "country_code": "BR",
     "zone": "AMERICAS",
     "business_unit": "RETAIL",
     "document_type": "PROCEDURE_CLIENTELING_VIP",
     "title": "Procédure clienteling clients VIP Brésil 2026 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2026-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -4649,13 +4649,13 @@
   },
   {
     "document_id": "MN-BR-0013",
-    "logical_id": "MN-BR-POLITIQUE_RETOURS-12",
+    "logical_id": "MN-BR-POLITIQUE_RETOURS-RETAIL",
     "country_code": "BR",
     "zone": "AMERICAS",
     "business_unit": "RETAIL",
     "document_type": "POLITIQUE_RETOURS",
     "title": "Politique de retours et échanges Brésil 2026 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v3",
     "status": "APPROVED",
     "valid_from": "2026-06-01",
     "classification": "INTERNAL",
@@ -4666,7 +4666,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-BR-0007",
     "facts": {
       "delai_echange_jours": "14"
     },
@@ -4683,14 +4683,14 @@
   },
   {
     "document_id": "MN-BR-0014",
-    "logical_id": "MN-BR-GRILLE_TARIFAIRE-13",
+    "logical_id": "MN-BR-GRILLE_TARIFAIRE-WHOLESALE",
     "country_code": "BR",
     "zone": "AMERICAS",
     "business_unit": "WHOLESALE",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Brésil 2025 - Distribution (Wholesale)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -4718,14 +4718,14 @@
   },
   {
     "document_id": "MN-BR-0015",
-    "logical_id": "MN-BR-GRILLE_TARIFAIRE-14",
+    "logical_id": "MN-BR-GRILLE_TARIFAIRE-WHOLESALE",
     "country_code": "BR",
     "zone": "AMERICAS",
     "business_unit": "WHOLESALE",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Brésil 2025 - Distribution (Wholesale)",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v2",
+    "status": "SUPERSEDED",
     "valid_from": "2025-06-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -4735,7 +4735,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-BR-0014",
     "facts": {
       "hausse_tarifaire_pct": "2,5",
       "mois_application": "septembre"
@@ -4841,7 +4841,7 @@
   },
   {
     "document_id": "MN-JP-0003",
-    "logical_id": "MN-JP-POLITIQUE_RETOURS-2",
+    "logical_id": "MN-JP-POLITIQUE_RETOURS-RETAIL",
     "country_code": "JP",
     "zone": "APAC",
     "business_unit": "RETAIL",
@@ -4875,13 +4875,13 @@
   },
   {
     "document_id": "MN-JP-0004",
-    "logical_id": "MN-JP-GRILLE_TARIFAIRE-3",
+    "logical_id": "MN-JP-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "JP",
     "zone": "APAC",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Japon 2026 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-09-01",
     "classification": "INTERNAL",
@@ -4892,7 +4892,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-JP-0007",
     "facts": {
       "hausse_tarifaire_pct": "4",
       "mois_application": "janvier"
@@ -4910,7 +4910,7 @@
   },
   {
     "document_id": "MN-JP-0005",
-    "logical_id": "MN-JP-PROCEDURE_CLIENTELING_VIP-4",
+    "logical_id": "MN-JP-PROCEDURE_CLIENTELING_VIP-RETAIL",
     "country_code": "JP",
     "zone": "APAC",
     "business_unit": "RETAIL",
@@ -4945,13 +4945,13 @@
   },
   {
     "document_id": "MN-JP-0006",
-    "logical_id": "MN-JP-CONDITIONS_GENERALES_VENTE-5",
+    "logical_id": "MN-JP-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "JP",
     "zone": "APAC",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Japon 2026",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-01-01",
     "classification": "INTERNAL",
@@ -4962,7 +4962,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-JP-0008",
     "facts": {
       "delai_retractation_jours": "14",
       "delai_livraison_jours": "7"
@@ -4980,14 +4980,14 @@
   },
   {
     "document_id": "MN-JP-0007",
-    "logical_id": "MN-JP-GRILLE_TARIFAIRE-6",
+    "logical_id": "MN-JP-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "JP",
     "zone": "APAC",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Japon 2025 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-06-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -5015,14 +5015,14 @@
   },
   {
     "document_id": "MN-JP-0008",
-    "logical_id": "MN-JP-CONDITIONS_GENERALES_VENTE-7",
+    "logical_id": "MN-JP-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "JP",
     "zone": "APAC",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Japon 2025",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-03-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -5050,7 +5050,7 @@
   },
   {
     "document_id": "MN-JP-0009",
-    "logical_id": "MN-JP-NOTE_CONFORMITE_LOCALE-8",
+    "logical_id": "MN-JP-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "JP",
     "zone": "APAC",
     "business_unit": null,
@@ -5213,14 +5213,14 @@
   },
   {
     "document_id": "MN-CN-0004",
-    "logical_id": "MN-CN-CONDITIONS_GENERALES_VENTE-3",
+    "logical_id": "MN-CN-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "CN",
     "zone": "APAC",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Chine 2025",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v2",
+    "status": "SUPERSEDED",
     "valid_from": "2025-06-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -5230,7 +5230,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-CN-0006",
     "facts": {
       "delai_retractation_jours": "14",
       "delai_livraison_jours": "5"
@@ -5248,13 +5248,13 @@
   },
   {
     "document_id": "MN-CN-0005",
-    "logical_id": "MN-CN-GRILLE_TARIFAIRE-4",
+    "logical_id": "MN-CN-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "CN",
     "zone": "APAC",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Chine 2026 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-09-01",
     "classification": "INTERNAL",
@@ -5265,7 +5265,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-CN-0007",
     "facts": {
       "hausse_tarifaire_pct": "5",
       "mois_application": "septembre"
@@ -5283,14 +5283,14 @@
   },
   {
     "document_id": "MN-CN-0006",
-    "logical_id": "MN-CN-CONDITIONS_GENERALES_VENTE-5",
+    "logical_id": "MN-CN-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "CN",
     "zone": "APAC",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Chine 2025",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -5318,14 +5318,14 @@
   },
   {
     "document_id": "MN-CN-0007",
-    "logical_id": "MN-CN-GRILLE_TARIFAIRE-6",
+    "logical_id": "MN-CN-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "CN",
     "zone": "APAC",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Chine 2025 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-01-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -5353,7 +5353,7 @@
   },
   {
     "document_id": "MN-CN-0008",
-    "logical_id": "MN-CN-PROCEDURE_CLIENTELING_VIP-7",
+    "logical_id": "MN-CN-PROCEDURE_CLIENTELING_VIP-RETAIL",
     "country_code": "CN",
     "zone": "APAC",
     "business_unit": "RETAIL",
@@ -5388,14 +5388,14 @@
   },
   {
     "document_id": "MN-CN-0009",
-    "logical_id": "MN-CN-CONDITIONS_GENERALES_VENTE-8",
+    "logical_id": "MN-CN-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "CN",
     "zone": "APAC",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Chine 2025",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v3",
+    "status": "SUPERSEDED",
     "valid_from": "2025-06-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -5405,7 +5405,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-CN-0004",
     "facts": {
       "delai_retractation_jours": "14",
       "delai_livraison_jours": "3"
@@ -5423,13 +5423,13 @@
   },
   {
     "document_id": "MN-CN-0010",
-    "logical_id": "MN-CN-CONDITIONS_GENERALES_VENTE-9",
+    "logical_id": "MN-CN-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "CN",
     "zone": "APAC",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Chine 2026",
-    "version_label": "v1",
+    "version_label": "v4",
     "status": "APPROVED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
@@ -5440,7 +5440,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-CN-0009",
     "facts": {
       "delai_retractation_jours": "30",
       "delai_livraison_jours": "5"
@@ -5458,7 +5458,7 @@
   },
   {
     "document_id": "MN-CN-0011",
-    "logical_id": "MN-CN-NOTE_CONFORMITE_LOCALE-10",
+    "logical_id": "MN-CN-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "CN",
     "zone": "APAC",
     "business_unit": null,
@@ -5574,13 +5574,13 @@
   },
   {
     "document_id": "MN-SG-0003",
-    "logical_id": "MN-SG-POLITIQUE_TRAVEL_RETAIL-2",
+    "logical_id": "MN-SG-POLITIQUE_TRAVEL_RETAIL-TRAVEL_RETAIL",
     "country_code": "SG",
     "zone": "APAC",
     "business_unit": "TRAVEL_RETAIL",
     "document_type": "POLITIQUE_TRAVEL_RETAIL",
     "title": "Politique Travel Retail Singapour 2026 - Travel Retail",
-    "version_label": "v1",
+    "version_label": "v3",
     "status": "APPROVED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
@@ -5591,7 +5591,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-SG-0010",
     "facts": {
       "ecart_prix_duty_free_pct": "5"
     },
@@ -5608,14 +5608,14 @@
   },
   {
     "document_id": "MN-SG-0004",
-    "logical_id": "MN-SG-POLITIQUE_RETOURS-3",
+    "logical_id": "MN-SG-POLITIQUE_RETOURS-RETAIL",
     "country_code": "SG",
     "zone": "APAC",
     "business_unit": "RETAIL",
     "document_type": "POLITIQUE_RETOURS",
     "title": "Politique de retours et échanges Singapour 2025 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-09-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -5642,14 +5642,14 @@
   },
   {
     "document_id": "MN-SG-0005",
-    "logical_id": "MN-SG-CONDITIONS_GENERALES_VENTE-4",
+    "logical_id": "MN-SG-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "SG",
     "zone": "APAC",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Singapour 2025",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-03-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -5677,7 +5677,7 @@
   },
   {
     "document_id": "MN-SG-0006",
-    "logical_id": "MN-SG-NOTE_CONFORMITE_LOCALE-5",
+    "logical_id": "MN-SG-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "SG",
     "zone": "APAC",
     "business_unit": null,
@@ -5711,13 +5711,13 @@
   },
   {
     "document_id": "MN-SG-0007",
-    "logical_id": "MN-SG-CONDITIONS_GENERALES_VENTE-6",
+    "logical_id": "MN-SG-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "SG",
     "zone": "APAC",
     "business_unit": null,
     "document_type": "CONDITIONS_GENERALES_VENTE",
     "title": "Conditions générales de vente Singapour 2025",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2025-03-01",
     "classification": "INTERNAL",
@@ -5728,7 +5728,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-SG-0005",
     "facts": {
       "delai_retractation_jours": "30",
       "delai_livraison_jours": "7"
@@ -5746,13 +5746,13 @@
   },
   {
     "document_id": "MN-SG-0008",
-    "logical_id": "MN-SG-POLITIQUE_RETOURS-7",
+    "logical_id": "MN-SG-POLITIQUE_RETOURS-RETAIL",
     "country_code": "SG",
     "zone": "APAC",
     "business_unit": "RETAIL",
     "document_type": "POLITIQUE_RETOURS",
     "title": "Politique de retours et échanges Singapour 2026 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-06-01",
     "classification": "INTERNAL",
@@ -5763,7 +5763,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-SG-0004",
     "facts": {
       "delai_echange_jours": "21"
     },
@@ -5780,14 +5780,14 @@
   },
   {
     "document_id": "MN-SG-0009",
-    "logical_id": "MN-SG-POLITIQUE_TRAVEL_RETAIL-8",
+    "logical_id": "MN-SG-POLITIQUE_TRAVEL_RETAIL-TRAVEL_RETAIL",
     "country_code": "SG",
     "zone": "APAC",
     "business_unit": "TRAVEL_RETAIL",
     "document_type": "POLITIQUE_TRAVEL_RETAIL",
     "title": "Politique Travel Retail Singapour 2025 - Travel Retail",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-06-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -5814,14 +5814,14 @@
   },
   {
     "document_id": "MN-SG-0010",
-    "logical_id": "MN-SG-POLITIQUE_TRAVEL_RETAIL-9",
+    "logical_id": "MN-SG-POLITIQUE_TRAVEL_RETAIL-TRAVEL_RETAIL",
     "country_code": "SG",
     "zone": "APAC",
     "business_unit": "TRAVEL_RETAIL",
     "document_type": "POLITIQUE_TRAVEL_RETAIL",
     "title": "Politique Travel Retail Singapour 2025 - Travel Retail",
-    "version_label": "v1",
-    "status": "APPROVED",
+    "version_label": "v2",
+    "status": "SUPERSEDED",
     "valid_from": "2025-09-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -5831,7 +5831,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-SG-0009",
     "facts": {
       "ecart_prix_duty_free_pct": "8"
     },
@@ -5848,13 +5848,13 @@
   },
   {
     "document_id": "MN-SG-0011",
-    "logical_id": "MN-SG-PROCEDURE_CLIENTELING_VIP-10",
+    "logical_id": "MN-SG-PROCEDURE_CLIENTELING_VIP-RETAIL",
     "country_code": "SG",
     "zone": "APAC",
     "business_unit": "RETAIL",
     "document_type": "PROCEDURE_CLIENTELING_VIP",
     "title": "Procédure clienteling clients VIP Singapour 2026 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2026-03-01",
     "classification": "INTERNAL",
@@ -5865,7 +5865,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-SG-0012",
     "facts": {
       "seuil_statut_vip": "15 000 SGD",
       "evenements_prives_an": "2"
@@ -5883,14 +5883,14 @@
   },
   {
     "document_id": "MN-SG-0012",
-    "logical_id": "MN-SG-PROCEDURE_CLIENTELING_VIP-11",
+    "logical_id": "MN-SG-PROCEDURE_CLIENTELING_VIP-RETAIL",
     "country_code": "SG",
     "zone": "APAC",
     "business_unit": "RETAIL",
     "document_type": "PROCEDURE_CLIENTELING_VIP",
     "title": "Procédure clienteling clients VIP Singapour 2025 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-06-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -5918,14 +5918,14 @@
   },
   {
     "document_id": "MN-SG-0013",
-    "logical_id": "MN-SG-GRILLE_TARIFAIRE-12",
+    "logical_id": "MN-SG-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "SG",
     "zone": "APAC",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Singapour 2025 - Boutiques (Retail)",
     "version_label": "v1",
-    "status": "APPROVED",
+    "status": "SUPERSEDED",
     "valid_from": "2025-03-01",
     "classification": "INTERNAL",
     "allowed_groups": [
@@ -5953,13 +5953,13 @@
   },
   {
     "document_id": "MN-SG-0014",
-    "logical_id": "MN-SG-GRILLE_TARIFAIRE-13",
+    "logical_id": "MN-SG-GRILLE_TARIFAIRE-RETAIL",
     "country_code": "SG",
     "zone": "APAC",
     "business_unit": "RETAIL",
     "document_type": "GRILLE_TARIFAIRE",
     "title": "Grille tarifaire Singapour 2025 - Boutiques (Retail)",
-    "version_label": "v1",
+    "version_label": "v2",
     "status": "APPROVED",
     "valid_from": "2025-06-01",
     "classification": "INTERNAL",
@@ -5970,7 +5970,7 @@
     ],
     "required_roles": [],
     "minimum_clearance": null,
-    "supersedes": null,
+    "supersedes": "MN-SG-0013",
     "facts": {
       "hausse_tarifaire_pct": "5",
       "mois_application": "mars"
@@ -6029,7 +6029,7 @@
   },
   {
     "document_id": "MN-KR-0002",
-    "logical_id": "MN-KR-NOTE_CONFORMITE_LOCALE-1",
+    "logical_id": "MN-KR-NOTE_CONFORMITE_LOCALE-PAYS",
     "country_code": "KR",
     "zone": "APAC",
     "business_unit": null,
@@ -6063,7 +6063,7 @@
   },
   {
     "document_id": "MN-KR-0003",
-    "logical_id": "MN-KR-CONDITIONS_GENERALES_VENTE-2",
+    "logical_id": "MN-KR-CONDITIONS_GENERALES_VENTE-PAYS",
     "country_code": "KR",
     "zone": "APAC",
     "business_unit": null,
@@ -6098,7 +6098,7 @@
   },
   {
     "document_id": "MN-KR-0004",
-    "logical_id": "MN-KR-POLITIQUE_TRAVEL_RETAIL-3",
+    "logical_id": "MN-KR-POLITIQUE_TRAVEL_RETAIL-TRAVEL_RETAIL",
     "country_code": "KR",
     "zone": "APAC",
     "business_unit": "TRAVEL_RETAIL",

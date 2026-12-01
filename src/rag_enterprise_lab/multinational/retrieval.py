@@ -123,6 +123,8 @@ class GovernedAnswer:
     discarded_versions: list[str] = field(default_factory=list)
     # Trace d'audit : documents passés par l'ACL mais refusés par RBAC ou ABAC.
     denied_after_acl: dict[str, int] = field(default_factory=dict)
+    engine: str = "local"
+    authorized_document_count: int = 0
 
     @property
     def context_document_ids(self) -> list[str]:
@@ -225,7 +227,8 @@ class GovernedIndex:
         hits.sort(key=lambda h: (-h.score, h.chunk.chunk_id))
         return hits[:k]
 
-    def _resolve_authority(self, hits: list[Hit]) -> tuple[list[Hit], list[str]]:
+    @staticmethod
+    def _resolve_authority(hits: list[Hit]) -> tuple[list[Hit], list[str]]:
         """Garde la version qui fait foi par document logique.
 
         Règle : statut non SUPERSEDED d'abord, puis valid_from décroissant.
@@ -250,6 +253,9 @@ class GovernedIndex:
     def ask(self, user: LabUser, question: str, *, top_k: int = 4) -> GovernedAnswer:
         answer = self._ask(user, question, top_k=top_k)
         answer.denied_after_acl = self._denied_after_acl(user)
+        answer.authorized_document_count = sum(
+            1 for decision in self._decisions(user).values() if decision.allowed
+        )
         return answer
 
     def _ask(self, user: LabUser, question: str, *, top_k: int) -> GovernedAnswer:

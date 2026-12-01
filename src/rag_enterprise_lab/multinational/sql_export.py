@@ -1,8 +1,10 @@
 """Export SQL du lab multi-pays vers le schéma Phase 4 (+ migration 0003).
 
-Attention : le chemin SQL applique l'ACL (pays/BU) avant le ranking, mais PAS
-encore RBAC/ABAC. Les exigences de rôle et d'habilitation sont exportées dans
-``metadata`` pour traçabilité ; seul le moteur local les applique aujourd'hui.
+Le chargement suppose les migrations 0001 à 0004. Les exigences RBAC (rôles)
+et ABAC (habilitation) sont écrites dans ``document_versions.required_roles`` /
+``minimum_clearance`` et appliquées par ``search_governed_chunks``. Pour une
+version déjà chargée avant la migration 0004, un UPDATE explicite et tracé
+(ciblé sur les seules colonnes d'accès) réaligne ces exigences.
 
 Le script produit est idempotent (``ON CONFLICT DO NOTHING``) et ne supprime
 aucune donnée. Les embeddings ne sont pas calculés ici : le chemin SQL reste
@@ -43,13 +45,14 @@ def _checksum(doc: LabDocument) -> str:
 def export_sql(dataset: LabDataset) -> str:
     lines = ["BEGIN;"]
     for doc in dataset.documents:
+        roles = (
+            "ARRAY[" + ", ".join(_q(r) for r in doc.required_roles) + "]::TEXT[]"
+            if doc.required_roles else "ARRAY[]::TEXT[]"
+        )
+        clearance = _q(doc.minimum_clearance.value) if doc.minimum_clearance else "NULL"
         metadata = json.dumps(
             {"lab": "multinational", "zone": doc.zone.value if doc.zone else None,
-             "facts": doc.facts, "logical_id": doc.logical_id,
-             # Trace uniquement : le chemin SQL n'applique pas encore RBAC/ABAC.
-             "required_roles": doc.required_roles,
-             "minimum_clearance": doc.minimum_clearance.value if doc.minimum_clearance
-             else None},
+             "facts": doc.facts, "logical_id": doc.logical_id},
             ensure_ascii=False,
         )
         lines.append(
@@ -61,7 +64,7 @@ def export_sql(dataset: LabDataset) -> str:
             "document_type, domain, source_system, owner_employee_id, classification, "
             "version_label, status, authority_level, valid_from, created_at, "
             "supersedes_document_id, retention_policy, checksum, raw_object_key, "
-            "country_code, business_unit, metadata) "
+            "country_code, business_unit, required_roles, minimum_clearance, metadata) "
             f"SELECT {_q(doc.document_id)}, d.id, {_q(doc.title)}, "
             f"{_q(doc.document_type.value)}, 'COMMERCIAL', {_q(SOURCE_SYSTEM)}, {_q(OWNER)}, "
             f"{_q(doc.classification)}, {_q(doc.version_label)}, {_q(doc.status.value)}, "
@@ -71,9 +74,26 @@ def export_sql(dataset: LabDataset) -> str:
             f"{_q('multinational/raw/' + (doc.country_code or 'GROUP') + '/' + doc.pdf_filename)}, "
             f"{_q(doc.country_code)}, "
             f"{_q(doc.business_unit.value if doc.business_unit else None)}, "
+            f"{roles}, {clearance}, "
             f"{_q(metadata)}::jsonb "
             f"FROM documents d WHERE d.logical_document_id = {_q(doc.logical_id)} "
             "ON CONFLICT (document_id) DO NOTHING;"
+        )
+        # Réalignement explicite et tracé des seules colonnes d'accès (aucune
+        # suppression, aucune autre colonne modifiée) : chaque ligne réellement
+        # modifiée produit un événement dans audit_events.
+        lines.append(
+            "WITH aligned AS (UPDATE document_versions SET "
+            f"required_roles = {roles}, minimum_clearance = {clearance} "
+            f"WHERE document_id = {_q(doc.document_id)} "
+            f"AND (required_roles IS DISTINCT FROM {roles} "
+            f"OR minimum_clearance IS DISTINCT FROM {clearance}) RETURNING document_id) "
+            "INSERT INTO audit_events (actor_id, action, resource_type, resource_id, "
+            "decision, reason, metadata) "
+            "SELECT 'multinational_lab.sql_export', 'ACCESS_REQUIREMENTS_ALIGNED', "
+            "'document_version', document_id, 'UPDATED', 'seed reload', "
+            f"jsonb_build_object('required_roles', {roles}, 'minimum_clearance', {clearance}) "
+            "FROM aligned;"
         )
         for group in doc.allowed_groups:
             lines.append(
