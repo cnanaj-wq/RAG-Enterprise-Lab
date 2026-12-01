@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG d'entreprise gouverné — Même question, bonne réponse, bonne personne</title>
+<meta name="description" content="Un assistant documentaire IA qui applique les droits de chacun (pays, business unit, rôle, habilitation) avant de chercher. Démonstration vidéo, architecture et démarche.">
+<meta property="og:title" content="RAG d'entreprise gouverné">
+<meta property="og:description" content="Même question, bonne réponse, bonne personne : contrôle d'accès avant la recherche, sources citées, journal d'audit.">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #FBF8F2; --paper: #FFFFFF; --champagne: #F4E8D0; --champagne-soft: #FAF3E5;
+    --gold: #B08D57; --gold-dark: #85663A; --ink: #1D1A16; --ink-soft: #3A342C; --muted: #776D60;
+    --line: #E8DFCF; --allow: #2F5D43; --allow-bg: #EAF1EC; --deny: #7B2D2D; --deny-bg: #F7EAE8;
+    --serif: "Cormorant Garamond", "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --shadow: 0 1px 2px rgba(29,26,22,.05), 0 12px 32px rgba(29,26,22,.08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ivory); color: var(--ink); font: 16px/1.6 var(--sans); }
+  a { color: inherit; }
+  img, video { max-width: 100%; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  @media (max-width: 640px) { .wrap { padding: 0 16px; } }
+
+  /* Navigation */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(29,26,22,.96); border-bottom: 1px solid var(--gold-dark); }
+  nav .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
+  .mono { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; color: var(--gold); font: 600 16px/1 var(--serif); }
+  .brand { color: #F7EEDC; font: 600 19px/1 var(--serif); letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; }
+  nav .links { margin-left: auto; display: flex; gap: 22px; }
+  nav .links a { color: #D9C59C; text-decoration: none; font-size: 14px; }
+  nav .links a:hover { color: #fff; }
+  @media (max-width: 760px) { nav .links { display: none; } }
+
+  /* Héros */
+  .hero { background: radial-gradient(1200px 500px at 70% -10%, #3A3126 0%, #1D1A16 60%); color: var(--champagne); padding: 84px 0 96px; border-bottom: 1px solid var(--gold-dark); }
+  .eyebrow { font-size: 12px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .hero h1 { font: 600 clamp(40px, 6vw, 72px)/1.04 var(--serif); margin: 14px 0 22px; color: #F7EEDC; letter-spacing: .5px; }
+  .hero h1 em { font-style: normal; color: #E2C48D; }
+  .hero p.lead { font-size: clamp(17px, 2vw, 20px); color: #D9C9A8; max-width: 760px; margin: 0; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; letter-spacing: .3px; transition: transform .15s, background .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.gold { background: var(--gold); color: var(--ink); }
+  .btn.gold:hover { background: #C29F68; }
+  .btn.line { border: 1px solid rgba(176,141,87,.7); color: #EAD9B6; }
+  .btn.line:hover { background: rgba(176,141,87,.12); }
+  .btn.dark { background: var(--ink); color: var(--champagne); }
+  .facts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; margin-top: 56px; background: rgba(176,141,87,.35); border: 1px solid rgba(176,141,87,.35); border-radius: 16px; overflow: hidden; }
+  .fact { background: #221E19; padding: 18px 16px; }
+  .fact b { display: block; font: 600 30px/1.1 var(--serif); color: #F2E3C3; }
+  .fact span { font-size: 12.5px; color: #BFAE8C; }
+  @media (max-width: 900px) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  section { padding: 88px 0; }
+  section.alt { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font: 600 clamp(30px, 4vw, 44px)/1.12 var(--serif); margin: 10px 0 14px; }
+  .intro { color: var(--muted); max-width: 720px; font-size: 18px; margin: 0 0 40px; }
+
+  /* Vidéo */
+  .video { margin-top: -64px; position: relative; z-index: 2; }
+  .frame { background: var(--ink); border: 1px solid var(--gold-dark); border-radius: 18px; padding: 10px; box-shadow: 0 30px 80px rgba(29,26,22,.35); }
+  .frame video { width: 100%; border-radius: 12px; aspect-ratio: 16 / 9; background: #000; }
+  .caption { text-align: center; color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  /* Cartes */
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: 1fr; } }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 26px; box-shadow: var(--shadow); }
+  .card .ico { font-size: 28px; }
+  .card h3 { font: 600 24px/1.2 var(--serif); margin: 10px 0 8px; }
+  .card p { margin: 0; color: var(--ink-soft); }
+
+  /* Démonstration en images */
+  .show { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; margin-bottom: 72px; }
+  .show:last-child { margin-bottom: 0; }
+  .show.rev .shot { order: 2; }
+  @media (max-width: 900px) { .show { grid-template-columns: 1fr; gap: 22px; } .show.rev .shot { order: 0; } }
+  .shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #fff; }
+  .show h3 { font: 600 30px/1.15 var(--serif); margin: 8px 0 12px; }
+  .show p { color: var(--ink-soft); margin: 0 0 12px; }
+  .tag { display: inline-flex; gap: 6px; align-items: center; border-radius: 999px; padding: 3px 11px; font-weight: 600; font-size: 13px; }
+  .tag.ok { background: var(--allow-bg); color: var(--allow); }
+  .tag.no { background: var(--deny-bg); color: var(--deny); }
+  .tag.au { background: var(--champagne); color: var(--gold-dark); }
+  ul.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  ul.ticks li { padding-left: 26px; position: relative; color: var(--ink-soft); }
+  ul.ticks li::before { content: "◆"; position: absolute; left: 4px; top: 1px; color: var(--gold); font-size: 12px; }
+
+  /* Chaîne de traitement */
+  .pipe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; counter-reset: s; }
+  @media (max-width: 900px) { .pipe { grid-template-columns: 1fr; } }
+  .step { position: relative; background: var(--champagne-soft); border: 1px solid var(--line); border-radius: 14px; padding: 20px 18px; counter-increment: s; }
+  .step::before { content: counter(s, decimal-leading-zero); font: 600 14px/1 var(--sans); color: var(--gold-dark); letter-spacing: 1px; }
+  .step h4 { font: 600 21px/1.2 var(--serif); margin: 8px 0 6px; }
+  .step p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .step.key { background: var(--ink); color: var(--champagne); border-color: var(--ink); }
+  .step.key p { color: #D7C7A6; }
+  .step.key::before { color: var(--gold); }
+  .rule { margin-top: 22px; padding: 16px 20px; border-left: 3px solid var(--gold); background: var(--paper); border-radius: 0 12px 12px 0; color: var(--ink-soft); }
+  .rule b { color: var(--ink); }
+
+  /* Démarche */
+  .phases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 900px) { .phases { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .phases { grid-template-columns: 1fr; } }
+  .phase { border-top: 2px solid var(--gold); padding-top: 16px; }
+  .phase .n { font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold-dark); font-weight: 600; }
+  .phase h4 { font: 600 24px/1.2 var(--serif); margin: 6px 0 8px; }
+  .phase p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+  .stack { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+  .chip small { color: var(--muted); }
+
+  .cta { background: var(--ink); color: var(--champagne); text-align: center; }
+  .cta h2 { color: #F7EEDC; }
+  .cta p { color: #D2C19E; max-width: 680px; margin: 0 auto; font-size: 18px; }
+  .cta .ctas { justify-content: center; }
+  footer { background: #15130F; color: #9C8E74; font-size: 13px; padding: 26px 0; }
+  footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="mono">RG</div>
+    <a class="brand" href="#top">RAG gouverné</a>
+    <div class="links">
+      <a href="#demo">Démo</a>
+      <a href="#enjeux">Enjeux</a>
+      <a href="#fonctionnement">Fonctionnement</a>
+      <a href="#demarche">Démarche</a>
+      <a href="https://github.com/cnanaj-wq/RAG-Enterprise-Lab">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Assistant documentaire IA · RAG d'entreprise gouverné</div>
+    <h1>Même question.<br><em>Bonne réponse.</em> Bonne personne.</h1>
+    <p class="lead">Un assistant IA qui applique les droits de chacun — pays, business unit, rôle, habilitation — <b>avant même de chercher</b>.
+      Aucune source interdite n'atteint le modèle, chaque réponse cite son document, chaque question est tracée.</p>
+    <div class="ctas">
+      <a class="btn gold" href="#demo">▶ Voir la démo · 1 min 15</a>
+      <a class="btn line" href="https://github.com/cnanaj-wq/RAG-Enterprise-Lab">Explorer le code</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>14</b><span>pays</span></div>
+      <div class="fact"><b>4</b><span>business units</span></div>
+      <div class="fact"><b>165</b><span>documents PDF</span></div>
+      <div class="fact"><b>60</b><span>profils d'accès</span></div>
+      <div class="fact"><b>185</b><span>tests automatisés</span></div>
+      <div class="fact"><b>~10 ms</b><span>par réponse, mesuré en local</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap video" id="demo">
+  <div class="frame">
+    <video controls playsinline preload="metadata" poster="assets/poster.jpg">
+      <source src="assets/demo.mp4" type="video/mp4">
+      Votre navigateur ne lit pas la vidéo : <a href="assets/demo.mp4">télécharger la démo (MP4)</a>.
+    </video>
+  </div>
+  <p class="caption">Démo réelle de l'interface, moteur PostgreSQL : Suisse, France, stagiaire, consultant externe, comparaison de 13 profils, journal d'audit.</p>
+</div>
+
+<section id="enjeux">
+  <div class="wrap">
+    <div class="eyebrow">Le problème</div>
+    <h2>Étendre un GPT interne à plusieurs pays, c'est trois risques</h2>
+    <p class="intro">Un assistant qui fonctionne dans une entité ne se duplique pas tel quel. Les règles diffèrent d'un pays à l'autre, et certains documents ne doivent être lus que par quelques personnes.</p>
+    <div class="grid3">
+      <div class="card"><div class="ico">⚠️</div><h3>La mauvaise réponse</h3><p>Le conseiller suisse reçoit la remise applicable en France, ou une politique déjà remplacée. La réponse est fluide, sourcée en apparence, et fausse.</p></div>
+      <div class="card"><div class="ico">🔓</div><h3>La fuite par le contexte</h3><p>Un contrat confidentiel se retrouve dans le contexte envoyé au modèle. Une consigne « ne divulgue pas » dans le prompt ne protège rien : il faut filtrer avant.</p></div>
+      <div class="card"><div class="ico">🧩</div><h3>Des assistants qui divergent</h3><p>Une copie par pays et par BU, ce sont des dizaines d'assistants à maintenir. Un socle commun et des règles d'accès valent mieux que des clones.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="preuves">
+  <div class="wrap">
+    <div class="eyebrow">Ce que montre la démo</div>
+    <h2>Les droits sont visibles, vérifiables, tracés</h2>
+    <p class="intro">Chaque écran ci-dessous est une capture de l'application en fonctionnement.</p>
+
+    <div class="show">
+      <div class="shot"><img src="assets/site_answer.jpg" alt="Réponse autorisée pour un conseiller suisse : remise VIP 10 %, document faisant foi MN-CH-0001" loading="lazy"></div>
+      <div>
+        <span class="tag ok">✅ Accès autorisé</span>
+        <h3>La bonne réponse selon le pays</h3>
+        <p>La même question sur la remise VIP donne 10 % en Suisse et 20 % en France. Chacun ne voit que la politique de son pays, dans sa version en vigueur.</p>
+        <ul class="ticks">
+          <li>Document faisant foi, date d'effet et version affichés</li>
+          <li>Versions remplacées écartées automatiquement</li>
+          <li>Temps de réponse mesuré à chaque question</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="show rev">
+      <div class="shot"><img src="assets/site_refus.jpg" alt="Accès refusé pour une stagiaire : refus RBAC sur 4 documents contractuels, aucun document transmis au LLM" loading="lazy"></div>
+      <div>
+        <span class="tag no">🔒 Accès refusé</span>
+        <h3>Même groupe, mais pas le bon rôle</h3>
+        <p>La stagiaire Wholesale appartient au bon groupe, mais son rôle ne permet pas de lire les contrats distributeurs. Le consultant externe a le bon rôle, mais pas l'habilitation.</p>
+        <ul class="ticks">
+          <li>ACL, puis rôle (RBAC), puis habilitation (ABAC) — le premier refus arrête tout</li>
+          <li>Message de refus neutre, sans indice sur le contenu</li>
+          <li>Contexte transmis au modèle : aucun document</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="show">
+      <div class="shot"><img src="assets/site_compare.jpg" alt="Comparaison de 13 profils sur la même question : un seul accès autorisé" loading="lazy"></div>
+      <div>
+        <span class="tag au">⚖️ Comparaison</span>
+        <h3>13 profils, une question, un tableau</h3>
+        <p>La même demande posée à tous les profils d'un coup : on voit immédiatement qui a accès, qui est refusé et pourquoi. C'est l'outil idéal pour valider une matrice d'accès avec le métier et la sécurité.</p>
+      </div>
+    </div>
+
+    <div class="show rev">
+      <div class="shot"><img src="assets/site_journal.jpg" alt="Journal d'audit : volume, taux de refus, refus RBAC et ABAC, temps moyen, liste des requêtes" loading="lazy"></div>
+      <div>
+        <span class="tag au">📜 Journal d'audit</span>
+        <h3>Qui a demandé quoi, et pourquoi la réponse</h3>
+        <p>Chaque question est tracée avant que la réponse ne parte. Si la trace ne peut pas être écrite, la réponse n'est pas délivrée.</p>
+        <ul class="ticks">
+          <li>Identifiants de documents uniquement, jamais leur contenu</li>
+          <li>Lecture réservée au profil d'audit — la direction elle-même n'y a pas accès</li>
+          <li>Taux de refus, motifs, temps moyen et p95</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fonctionnement">
+  <div class="wrap">
+    <div class="eyebrow">Fonctionnement</div>
+    <h2>L'autorisation d'abord, l'IA ensuite</h2>
+    <p class="intro">L'ordre des étapes est la garantie. Un document refusé n'est jamais classé, jamais résumé, jamais envoyé au modèle.</p>
+    <div class="pipe">
+      <div class="step"><h4>Identité</h4><p>Groupes, rôle et habilitation de la personne (Entra ID en cible).</p></div>
+      <div class="step key"><h4>Autorisation</h4><p>ACL → RBAC → ABAC, déterministe, refus par défaut. Appliquée dans PostgreSQL.</p></div>
+      <div class="step"><h4>Périmètre</h4><p>Pays demandé ou pays de l'utilisateur. Demande de précision si ambigu.</p></div>
+      <div class="step"><h4>Recherche</h4><p>Plein texte + vecteurs (pgvector), fusion RRF, version qui fait foi.</p></div>
+      <div class="step"><h4>Réponse</h4><p>Le LLM ne voit que les extraits autorisés et cite ses sources.</p></div>
+    </div>
+    <div class="rule"><b>Règle non négociable :</b> le modèle de langage ne décide jamais des droits. Ni le prompt, ni le juge d'évaluation, ni l'assistant ne prononcent un « autorisé ». Seul un moteur de règles testé le fait.</div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Fiabilité</div>
+    <h2>Ce qui est vérifié, pas seulement affirmé</h2>
+    <div class="grid3">
+      <div class="card"><div class="ico">🧪</div><h3>185 tests automatisés</h3><p>Pour 60 profils et des questions types, aucun document refusé n'apparaît dans le contexte du modèle. L'ordre des refus est testé.</p></div>
+      <div class="card"><div class="ico">🐘</div><h3>Deux moteurs, mêmes décisions</h3><p>Le moteur Python et PostgreSQL rendent la même décision d'accès pour chaque profil. La comparaison a d'ailleurs révélé — et fait corriger — deux politiques contradictoires en vigueur.</p></div>
+      <div class="card"><div class="ico">📐</div><h3>Matrice d'accès testée</h3><p>La matrice décrite dans l'expression des besoins est vérifiée par un test : si une règle change, la documentation et le code ne peuvent plus diverger en silence.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demarche">
+  <div class="wrap">
+    <div class="eyebrow">Démarche</div>
+    <h2>Du besoin métier au pilote, sans brûler les étapes</h2>
+    <p class="intro">On ne complexifie pas l'architecture avant d'avoir validé le premier cas d'usage avec ceux qui l'utiliseront.</p>
+    <div class="phases">
+      <div class="phase"><div class="n">Étape 1</div><h4>Cadrage</h4><p>Entretiens pays et BU, inventaire documentaire, règles d'accès formalisées et validées par la sécurité.</p></div>
+      <div class="phase"><div class="n">Étape 2</div><h4>Prototype</h4><p>Un pays, deux BU, des documents réels et des questions de test fournies par le métier.</p></div>
+      <div class="phase"><div class="n">Étape 3</div><h4>Pilote</h4><p>Deux ou trois pays, utilisateurs réels, mesure de la qualité des réponses et des refus.</p></div>
+      <div class="phase"><div class="n">Étape 4</div><h4>Extension</h4><p>Déploiement par zone : un socle commun, des règles par pays, un journal pour l'audit.</p></div>
+    </div>
+    <div style="margin-top: 40px" class="stack">
+      <a class="chip" href="https://github.com/cnanaj-wq/RAG-Enterprise-Lab/blob/main/docs/multinational/note-de-cadrage.md">📄 Note de cadrage</a>
+      <a class="chip" href="https://github.com/cnanaj-wq/RAG-Enterprise-Lab/blob/main/docs/multinational/besoins-metier.md">📋 Expression des besoins métier</a>
+      <a class="chip" href="https://github.com/cnanaj-wq/RAG-Enterprise-Lab/blob/main/docs/multinational/README.md">🧭 Documentation du lab</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Briques techniques</div>
+    <h2>Des composants standards, gouvernés</h2>
+    <div class="stack">
+      <span class="chip">PostgreSQL <small>· registre, ACL, audit</small></span>
+      <span class="chip">pgvector <small>· recherche sémantique</small></span>
+      <span class="chip">Full-Text Search <small>· recherche lexicale</small></span>
+      <span class="chip">Python · FastAPI</span>
+      <span class="chip">Claude <small>· réponse après filtrage</small></span>
+      <span class="chip">Docling <small>· parsing documentaire</small></span>
+      <span class="chip">Cloudflare R2 <small>· stockage UE</small></span>
+      <span class="chip">Google Cloud Run</span>
+      <span class="chip">Entra ID <small>· identité, en cible</small></span>
+      <span class="chip">GitHub Actions <small>· tests à chaque modification</small></span>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="eyebrow">Échangeons</div>
+    <h2>Vous déployez un assistant IA interne dans plusieurs entités ?</h2>
+    <p>Parlons de votre premier cas d'usage : quelles questions, quels documents, quelles règles d'accès — et comment le démontrer à votre sécurité.</p>
+    <div class="ctas">
+      <a class="btn gold" href="https://github.com/cnanaj-wq">Prendre contact</a>
+      <a class="btn line" href="#demo">Revoir la démo</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>RAG Enterprise Lab · laboratoire de RAG d'entreprise gouverné</span>
+    <a href="https://github.com/cnanaj-wq/RAG-Enterprise-Lab">github.com/cnanaj-wq/RAG-Enterprise-Lab</a>
+  </div>
+</footer>
+</body>
+</html>
