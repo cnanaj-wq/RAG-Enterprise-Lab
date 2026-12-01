@@ -89,6 +89,20 @@ def test_every_country_has_one_current_commercial_policy_and_users(dataset):
         assert any(u.country_code == country.code for u in dataset.users)
 
 
+def test_at_most_one_policy_in_force_per_type_bu_and_country(dataset):
+    """Pas de politiques contradictoires simultanément en vigueur."""
+    from collections import Counter
+
+    distinct = {DocType.AVENANT_CONTRAT_DISTRIBUTION, DocType.ACCORD_CONCESSION}
+    in_force = Counter(
+        (d.country_code, d.document_type, d.business_unit)
+        for d in dataset.documents
+        if d.country_code and d.status is not DocStatus.SUPERSEDED
+        and d.document_type not in distinct
+    )
+    assert all(n == 1 for n in in_force.values())
+
+
 def test_every_document_has_a_non_empty_acl(dataset):
     assert all(d.allowed_groups for d in dataset.documents)
 
@@ -242,7 +256,8 @@ def test_documented_access_matrix_matches_engine(dataset, index):
 def test_superseded_policy_is_discarded(dataset, index):
     answer = index.ask(dataset.user("NV-FR-RETAIL"), VIP)
     superseded = [d.document_id for d in dataset.documents_for_country("FR")
-                  if d.status is DocStatus.SUPERSEDED]
+                  if d.status is DocStatus.SUPERSEDED
+                  and d.document_type is DocType.POLITIQUE_COMMERCIALE]
     assert superseded
     assert not set(superseded) & set(answer.context_document_ids)
     assert set(superseded) <= set(answer.discarded_versions)
@@ -348,9 +363,82 @@ def test_scope_migration_filters_acl_before_scope_and_ranking():
     assert "acl.group_name = any(p_caller_groups)" in sql
 
 
+def test_rbac_abac_migration_decides_before_ranking():
+    sql = (ROOT / "database" / "migrations" / "0004_rbac_abac_sql.sql").read_text(
+        encoding="utf-8").lower()
+    decision = sql.index("create or replace function document_access_decision")
+    assert sql.index("'acl_no_match'", decision) < sql.index("'rbac_role_missing'", decision) \
+        < sql.index("'abac_clearance_insufficient'", decision)
+    search = sql.index("create or replace function search_governed_chunks")
+    assert sql.index("authorized_versions as materialized", search) \
+        < sql.index("in_scope as materialized", search) < sql.index("lexical as (", search)
+    # Les fonctions ACL-only deviennent fail closed.
+    assert "cardinality(dv.required_roles) = 0" in sql
+    assert "array[]::text[], null," in sql
+
+
+def test_sql_export_writes_access_requirements_with_audit(dataset):
+    sql = export_sql(dataset)
+    assert "required_roles, minimum_clearance" in sql
+    assert "ACCESS_REQUIREMENTS_ALIGNED" in sql
+    assert "'ELEVATED'" in sql
+
+
+def test_sql_query_text_keeps_accents_and_drops_country_names():
+    from rag_enterprise_lab.multinational.sql_engine import sql_query_text
+
+    text = sql_query_text("Quelle est la remise autorisée en Suisse ?", {"suisse"})
+    assert "autorisée" in text and "remise" in text
+    assert "suisse" not in text and "quelle" not in text
+
+
+_PG = pytest.mark.skipif(not os.environ.get("RAG_LAB_PG_DSN"),
+                         reason="RAG_LAB_PG_DSN absent : pas de PostgreSQL de test")
+
+
 @pytest.mark.postgres
-@pytest.mark.skipif(not os.environ.get("RAG_LAB_PG_DSN"),
-                    reason="RAG_LAB_PG_DSN absent : pas de PostgreSQL de test")
+@_PG
+def test_postgres_rbac_abac_and_parity_with_local_engine(dataset, index):
+    psycopg = pytest.importorskip("psycopg")
+    from rag_enterprise_lab.multinational.sql_engine import SqlGovernedIndex
+
+    dsn = os.environ["RAG_LAB_PG_DSN"]
+    with psycopg.connect(dsn, autocommit=True) as conn:
+        conn.execute(export_sql(dataset))
+        # Second chargement : idempotent, aucun nouvel événement d'alignement.
+        before = conn.execute("SELECT count(*) FROM audit_events").fetchone()[0]
+        conn.execute(export_sql(dataset))
+        assert conn.execute("SELECT count(*) FROM audit_events").fetchone()[0] == before
+        query = "marge or distributeur or avenant"
+        for user_id, expected in (("NV-FR-WHOLESALE", True), ("NV-FR-WHOLESALE-INTERN", False),
+                                  ("NV-FR-WHOLESALE-EXTERNAL", False)):
+            user = dataset.user(user_id)
+            rows = conn.execute(
+                "SELECT document_id FROM search_governed_chunks(%s, %s, %s, %s, %s, NULL, 5)",
+                (query, user.groups, user.roles, user.clearance.value, ["FR"]),
+            ).fetchall()
+            assert bool(rows) is expected, user_id
+        # Fonction ACL-only : fail closed sur les avenants, même pour un KAM.
+        kam = dataset.user("NV-FR-WHOLESALE")
+        rows = conn.execute(
+            "SELECT document_id FROM search_authorized_chunks_in_scope(%s, %s, %s, NULL, 5)",
+            (query, kam.groups, ["FR"]),
+        ).fetchall()
+        assert rows == []
+
+    sql = SqlGovernedIndex(dataset, dsn)
+    questions = [VIP, VIP_CH, MARGIN, "Quel est le plafond de paiement en espèces ?"]
+    for user in dataset.users:
+        for question in questions:
+            local, remote = index.ask(user, question), sql.ask(user, question)
+            assert local.outcome is remote.outcome, (user.user_id, question)
+            assert local.context_document_ids[:1] == remote.context_document_ids[:1]
+            for doc in remote.sources:
+                assert index.access_decision(user, doc).allowed
+
+
+@pytest.mark.postgres
+@_PG
 def test_postgres_scoped_search(dataset):
     psycopg = pytest.importorskip("psycopg")
     with psycopg.connect(os.environ["RAG_LAB_PG_DSN"], autocommit=True) as conn:

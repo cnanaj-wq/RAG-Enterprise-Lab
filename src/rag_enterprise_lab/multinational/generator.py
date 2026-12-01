@@ -548,7 +548,46 @@ def _country_documents(country: Country, count: int, seed: int) -> list[LabDocum
                 DocStatus.APPROVED
             )
             docs.append(make(doc_type, bu, year, status, f"{doc_type.value}-{len(docs)}"))
-    return docs
+    return _chain_versions(country, docs)
+
+
+# Types « contrat » : chaque document est un engagement distinct (partenaire,
+# numéro d'avenant). Les autres types sont des politiques : un seul document en
+# vigueur par (type, BU, pays), les précédents sont des versions remplacées.
+_DISTINCT_DOCUMENT_TYPES = frozenset(
+    {DocType.AVENANT_CONTRAT_DISTRIBUTION, DocType.ACCORD_CONCESSION}
+)
+
+
+def _chain_versions(country: Country, docs: list[LabDocument]) -> list[LabDocument]:
+    """Relie les politiques de même type et même périmètre en chaîne de versions.
+
+    Évite deux documents « en vigueur » contradictoires (ex. deux notes de
+    conformité avec des plafonds différents) : seule la plus récente fait foi.
+    """
+    groups: dict[tuple[DocType, BusinessUnit | None], list[int]] = {}
+    for index, doc in enumerate(docs):
+        if doc.document_type in _DISTINCT_DOCUMENT_TYPES:
+            continue
+        if doc.document_type is DocType.POLITIQUE_COMMERCIALE:
+            continue  # chaîne déjà construite (2025 -> 2026)
+        groups.setdefault((doc.document_type, doc.business_unit), []).append(index)
+
+    result = list(docs)
+    for (doc_type, bu), indexes in groups.items():
+        ordered = sorted(indexes, key=lambda i: (docs[i].valid_from, docs[i].document_id))
+        logical_id = f"MN-{country.code}-{doc_type.value}-{bu.value if bu else 'PAYS'}"
+        previous: str | None = None
+        for rank, i in enumerate(ordered):
+            is_last = rank == len(ordered) - 1
+            result[i] = docs[i].model_copy(update={
+                "logical_id": logical_id,
+                "version_label": f"v{rank + 1}",
+                "supersedes": previous,
+                "status": docs[i].status if is_last else DocStatus.SUPERSEDED,
+            })
+            previous = docs[i].document_id
+    return result
 
 
 def _users(seed: int) -> list[LabUser]:
