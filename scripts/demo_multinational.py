@@ -65,6 +65,8 @@ def build_index(dataset: LabDataset, from_pdf: bool) -> GovernedIndex:
 def show(user: LabUser, question: str, answer: GovernedAnswer, llm: str) -> None:
     print(f"\n👤 {user.display_name} — {user.job_title} [{user.user_id}]")
     print(f"   Groupes : {', '.join(user.groups)}")
+    print(f"   Rôle : {', '.join(user.roles)} · Habilitation : {user.clearance.value} · "
+          f"Contrat : {user.employment_type}")
     print(f"❓ {question}")
     print(f"   Chunks autorisés avant ranking : {answer.authorized_chunk_count}")
     if answer.outcome is Outcome.ANSWERED and llm == "claude":
@@ -77,6 +79,9 @@ def show(user: LabUser, question: str, answer: GovernedAnswer, llm: str) -> None
         print(f"   Contexte transmis au LLM : {', '.join(answer.context_document_ids)}")
     if answer.discarded_versions:
         print(f"   Versions écartées (remplacées) : {', '.join(answer.discarded_versions)}")
+    if answer.denied_after_acl:
+        detail = ", ".join(f"{reason} x{count}" for reason, count in answer.denied_after_acl.items())
+        print(f"   Trace d'audit — documents admis par l'ACL puis refusés : {detail}")
 
 
 def scenario(index: GovernedIndex, llm: str) -> None:
@@ -95,7 +100,7 @@ def scenario(index: GovernedIndex, llm: str) -> None:
         print(f"{country.name:<22}{user.user_id:<20}{value:<12}{source}")
 
     print("\n" + "=" * 78)
-    print("2. Contrôle d'accès : pays, BU et management de zone")
+    print("2. Contrôle d'accès ACL : pays, BU et management de zone")
     print("=" * 78)
     cases = [
         ("NV-FR-RETAIL", VIP_QUESTION),
@@ -104,20 +109,26 @@ def scenario(index: GovernedIndex, llm: str) -> None:
         ("NV-ZONE-APAC", "Quelle est la remise maximale pour un client VIP en Suisse ?"),
         ("NV-ZONE-EMEA", VIP_QUESTION),
         ("NV-FR-RETAIL", "Quelle est la marge distributeur prévue par l'avenant ?"),
-        ("NV-FR-WHOLESALE", "Quelle est la marge distributeur prévue par l'avenant ?"),
         ("NV-JP-RETAIL", "Quel est l'outil d'IA générative autorisé pour les données clients ?"),
     ]
     for user_id, question in cases:
         show(ds.user(user_id), question, index.ask(ds.user(user_id), question), llm)
 
     print("\n" + "=" * 78)
-    print("3. Anti-pattern : ranking SANS filtrage préalable (jamais envoyé au LLM)")
+    print("3. RBAC / ABAC : mêmes groupes, résultat différent selon le rôle et l'habilitation")
+    print("=" * 78)
+    margin = "Quelle est la marge distributeur prévue par l'avenant ?"
+    for user_id in ("NV-FR-WHOLESALE", "NV-FR-WHOLESALE-INTERN", "NV-FR-WHOLESALE-EXTERNAL"):
+        show(ds.user(user_id), margin, index.ask(ds.user(user_id), margin), llm)
+
+    print("\n" + "=" * 78)
+    print("4. Anti-pattern : ranking SANS filtrage préalable (jamais envoyé au LLM)")
     print("=" * 78)
     user = ds.user("NV-FR-RETAIL")
     question = "Quelle est la remise maximale pour un client VIP en Suisse ?"
     naive = index.ask_naive(question)
     leaked = [h.chunk.document.document_id for h in naive
-              if not set(h.chunk.document.allowed_groups) & set(user.groups)]
+              if not index.access_decision(user, h.chunk.document).allowed]
     print(f"Profil {user.user_id}, question : {question}")
     print(f"Top {len(naive)} sans filtrage : "
           f"{', '.join(h.chunk.document.document_id for h in naive)}")

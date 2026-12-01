@@ -12,6 +12,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
+from rag_enterprise_lab.domain.organization import Clearance
 from rag_enterprise_lab.multinational.catalog import (
     BU_LABELS,
     COUNTRIES,
@@ -30,6 +31,7 @@ from rag_enterprise_lab.multinational.catalog import (
     document_acl,
     zone_management_group,
 )
+from rag_enterprise_lab.multinational.policy import LabRole, document_requirements
 
 DEFAULT_SEED = 2026
 
@@ -71,6 +73,10 @@ class LabDocument(BaseModel):
     valid_from: date
     classification: str
     allowed_groups: list[str]
+    # RBAC : un des rôles listés est requis (liste vide = pas d'exigence de rôle).
+    required_roles: list[str] = Field(default_factory=list)
+    # ABAC : habilitation minimale (None = pas d'exigence).
+    minimum_clearance: Clearance | None = None
     supersedes: str | None = None
     facts: dict[str, str] = Field(default_factory=dict)
     sections: list[Section]
@@ -89,6 +95,9 @@ class LabUser(BaseModel):
     zone: Zone | None
     business_unit: BusinessUnit | None
     groups: list[str]
+    roles: list[str] = Field(default_factory=list)
+    clearance: Clearance = Clearance.STANDARD
+    employment_type: str = "CDI"
 
 
 class LabDataset(BaseModel):
@@ -131,6 +140,13 @@ _PARTNERS = (
     "Galeries Orion", "Maison Belvedere", "Atelier Saphir", "Grands Magasins Astra",
     "Boutiques Meridien", "Concept Store Lys", "Duty Free Horizon", "Comptoir Ambre",
 )
+
+_BU_ROLES: dict[BusinessUnit, LabRole] = {
+    BusinessUnit.RETAIL: LabRole.SALES_ADVISOR,
+    BusinessUnit.WHOLESALE: LabRole.KEY_ACCOUNT_MANAGER,
+    BusinessUnit.ECOMMERCE: LabRole.ECOMMERCE_MANAGER,
+    BusinessUnit.TRAVEL_RETAIL: LabRole.TRAVEL_RETAIL_MANAGER,
+}
 
 _JOB_TITLES: dict[BusinessUnit, str] = {
     BusinessUnit.RETAIL: "Conseiller·e de vente boutique",
@@ -489,6 +505,8 @@ def _country_documents(country: Country, count: int, seed: int) -> list[LabDocum
             else date(year, 1, 1),
             classification="CONFIDENTIAL" if confidential else "INTERNAL",
             allowed_groups=document_acl(country.code, bu),
+            required_roles=document_requirements(doc_type.value)[0],
+            minimum_clearance=document_requirements(doc_type.value)[1],
             supersedes=supersedes,
             facts=facts,
             sections=sections,
@@ -557,6 +575,9 @@ def _users(seed: int) -> list[LabUser]:
                     business_unit=bu,
                     groups=sorted({GROUP_ALL_EMPLOYEES, country_group(country.code),
                                    country_bu_group(country.code, bu)}),
+                    roles=[_BU_ROLES[bu].value],
+                    clearance=(Clearance.ELEVATED if bu is BusinessUnit.WHOLESALE
+                               else Clearance.STANDARD),
                 )
             )
         display, handle = name(country.code, len(country.business_units))
@@ -573,6 +594,8 @@ def _users(seed: int) -> list[LabUser]:
                     {GROUP_ALL_EMPLOYEES, country_group(country.code)}
                     | {country_bu_group(country.code, bu) for bu in country.business_units}
                 ),
+                roles=[LabRole.COUNTRY_MANAGER.value],
+                clearance=Clearance.ELEVATED,
             )
         )
 
@@ -588,6 +611,8 @@ def _users(seed: int) -> list[LabUser]:
                 zone=zone,
                 business_unit=None,
                 groups=sorted({GROUP_ALL_EMPLOYEES, zone_management_group(zone)}),
+                roles=[LabRole.ZONE_DIRECTOR.value],
+                clearance=Clearance.EXECUTIVE,
             )
         )
     display, handle = name(None, 3)
@@ -601,6 +626,43 @@ def _users(seed: int) -> list[LabUser]:
             zone=None,
             business_unit=None,
             groups=sorted({GROUP_ALL_EMPLOYEES, GROUP_COMMERCIAL_DIRECTION}),
+            roles=[LabRole.GROUP_DIRECTOR.value],
+            clearance=Clearance.EXECUTIVE,
+        )
+    )
+
+    # Profils de contrôle RBAC/ABAC : mêmes groupes que le Key Account Manager
+    # France (l'ACL les laisse passer), mais rôle ou habilitation insuffisants.
+    wholesale_fr = sorted({GROUP_ALL_EMPLOYEES, country_group("FR"),
+                           country_bu_group("FR", BusinessUnit.WHOLESALE)})
+    users.append(
+        LabUser(
+            user_id="NV-FR-WHOLESALE-INTERN",
+            display_name="Lina Marchal",
+            email=f"lina.marchal@{CORPORATE_EMAIL_DOMAIN}",
+            job_title="Stagiaire distribution (Wholesale) - France",
+            country_code="FR",
+            zone=Zone.EMEA,
+            business_unit=BusinessUnit.WHOLESALE,
+            groups=wholesale_fr,
+            roles=[LabRole.INTERN.value],
+            clearance=Clearance.STANDARD,
+            employment_type="APPRENTICESHIP",
+        )
+    )
+    users.append(
+        LabUser(
+            user_id="NV-FR-WHOLESALE-EXTERNAL",
+            display_name="Paul Ferrand",
+            email=f"paul.ferrand@{CORPORATE_EMAIL_DOMAIN}",
+            job_title="Consultant externe Key Account Management - France",
+            country_code="FR",
+            zone=Zone.EMEA,
+            business_unit=BusinessUnit.WHOLESALE,
+            groups=wholesale_fr,
+            roles=[LabRole.KEY_ACCOUNT_MANAGER.value],
+            clearance=Clearance.STANDARD,
+            employment_type="FREELANCE",
         )
     )
     return users
