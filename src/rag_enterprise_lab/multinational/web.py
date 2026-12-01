@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import os
 import time
+import uuid
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -19,6 +21,15 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
+from rag_enterprise_lab.multinational.audit import (
+    AuditLog,
+    AuditUnavailableError,
+    MemoryAuditLog,
+    PostgresAuditLog,
+    build_event,
+    can_read_audit,
+    summarize,
+)
 from rag_enterprise_lab.multinational.catalog import BU_LABELS, COUNTRY_BY_CODE, MAISON_NAME
 from rag_enterprise_lab.multinational.generator import (
     DEFAULT_SEED,
@@ -27,6 +38,7 @@ from rag_enterprise_lab.multinational.generator import (
     generate_lab_dataset,
 )
 from rag_enterprise_lab.multinational.retrieval import GovernedAnswer, GovernedIndex, Outcome
+from rag_enterprise_lab.security.acl import RESTRICTED_MESSAGE
 
 STATIC_DIR = Path(__file__).parent / "static"
 
@@ -40,6 +52,7 @@ CONTROL_PROFILES = (
     "NV-FR-WHOLESALE", "NV-FR-WHOLESALE-INTERN", "NV-FR-WHOLESALE-EXTERNAL",
     "NV-ZONE-EMEA", "NV-GROUP-DIRECTION",
 )
+AUDITOR_PROFILE = "NV-GROUP-AUDIT"
 
 SUGGESTED_QUESTIONS = (
     "Quelle est la remise maximale autorisée pour un client VIP ?",
@@ -136,8 +149,13 @@ def answer_payload(answer: GovernedAnswer, elapsed_ms: float) -> dict[str, Any]:
     }
 
 
-def create_app(dataset: LabDataset | None = None, dsn: str | None = None) -> FastAPI:
+def create_app(
+    dataset: LabDataset | None = None,
+    dsn: str | None = None,
+    audit_log: AuditLog | None = None,
+) -> FastAPI:
     dataset = dataset or generate_lab_dataset(DEFAULT_SEED)
+    audit: AuditLog = audit_log or (PostgresAuditLog(dsn) if dsn else MemoryAuditLog())
     engines: dict[str, Engine] = {"local": GovernedIndex(dataset)}
     if dsn:
         from rag_enterprise_lab.multinational.sql_engine import SqlGovernedIndex
@@ -157,10 +175,22 @@ def create_app(dataset: LabDataset | None = None, dsn: str | None = None) -> Fas
             raise HTTPException(status_code=400, detail=f"Moteur indisponible : {name}")
         return engines[name]
 
-    def run(engine: Engine, user: LabUser, question: str) -> dict[str, Any]:
+    def run(engine: Engine, user: LabUser, question: str,
+            batch_id: str | None = None) -> dict[str, Any]:
         start = time.perf_counter()
         answer = engine.ask(user, question)
-        return answer_payload(answer, (time.perf_counter() - start) * 1000)
+        elapsed_ms = (time.perf_counter() - start) * 1000
+        event = build_event(user, question, answer, elapsed_ms, batch_id=batch_id)
+        try:
+            audit.record(event)  # pas de réponse sans trace
+        except AuditUnavailableError as exc:
+            raise HTTPException(
+                status_code=503,
+                detail="Journal d'audit indisponible : réponse non délivrée.",
+            ) from exc
+        payload = answer_payload(answer, elapsed_ms)
+        payload["request_id"] = event.request_id
+        return payload
 
     @app.get("/", response_class=HTMLResponse)
     def index() -> str:
@@ -171,6 +201,7 @@ def create_app(dataset: LabDataset | None = None, dsn: str | None = None) -> Fas
         return {
             "maison": MAISON_NAME,
             "engines": list(engines),
+            "audit_backend": audit.backend,
             "documents": len(dataset.documents),
             "users": len(dataset.users),
             "countries": len(COUNTRY_BY_CODE),
@@ -183,6 +214,7 @@ def create_app(dataset: LabDataset | None = None, dsn: str | None = None) -> Fas
             "featured": profile_payload(dataset.user(FEATURED_PROFILE)),
             "countries": [profile_payload(dataset.user(u)) for u in COUNTRY_PROFILES],
             "controls": [profile_payload(dataset.user(u)) for u in CONTROL_PROFILES],
+            "auditor": profile_payload(dataset.user(AUDITOR_PROFILE)),
         }
 
     @app.post("/api/ask")
@@ -195,11 +227,28 @@ def create_app(dataset: LabDataset | None = None, dsn: str | None = None) -> Fas
     @app.post("/api/compare")
     def compare(request: CompareRequest) -> dict[str, Any]:
         engine = get_engine(request.engine)
+        batch_id = str(uuid.uuid4())
         rows = []
         for user_id in (FEATURED_PROFILE, *COUNTRY_PROFILES, *CONTROL_PROFILES):
             user = dataset.user(user_id)
-            rows.append({"profile": profile_payload(user), **run(engine, user, request.question)})
-        return {"question": request.question, "engine": request.engine, "rows": rows}
+            rows.append({"profile": profile_payload(user),
+                         **run(engine, user, request.question, batch_id)})
+        return {"question": request.question, "engine": request.engine, "rows": rows,
+                "batch_id": batch_id}
+
+    @app.get("/api/audit")
+    def audit_journal(viewer: str, actor_id: str | None = None, outcome: str | None = None,
+                      limit: int = 200) -> dict[str, Any]:
+        reader = get_user(viewer)
+        if not can_read_audit(reader):
+            raise HTTPException(status_code=403, detail=RESTRICTED_MESSAGE)
+        events = audit.recent(max(1, min(limit, 1000)), actor_id=actor_id or None,
+                              outcome=outcome or None)
+        return {
+            "backend": audit.backend,
+            "summary": summarize(events),
+            "events": [asdict(e) for e in events],
+        }
 
     return app
 

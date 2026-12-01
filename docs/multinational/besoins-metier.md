@@ -23,7 +23,8 @@ Légende de la colonne « Lab » : ✅ couvert par le démonstrateur ·
 | Responsable e-commerce | `NV-US-ECOMMERCE` | CGV en ligne, grilles e-commerce | Documents boutiques et distribution |
 | Direction pays | `NV-FR-MANAGER` | Tous les documents de son pays, y compris contrats | Autres pays |
 | Direction commerciale de zone | `NV-ZONE-EMEA` | Comparer les pays de sa zone | Pays hors zone |
-| Direction commerciale groupe | `NV-GROUP-DIRECTION` | Vue tous pays | — |
+| Direction commerciale groupe | `NV-GROUP-DIRECTION` | Vue tous pays | Journal d'audit |
+| Audit & conformité | `NV-GROUP-AUDIT` | Journal des requêtes (qui a demandé quoi) | Contrats, documents pays |
 
 ## 2. Questions types
 
@@ -55,7 +56,7 @@ Légende de la colonne « Lab » : ✅ couvert par le démonstrateur ·
 | US-11 | tout utilisateur | être prévenu quand aucune source ne répond | ne pas recevoir une réponse inventée | « Preuves insuffisantes » ; aucune valeur hors source | ✅ |
 | US-12 | conseiller hors France | poser ma question dans ma langue | être autonome | Réponse dans la langue locale, sources citées | ⬜ |
 | US-13 | propriétaire documentaire | publier une nouvelle version sans intervention technique | garder l'assistant à jour | Nouvelle version indexée, ancienne marquée remplacée | 🟡 (géré par le générateur, pas de workflow de publication) |
-| US-14 | auditeur | retrouver qui a demandé quoi et quelles sources ont été utilisées | contrôler a posteriori | Journal : utilisateur, question, décisions d'accès, sources | 🟡 (trace affichée en démo ; table `audit_events` non alimentée) |
+| US-14 | auditeur | retrouver qui a demandé quoi et quelles sources ont été utilisées | contrôler a posteriori | Journal : utilisateur, question, décisions d'accès, sources ; lecture réservée à l'audit | ✅ (onglet Journal ; `audit_events` sur PostgreSQL) |
 
 ## 4. Règles de gestion
 
@@ -90,7 +91,7 @@ Cette matrice est vérifiée automatiquement par
 | Besoin | Attendu | Lab |
 |---|---|---|
 | Sécurité | Contrôle d'accès déterministe, testé automatiquement | ✅ (local et SQL) |
-| Traçabilité | Source et décision d'accès conservées | 🟡 |
+| Traçabilité | Source et décision d'accès conservées ; pas de réponse sans trace | ✅ |
 | Reproductibilité | Même entrée, même résultat de recherche | ✅ |
 | Confidentialité des secrets | Clés hors du code et hors Git | ✅ |
 | Performance | Délai de réponse acceptable pour un usage en boutique | 🟡 affiché dans l'interface (ordre de 10 ms en local sur 165 documents) ; pas de test de charge |

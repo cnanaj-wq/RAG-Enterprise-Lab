@@ -156,7 +156,8 @@ accès à la plateforme. **Elles ne sont pas estimées dans cette note.**
 
 | Élément | État |
 |---|---|
-| 14 pays, 4 BU, 165 documents PDF, 59 profils | fait |
+| 14 pays, 4 BU, 165 documents PDF, 60 profils | fait |
+| Journal d'audit des requêtes (qui a demandé quoi), lecture réservée à l'audit | fait (mémoire ou `audit_events`) |
 | ACL pays / BU avant le ranking | fait (moteur local et SQL) |
 | RBAC (rôle) et ABAC (habilitation) | fait (moteur local et PostgreSQL, parité testée) |
 | Version qui fait foi | fait (politique 2025 remplacée par 2026) |

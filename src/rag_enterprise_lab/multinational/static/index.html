@@ -157,6 +157,33 @@
   .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .muted { color: var(--muted); font-style: italic; }
 
+  /* Onglets */
+  .tabs { max-width: 1320px; margin: 0 auto; padding: 18px 24px 0; display: flex; gap: 6px; border-bottom: 1px solid var(--line); }
+  .tab { background: transparent; border: 1px solid transparent; border-bottom: 0; border-radius: 12px 12px 0 0; padding: 10px 18px; cursor: pointer; color: var(--muted); font-weight: 600; letter-spacing: .3px; margin-bottom: -1px; }
+  .tab.on { background: var(--paper); border-color: var(--line); color: var(--ink); box-shadow: inset 0 2px 0 var(--gold); }
+  @media (max-width: 980px) { .tabs { padding: 14px 16px 0; } }
+  .journal { max-width: 1320px; margin: 0 auto; padding: 24px; display: grid; gap: 20px; }
+  @media (max-width: 980px) { .journal { padding: 16px; } }
+  .journal-head { padding: 18px 20px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .journal-head h2 { margin: 0; }
+  .viewer { color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 1100px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tile { padding: 14px 16px; }
+  .tile .k { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-dark); font-weight: 600; }
+  .tile .v { font: 600 28px/1.15 var(--serif); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .tile .s { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  .journal > * { min-width: 0; }
+  .who { font-size: 12px; color: var(--muted); }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  select { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--ivory); font: inherit; color: inherit; max-width: 100%; }
+  .locked { padding: 32px 20px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+  .locked .big { font-size: 34px; }
+  .q { max-width: 340px; }
+  .rid { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; color: var(--muted); }
+  [hidden] { display: none !important; }
+
   footer { max-width: 1320px; margin: 0 auto; padding: 0 24px 28px; color: var(--muted); font-size: 12px; }
 </style>
 </head>
@@ -178,7 +205,12 @@
   </div>
 </header>
 
-<main>
+<nav class="tabs" role="tablist" aria-label="Vues">
+  <button class="tab on" id="tab-assistant" type="button" role="tab">💬 Assistant</button>
+  <button class="tab" id="tab-journal" type="button" role="tab">📜 Journal d'audit</button>
+</nav>
+
+<main id="view-assistant">
   <aside class="card profiles" aria-label="Profils">
     <div class="eyebrow">Profil mis en avant</div>
     <div id="featured"></div>
@@ -186,6 +218,8 @@
     <div class="grid" id="countries"></div>
     <div class="eyebrow">Profils de contrôle — rôle et habilitation</div>
     <div class="stack" id="controls"></div>
+    <div class="eyebrow">Audit & conformité — lecture du journal</div>
+    <div class="stack" id="auditor"></div>
   </aside>
 
   <section class="work">
@@ -216,6 +250,27 @@
     </div>
   </section>
 </main>
+
+<section class="journal" id="view-journal" hidden>
+  <div class="card journal-head">
+    <h2>📜 Journal d'audit — qui a demandé quoi</h2>
+    <span class="viewer" id="journal-viewer"></span>
+    <div class="spacer"></div>
+    <div class="filters" id="journal-filters">
+      <select id="f-actor" aria-label="Profil"><option value="">Tous les profils</option></select>
+      <select id="f-outcome" aria-label="Décision">
+        <option value="">Toutes les décisions</option>
+        <option value="ANSWERED">✅ Accès autorisé</option>
+        <option value="RESTRICTED">🔒 Accès refusé</option>
+        <option value="CLARIFICATION_NEEDED">🧭 Précision requise</option>
+        <option value="INSUFFICIENT_EVIDENCE">🔎 Preuves insuffisantes</option>
+      </select>
+      <button class="btn ghost" id="journal-refresh" type="button">↻ Actualiser</button>
+    </div>
+  </div>
+  <div id="journal-body"></div>
+</section>
+
 <footer>
   Démonstrateur sur données 100 % fictives. Les identités sont simulées par sélection de profil : ce n'est pas une authentification.
   Le contrôle d'accès est déterministe et appliqué avant la recherche ; aucun modèle de langage ne décide des droits.
@@ -228,6 +283,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 
 async function api(path, body) {
   const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  if (res.status === 503) throw new Error("📜 " + (await res.json()).detail);
   if (!res.ok) throw new Error((await res.json()).detail || res.statusText);
   return res.json();
 }
@@ -247,10 +303,13 @@ function profileButton(p, extra = "") {
 }
 
 function renderProfiles(data) {
-  state.profiles = [data.featured, ...data.countries, ...data.controls];
+  state.profiles = [data.featured, ...data.countries, ...data.controls, data.auditor];
+  state.auditor = data.auditor;
+  $("auditor").innerHTML = profileButton(data.auditor);
   $("featured").innerHTML = profileButton(data.featured, "featured");
   $("countries").innerHTML = data.countries.map((p) => profileButton(p)).join("");
   $("controls").innerHTML = data.controls.map((p) => profileButton(p)).join("");
+  $("f-actor").innerHTML += state.profiles.map((p) => `<option value="${esc(p.user_id)}">${p.flag} ${esc(p.display_name)}</option>`).join("");
   document.querySelectorAll(".profile").forEach((el) => el.addEventListener("click", () => select(el.dataset.user)));
 }
 
@@ -291,7 +350,7 @@ function renderResult(r, roundTrip) {
   $("result").innerHTML = `
     <div class="band ${esc(r.outcome)}">
       <span class="emoji">${r.emoji}</span><span class="label">${esc(r.label)}</span>
-      <span class="time">⏱️ ${r.elapsed_ms} ms <span style="font-weight:400;opacity:.75">· aller-retour ${roundTrip} ms</span></span>
+      <span class="time">⏱️ ${r.elapsed_ms} ms <span style="font-weight:400;opacity:.75">· aller-retour ${roundTrip} ms</span><br><span class="rid">📜 ${esc(r.request_id.slice(0, 8))} journalisé</span></span>
     </div>
     <div class="body">
       <p class="message">${esc(r.message)}</p>
@@ -346,6 +405,72 @@ async function compare() {
   }
 }
 
+function showTab(name) {
+  $("tab-assistant").classList.toggle("on", name === "assistant");
+  $("tab-journal").classList.toggle("on", name === "journal");
+  $("view-assistant").hidden = name !== "assistant";
+  $("view-journal").hidden = name !== "journal";
+  if (name === "journal") loadJournal();
+}
+
+function tile(k, v, s = "") {
+  return `<div class="card tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+}
+
+async function loadJournal() {
+  const viewer = state.user;
+  $("journal-viewer").textContent = `Lecture en tant que ${viewer.flag} ${viewer.display_name} (${viewer.roles.join(", ")})`;
+  const params = new URLSearchParams({ viewer: viewer.user_id, actor_id: $("f-actor").value, outcome: $("f-outcome").value, limit: "200" });
+  const res = await fetch("/api/audit?" + params);
+  if (res.status === 403) {
+    $("journal-filters").hidden = true;
+    $("journal-body").innerHTML = `<div class="card locked">
+      <div class="big">🔒</div>
+      <div><b>Journal réservé aux profils d'audit.</b><br>${esc((await res.json()).detail)}</div>
+      <div class="viewer">Le journal contient les questions de tous les collaborateurs : sa lecture est elle-même un droit.</div>
+      <button class="btn ghost" id="as-auditor" type="button">Changer de profil : ${state.auditor.flag} ${esc(state.auditor.display_name)} (audit)</button>
+    </div>`;
+    $("as-auditor").addEventListener("click", () => { select(state.auditor.user_id); loadJournal(); });
+    return;
+  }
+  const data = await res.json();
+  $("journal-filters").hidden = false;
+  const s = data.summary;
+  const denied = Object.entries(s.denied_after_acl).map(([k, v]) => `${esc(k)} × ${v}`).join("<br>") || "aucun";
+  const rows = data.events.map((e) => {
+    const p = state.profiles.find((x) => x.user_id === e.actor_id);
+    const time = new Date(e.occurred_at).toLocaleTimeString("fr-FR");
+    const label = { ANSWERED: "✅ Autorisé", RESTRICTED: "🔒 Refusé", CLARIFICATION_NEEDED: "🧭 Précision", INSUFFICIENT_EVIDENCE: "🔎 Insuffisant" }[e.outcome];
+    const reasons = Object.entries(e.denied_after_acl).map(([k, v]) => `<code>${esc(k)}</code>×${v}`).join(" ") || "—";
+    return `<tr>
+      <td class="num">${esc(time)}</td>
+      <td>${p ? p.flag : "👤"} <b>${esc(e.actor_name)}</b><br><span class="who">${esc(e.actor_roles.join(", "))} · 🔐 ${esc(e.actor_clearance)}</span></td>
+      <td class="q">${esc(e.question)}</td>
+      <td><span class="tag ${esc(e.outcome)}">${label}</span></td>
+      <td>${reasons}</td>
+      <td>${e.source_ids.length ? e.source_ids.map((d) => `<code>${esc(d)}</code>`).join(" ") : "—"}</td>
+      <td>${esc(e.engine)}</td>
+      <td class="num">${e.elapsed_ms} ms</td>
+      <td class="rid">${esc(e.request_id.slice(0, 8))}${e.batch_id ? "<br>⚖️ comparaison" : ""}</td>
+    </tr>`;
+  }).join("");
+  $("journal-body").innerHTML = `
+    <div class="tiles">
+      ${tile("🧾 Requêtes", s.total, `${s.distinct_users} profil(s) distinct(s)`)}
+      ${tile("✅ Autorisées", s.outcomes.ANSWERED || 0)}
+      ${tile("🔒 Refusées", s.outcomes.RESTRICTED || 0, `taux de refus ${Math.round(s.refusal_rate * 100)} %`)}
+      ${tile("🧭 Précisions", (s.outcomes.CLARIFICATION_NEEDED || 0) + (s.outcomes.INSUFFICIENT_EVIDENCE || 0), "précision ou preuves insuffisantes")}
+      ${tile("🛡️ Refus RBAC / ABAC", Object.values(s.denied_after_acl).reduce((a, b) => a + b, 0), denied)}
+      ${tile("⏱️ Temps moyen", s.mean_ms === null ? "—" : s.mean_ms + " ms", s.p95_ms === null ? "" : `p95 ${s.p95_ms} ms`)}
+    </div>
+    <div class="card compare">
+      <div class="compare-head"><h2>Événements</h2><span class="viewer">Stockage : ${esc(data.backend)} · 200 derniers · identifiants de documents uniquement, jamais leur contenu</span></div>
+      <div class="table-wrap">${data.events.length ? `<table>
+        <thead><tr><th>Heure</th><th>Profil</th><th>Question</th><th>Décision</th><th>Refus RBAC / ABAC</th><th>Sources</th><th>Moteur</th><th>Temps</th><th>Requête</th></tr></thead>
+        <tbody>${rows}</tbody></table>` : `<div class="empty">Aucune requête journalisée pour ces filtres. Posez une question dans l'onglet Assistant.</div>`}</div>
+    </div>`;
+}
+
 async function init() {
   const [meta, profiles] = await Promise.all([api("/api/meta"), api("/api/profiles")]);
   $("stats").textContent = `${meta.countries} pays · ${meta.documents} documents · ${meta.users} profils`;
@@ -361,6 +486,11 @@ async function init() {
   $("form").addEventListener("submit", ask);
   $("question").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) ask(e); });
   $("compare").addEventListener("click", compare);
+  $("tab-assistant").addEventListener("click", () => showTab("assistant"));
+  $("tab-journal").addEventListener("click", () => showTab("journal"));
+  $("journal-refresh").addEventListener("click", loadJournal);
+  $("f-actor").addEventListener("change", loadJournal);
+  $("f-outcome").addEventListener("change", loadJournal);
 }
 init();
 </script>

@@ -33,6 +33,19 @@ Puis ouvrir http://127.0.0.1:8765 (tâche VS Code « Lab multi-pays : interface 
 Les identités sont choisies dans l'interface : c'est une **simulation**, pas une
 authentification. L'interface ne décide de rien ; elle relaie le moteur.
 
+### Journal d'audit (onglet « Journal »)
+
+- Chaque requête est tracée **avant** la réponse : profil, rôle, habilitation, question,
+  décision, motifs de refus RBAC/ABAC, identifiants des sources et du contexte LLM,
+  versions écartées, moteur, temps de réponse, identifiant de requête.
+- **Pas de réponse sans trace** : si le journal ne peut pas être écrit, la réponse
+  n'est pas délivrée (HTTP 503).
+- Identifiants de documents uniquement, **jamais leur contenu**.
+- Stockage : table `audit_events` (action `RAG_QUERY`) avec `--dsn`, sinon en mémoire.
+- **Lecture réservée** au rôle `AUDITOR` (profil `NV-GROUP-AUDIT`, « Audit & conformité »).
+  Même la direction groupe ne lit pas le journal ; l'auditeur, lui, n'a aucun accès
+  aux contrats. Indicateurs : volume, taux de refus, refus RBAC/ABAC, temps moyen et p95.
+
 ## Objectif
 
 Montrer, en 5 minutes, qu'un assistant documentaire d'entreprise peut répondre
@@ -53,7 +66,7 @@ Maison fictive : **Maison Nova** (aucun lien avec une marque existante).
 | Zones | EMEA, AMERICAS, APAC |
 | Business units | RETAIL, WHOLESALE, ECOMMERCE, TRAVEL_RETAIL (selon les pays) |
 | Documents | 165 : 163 documents pays + 2 chartes groupe |
-| Utilisateurs | 59 : un profil par BU et par pays, 14 directions pays, 3 directions de zone, 1 direction groupe, 2 profils de contrôle RBAC/ABAC |
+| Utilisateurs | 60 : un profil par BU et par pays, 14 directions pays, 3 directions de zone, 1 direction groupe, 2 profils de contrôle RBAC/ABAC, 1 profil d'audit |
 
 Volumétrie par pays : FR 22, CH 7, DE 17, IT 11, BE 5 (fixés). Les 9 autres
 pays reçoivent un volume aléatoire entre 4 et 20, **reproductible** (graine
@@ -182,19 +195,19 @@ Chemin SQL : appliquer `database/migrations/0001` à `0004`, puis charger le lab
   sont **fail closed** : elles n'exposent plus aucun document portant une exigence RBAC/ABAC.
 - Le rechargement réaligne les exigences d'accès par un UPDATE ciblé, tracé dans `audit_events`.
 - `SqlGovernedIndex` (Python) expose le même contrat que le moteur local ; parité testée
-  sur les 59 profils.
+  sur les profils rattachés à un pays.
 
 ## Ce qui est vérifié
 
 - 35 tests sur le moteur et le SQL (`tests/test_multinational_lab.py`), dont 2 tests
   d'intégration PostgreSQL 16 + pgvector exécutés en CI (`postgres-integration`) ;
-  8 tests sur l'API web (`tests/test_multinational_web.py`).
+  15 tests sur l'API web et le journal d'audit (`tests/test_multinational_web.py`).
 - Parité moteur local / PostgreSQL : même décision et même document en tête pour
-  les 59 profils sur 4 questions types.
+  tous les profils pays sur 4 questions types ; même décision pour les 60 profils.
 - Aucune politique contradictoire en vigueur : une seule version active par type,
   BU et pays (le test de parité a révélé deux notes de conformité espagnoles
   actives en même temps ; le générateur chaîne désormais les versions).
-- Pour les 59 profils et 7 questions types, aucun document refusé par
+- Pour les 60 profils et 7 questions types, aucun document refusé par
   ACL, RBAC ou ABAC n'apparaît dans le contexte transmis au LLM.
 - Ordre des refus vérifié : `ACL_NO_MATCH`, puis `RBAC_ROLE_MISSING`, puis
   `ABAC_CLEARANCE_INSUFFICIENT`.
@@ -206,8 +219,9 @@ Chemin SQL : appliquer `database/migrations/0001` à `0004`, puis charger le lab
   sont **passés en paramètres** par l'application. En cible, ils viendraient du jeton
   Entra ID, et l'accès direct aux tables serait fermé (rôles PostgreSQL, ou
   Row-Level Security) pour forcer le passage par les fonctions gouvernées.
-- Les questions des utilisateurs ne sont pas encore journalisées dans `audit_events`
-  (seuls les réalignements d'exigences d'accès le sont).
+- Le journal d'audit stocke la **question en clair** : sa durée de conservation et son
+  traitement RGPD restent à définir (voir besoins métier, questions ouvertes). En mode
+  sans base, il est en mémoire et disparaît à l'arrêt du serveur.
 - ABAC limité à **un attribut** (habilitation). Le type de contrat
   (`employment_type`) est porté par le profil mais n'est pas une règle.
 - Identités **simulées** : en cible, groupes, rôles et habilitations viendraient
