@@ -766,8 +766,9 @@ d'un autre pays ou d'une autre BU n'entre jamais dans le contexte du LLM.
 
 Chaîne : identité → ACL (pays/BU) → RBAC (rôle) → ABAC (habilitation) →
 périmètre pays → ranking → version qui fait foi → réponse sourcée (Claude
-optionnel). Le moteur local applique ACL → RBAC → ABAC ; la fonction SQL
-multi-pays n'applique encore que les ACL.
+optionnel). Appliquée par le moteur local et par PostgreSQL
+(`search_governed_chunks`, migration 0004). Interface web :
+`python scripts/run_multinational_ui.py` puis http://127.0.0.1:8765.
 
 Détails, modèle d'accès et limites : [`docs/multinational/README.md`](docs/multinational/README.md).
 Cadrage : [note de cadrage](docs/multinational/note-de-cadrage.md) · [besoins métier](docs/multinational/besoins-metier.md).

@@ -158,8 +158,9 @@ accès à la plateforme. **Elles ne sont pas estimées dans cette note.**
 |---|---|
 | 14 pays, 4 BU, 165 documents PDF, 59 profils | fait |
 | ACL pays / BU avant le ranking | fait (moteur local et SQL) |
-| RBAC (rôle) et ABAC (habilitation) | fait sur le **moteur local** ; **pas encore** sur le chemin SQL |
+| RBAC (rôle) et ABAC (habilitation) | fait (moteur local et PostgreSQL, parité testée) |
 | Version qui fait foi | fait (politique 2025 remplacée par 2026) |
 | Réponse sourcée, refus standard | fait |
 | Génération par Claude sur extraits autorisés | optionnelle (clé API requise) |
+| Interface web de démonstration (profils, demande, accès / refus, temps de réponse) | fait (identités simulées) |
 | Identités réelles (Entra ID), langues locales, données réelles | non fait |

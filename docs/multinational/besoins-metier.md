@@ -50,7 +50,7 @@ Légende de la colonne « Lab » : ✅ couvert par le démonstrateur ·
 | US-06 | équipe juridique | qu'un stagiaire ne lise pas les contrats, même dans le bon groupe | protéger les conditions confidentielles | Refus RBAC tracé (`RBAC_ROLE_MISSING`) ; aucun extrait dans le contexte | ✅ |
 | US-07 | équipe sécurité | qu'un externe sans habilitation ne lise pas les contrats | limiter l'exposition | Refus ABAC tracé (`ABAC_CLEARANCE_INSUFFICIENT`) ; aucun extrait dans le contexte | ✅ |
 | US-08 | direction de zone | comparer les pays de ma zone | harmoniser les pratiques | Accès aux pays de la zone uniquement ; demande de précision si pays non indiqué | 🟡 (une question = un pays ; pas encore de tableau comparatif) |
-| US-09 | équipe sécurité | qu'aucune source interdite n'atteigne le modèle | éviter toute fuite par le prompt | Filtrage ACL → RBAC → ABAC avant la recherche, vérifié par test sur tous les profils | 🟡 (moteur local ✅ ; chemin SQL : ACL seule) |
+| US-09 | équipe sécurité | qu'aucune source interdite n'atteigne le modèle | éviter toute fuite par le prompt | Filtrage ACL → RBAC → ABAC avant la recherche, vérifié par test sur tous les profils | ✅ (moteur local et PostgreSQL) |
 | US-10 | utilisateur hors droits | recevoir un refus clair et neutre | comprendre sans apprendre le contenu | Message standard, sans titre ni valeur du document | ✅ |
 | US-11 | tout utilisateur | être prévenu quand aucune source ne répond | ne pas recevoir une réponse inventée | « Preuves insuffisantes » ; aucune valeur hors source | ✅ |
 | US-12 | conseiller hors France | poser ma question dans ma langue | être autonome | Réponse dans la langue locale, sources citées | ⬜ |
@@ -89,11 +89,11 @@ Cette matrice est vérifiée automatiquement par
 
 | Besoin | Attendu | Lab |
 |---|---|---|
-| Sécurité | Contrôle d'accès déterministe, testé automatiquement | ✅ (local) / 🟡 (SQL) |
+| Sécurité | Contrôle d'accès déterministe, testé automatiquement | ✅ (local et SQL) |
 | Traçabilité | Source et décision d'accès conservées | 🟡 |
 | Reproductibilité | Même entrée, même résultat de recherche | ✅ |
 | Confidentialité des secrets | Clés hors du code et hors Git | ✅ |
-| Performance | Délai de réponse acceptable pour un usage en boutique | ⬜ non mesuré |
+| Performance | Délai de réponse acceptable pour un usage en boutique | 🟡 affiché dans l'interface (ordre de 10 ms en local sur 165 documents) ; pas de test de charge |
 | Disponibilité, supervision, reprise | À définir avec la DSI | ⬜ |
 | Multilinguisme | Langue locale | ⬜ |
 
