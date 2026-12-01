@@ -704,6 +704,22 @@ def _users(seed: int) -> list[LabUser]:
             employment_type="FREELANCE",
         )
     )
+    # Profil d'audit : lit le journal des requêtes, aucun accès documentaire
+    # au-delà des chartes groupe.
+    users.append(
+        LabUser(
+            user_id="NV-GROUP-AUDIT",
+            display_name="Nadia Lefort",
+            email=f"nadia.lefort@{CORPORATE_EMAIL_DOMAIN}",
+            job_title="Responsable audit & conformité groupe",
+            country_code=None,
+            zone=None,
+            business_unit=None,
+            groups=[GROUP_ALL_EMPLOYEES],
+            roles=[LabRole.AUDITOR.value],
+            clearance=Clearance.ELEVATED,
+        )
+    )
     return users
 
 

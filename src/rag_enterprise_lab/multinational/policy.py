@@ -27,6 +27,12 @@ class LabRole(StrEnum):
     ZONE_DIRECTOR = "ZONE_DIRECTOR"
     GROUP_DIRECTOR = "GROUP_DIRECTOR"
     INTERN = "INTERN"
+    # Lecture du journal d'audit. Ne donne accès à aucun document.
+    AUDITOR = "AUDITOR"
+
+
+# Rôles autorisés à lire le journal des requêtes (qui a demandé quoi).
+AUDIT_READER_ROLES: frozenset[str] = frozenset({LabRole.AUDITOR.value})
 
 
 # Rôles habilités à lire les engagements contractuels avec les distributeurs.

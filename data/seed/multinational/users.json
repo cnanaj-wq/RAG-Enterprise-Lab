@@ -1140,5 +1140,22 @@
     ],
     "clearance": "STANDARD",
     "employment_type": "FREELANCE"
+  },
+  {
+    "user_id": "NV-GROUP-AUDIT",
+    "display_name": "Nadia Lefort",
+    "email": "nadia.lefort@maison-nova.example",
+    "job_title": "Responsable audit & conformité groupe",
+    "country_code": null,
+    "zone": null,
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES"
+    ],
+    "roles": [
+      "AUDITOR"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
   }
 ]

@@ -755,7 +755,7 @@ Observed result:
 ## Multi-country lab — same question, different profiles
 
 Demonstration prototype on fictional data ("Maison Nova"): **14 countries,
-4 business units, 165 synthetic PDF documents, 59 profiles**. The same question
+4 business units, 165 synthetic PDF documents, 60 profiles**. The same question
 ("What is the maximum discount allowed for a VIP client?") gets a different,
 sourced answer depending on the person's country and business unit. A document
 from another country or business unit never enters the LLM context.
@@ -768,7 +768,8 @@ Pipeline: identity → ACL (country/BU) → RBAC (role) → ABAC (clearance) →
 country scope → ranking → authoritative version → sourced answer (Claude
 optional). Enforced by both the local engine and PostgreSQL
 (`search_governed_chunks`, migration 0004). Web UI:
-`python scripts/run_multinational_ui.py`, then http://127.0.0.1:8765.
+`python scripts/run_multinational_ui.py`, then http://127.0.0.1:8765. Every question is
+logged in an audit journal ("Journal" tab), readable by the audit profile only.
 
 Details, access model and limitations (French): [`docs/multinational/README.md`](docs/multinational/README.md).
 Scoping (French): [scoping note](docs/multinational/note-de-cadrage.md) · [business requirements](docs/multinational/besoins-metier.md).
