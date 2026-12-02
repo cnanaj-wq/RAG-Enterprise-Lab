@@ -7,7 +7,7 @@
 <meta name="description" content="Labs d'IA appliquée, de data engineering et de pilotage de la performance : contexte métier, résultat attendu et démonstrations en ligne.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Archivo:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 
@@ -94,6 +94,8 @@
   .state.live { color: #2E7D52; }
   .state.live .dot { background: #2E9E62; animation: pulse 2s infinite; }
   .state.demand .dot { background: #C8A24A; }
+  .state.code { color: #2F5E8C; }
+  .state.code .dot { background: #3B78B5; }
 
   /* Volet du lab : prend l'univers du lab sélectionné */
   .stage { overflow-y: auto; background: var(--t-bg); color: var(--t-ink); transition: background .5s, color .5s; }
@@ -134,7 +136,7 @@
   .hero-box { border-radius: var(--t-radius); background: var(--t-hero); color: var(--t-on-hero); padding: 36px 30px; display: grid; gap: 16px; }
   .hero-box h3 { margin: 0; font-family: var(--t-display); font-weight: var(--t-display-weight); text-transform: var(--t-display-case); font-size: 27px; line-height: 1.15; }
   .hero-box p { margin: 0; opacity: .82; max-width: 660px; }
-  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: color-mix(in srgb, var(--t-on-hero) 22%, transparent); border-radius: var(--t-radius); overflow: hidden; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: color-mix(in srgb, var(--t-on-hero) 22%, transparent); border-radius: var(--t-radius); overflow: hidden; }
   @media (max-width: 720px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .facts div { background: var(--t-hero); padding: 14px; }
   .facts b { display: block; font: 600 21px/1.1 var(--t-display); }
@@ -220,19 +222,32 @@ const SKINS = {
   luxe: { bg: "#FFFFFF", surface: "#FAF8F5", ink: "#0A0A0A", muted: "#6B6B6B", line: "#E6E2DA", accent: "#A88B5A", onAccent: "#FFFFFF", hero: "#0A0A0A", onHero: "#FFFFFF", display: '"Playfair Display", Georgia, serif', radius: "2px", case: "none", weight: 600 },
   // ESN / conseil : bleu marine institutionnel.
   conseil: { bg: "#F4F7FB", surface: "#FFFFFF", ink: "#0F1E33", muted: "#5B6B80", line: "#DCE4EF", accent: "#1F5AA6", onAccent: "#FFFFFF", hero: "#0F1E33", onHero: "#FFFFFF", display: '"Inter", sans-serif', radius: "10px", case: "none", weight: 700 },
-  // Migration BI : vert profond, technique.
-  migration: { bg: "#F3F8F5", surface: "#FFFFFF", ink: "#10261C", muted: "#557064", line: "#D7E6DE", accent: "#1E7A57", onAccent: "#FFFFFF", hero: "#10261C", onHero: "#FFFFFF", display: '"Space Grotesk", sans-serif', radius: "8px", case: "none", weight: 700 },
+  // Migration BI (projet Mistral AI) : marine, ocre, Archivo.
+  migration: { bg: "#EEF1F6", surface: "#FFFFFF", ink: "#14233B", muted: "#55637A", line: "#D3DAE6", accent: "#DFA458", onAccent: "#12233C", hero: "#12233C", onHero: "#FFFFFF", display: '"Archivo", sans-serif', radius: "14px", case: "none", weight: 700 },
   // Commerce : orangé chaud.
   commerce: { bg: "#FFF8F1", surface: "#FFFFFF", ink: "#2A1A10", muted: "#7A6253", line: "#F0E0D0", accent: "#D9632B", onAccent: "#FFFFFF", hero: "#2A1A10", onHero: "#FFFFFF", display: '"Space Grotesk", sans-serif', radius: "14px", case: "none", weight: 700 },
   // Ingénierie de données : bleu pétrole.
   ingenierie: { bg: "#F1F6F8", surface: "#FFFFFF", ink: "#0E2A33", muted: "#557079", line: "#D5E3E8", accent: "#0F7C8C", onAccent: "#FFFFFF", hero: "#0E2A33", onHero: "#FFFFFF", display: '"Space Grotesk", sans-serif', radius: "6px", case: "none", weight: 700 },
   // Hermes Brief BI : charte du projet (bleu marine, sarcelle, Inter).
   hermes: { bg: "#F2F4F7", surface: "#FFFFFF", ink: "#16233A", muted: "#5F6B7E", line: "#E1E6EE", accent: "#0F7F86", onAccent: "#FFFFFF", hero: "#13263F", onHero: "#FFFFFF", display: '"Inter", sans-serif', radius: "12px", case: "none", weight: 700 },
+  // Veloriax Assurance : charte du projet (encre, sarcelle, Source Sans 3).
+  assurance: { bg: "#EEF1F3", surface: "#FFFFFF", ink: "#1C2733", muted: "#40566B", line: "#E3EAEE", accent: "#087F8C", onAccent: "#FFFFFF", hero: "#0F2C44", onHero: "#FFFFFF", display: '"Source Sans 3", sans-serif', radius: "10px", case: "none", weight: 700 },
+  // Supervision / MCO : ardoise sombre, vert d'état.
+  monitor: { bg: "#F1F4F7", surface: "#FFFFFF", ink: "#111827", muted: "#4B5A6B", line: "#DCE5EE", accent: "#2F8F6B", onAccent: "#FFFFFF", hero: "#111827", onHero: "#FFFFFF", display: '"JetBrains Mono", monospace', radius: "6px", case: "none", weight: 600 },
+  // Exploitation IA : indigo technique.
+  ops: { bg: "#F3F4FA", surface: "#FFFFFF", ink: "#171A33", muted: "#5A5F7D", line: "#E0E2F0", accent: "#4F46E5", onAccent: "#FFFFFF", hero: "#171A33", onHero: "#FFFFFF", display: '"Space Grotesk", sans-serif', radius: "10px", case: "none", weight: 700 },
+  // Enquête BI : bordeaux sobre.
+  enquete: { bg: "#F8F4F4", surface: "#FFFFFF", ink: "#2A1517", muted: "#76585B", line: "#EEDFE0", accent: "#9B2C3A", onAccent: "#FFFFFF", hero: "#2A1517", onHero: "#FFFFFF", display: '"Archivo", sans-serif', radius: "8px", case: "none", weight: 700 },
+  // Hermes Squad : ardoise et ambre.
+  squad: { bg: "#F5F4F0", surface: "#FFFFFF", ink: "#1F2328", muted: "#62666D", line: "#E6E3DA", accent: "#B7791F", onAccent: "#FFFFFF", hero: "#1F2328", onHero: "#FFFFFF", display: '"Inter", sans-serif', radius: "12px", case: "none", weight: 700 },
+  // Immobilier : vert sauge.
+  immo: { bg: "#F3F6F2", surface: "#FFFFFF", ink: "#1D2A22", muted: "#5E6E63", line: "#DDE6DE", accent: "#4F7A5A", onAccent: "#FFFFFF", hero: "#1D2A22", onHero: "#FFFFFF", display: '"Inter", sans-serif', radius: "14px", case: "none", weight: 700 },
   // Marketing client : prune.
   marketing: { bg: "#F7F4FA", surface: "#FFFFFF", ink: "#231633", muted: "#6E5F80", line: "#E6DDF0", accent: "#6B3FA0", onAccent: "#FFFFFF", hero: "#231633", onHero: "#FFFFFF", display: '"Inter", sans-serif', radius: "16px", case: "none", weight: 700 },
 };
 
 const LABS = [
+  // ---------------------------------------------------------------- IA
   {
     id: "maison-nova", theme: "ia", state: "live", skin: "luxe",
     title: "Maison Nova", tag: "Assistant documentaire gouverné",
@@ -275,6 +290,71 @@ const LABS = [
     ],
   },
   {
+    id: "hermes-squad", theme: "ia", state: "soon", skin: "squad",
+    title: "Hermes Squad Operations", tag: "Équipe d'agents Hermes",
+    kicker: "IA agentique · Opérations",
+    heading: "Hermes Squad Operations",
+    chips: ["Hermes Agent"],
+  },
+  {
+    id: "spotfire-qlik", theme: "ia", state: "code", skin: "migration",
+    title: "Spotfire → Qlik", tag: "Mistral AI, contrôlé dans Qlik Sense",
+    kicker: "IA générative · Migration BI",
+    heading: "Mistral AI : convertir des expressions Spotfire en expressions Qlik Sense",
+    context: "Migrer un tableau de bord Spotfire vers Qlik Sense impose de réécrire chaque expression : les deux outils ne filtrent pas les données de la même façon. À la main, c'est long et répétitif.",
+    result: "Une conversion par l'API Mistral acceptée seulement si, exécutée dans Qlik Sense, elle donne la valeur attendue. Premier essai : 1 sur 5 ; avec le retour de Qlik Sense : 5 sur 5, en 11 demandes.",
+    shows: [
+      "5 expressions d'un tableau de bord Spotfire réécrites par Mistral pour Qlik Sense",
+      "Chaque réponse exécutée dans Qlik Sense Cloud et comparée à une valeur recalculée",
+      "Le constat de Qlik renvoyé à Mistral, sans lui donner la réponse",
+    ],
+    chips: ["Mistral AI", "Python 3.12", "Qlik Sense Cloud", "Spotfire", "Contrôle par exécution"],
+    tip: "Le piège mis au jour : une comparaison dans une analyse d'ensembles s'écrit entre guillemets — [Mois]={\"<=10\"}.",
+    facts: [
+      { v: "1 / 5", l: "conformes au premier essai" },
+      { v: "5 / 5", l: "après retour de Qlik Sense" },
+      { v: "11", l: "demandes à Mistral" },
+    ],
+    links: [{ label: "Code", href: "https://github.com/cnanaj-wq/mistral-ai" }],
+  },
+  {
+    id: "ai-ops-investigator", theme: "ia", state: "code", skin: "ops",
+    title: "AI Ops Investigator", tag: "Pourquoi ce reload a-t-il échoué ?",
+    kicker: "IA agentique · MCP · Exploitation BI",
+    heading: "AI Ops Investigator — Diagnostiquer un reload en échec, preuves à l'appui",
+    context: "« Pourquoi Sales_Analytics_033 a-t-il échoué lors de son dernier reload ? » Plutôt que de laisser un LLM deviner, l'enquête doit suivre un chemin contrôlé.",
+    result: "Une investigation en dix étapes : historique, logs, incident lié, ticket, dépendances, puis un résumé de preuves confié au LLM — avec un diagnostic déterministe si le LLM est indisponible.",
+    shows: [
+      "LangGraph et un serveur MCP exposant 6 outils d'entreprise en lecture seule",
+      "Cockpit Next.js : exécution en direct, historique, comparaison de traces",
+      "FinOps GenAI, santé du projet et recommandations d'optimisation",
+    ],
+    chips: ["LangGraph", "MCP", "FastAPI", "Next.js", "PostgreSQL 18", "OpenAI", "CI GitHub Actions"],
+    links: [{ label: "Code", href: "https://github.com/cnanaj-wq/GenAI-Enterprise-Lab" }],
+  },
+  {
+    id: "bi-agent-investigator", theme: "ia", state: "code", skin: "enquete",
+    title: "BI Agent Investigator", tag: "Un agent qui enquête sur le CA et la marge",
+    kicker: "IA agentique · Analyse BI",
+    heading: "BI Agent Investigator — Étape 1 : données et règles métier",
+    context: "Un responsable commercial demande : « Analyse le CA et la marge des 12 derniers mois complets. Repère les anomalies, décompose les écarts et justifie chaque constat. »",
+    result: "À terme : Qlik calcule les chiffres, un modèle choisit les investigations, des outils MCP autorisés les exécutent, et l'humain décide des actions. Étape 1 livrée : le jeu de données et ses règles.",
+    shows: [
+      "Générateur reproductible : 7 500 commandes, 500 clients, 40 produits, 3 ans",
+      "Anomalies de qualité volontaires et corrigé réservé à l'évaluateur",
+      "Protocole de test : 5 + 5 exécutions, sans conclusion générale sur les modèles",
+    ],
+    chips: ["Python", "Qlik", "MCP (à venir)", "Données de test", "Étape 1"],
+    links: [{ label: "Code", href: "https://github.com/cnanaj-wq/bi-agent-investigator" }],
+  },
+  {
+    id: "immo-agent", theme: "ia", state: "soon", skin: "immo",
+    title: "Immo Agent AI", tag: "Agent IA pour l'immobilier",
+    kicker: "IA agentique · Immobilier",
+    heading: "Immo Agent AI",
+    chips: ["Agent IA"],
+  },
+  {
     id: "axion", theme: "ia", state: "demand", skin: "conseil",
     title: "RAG d'entreprise", tag: "Axion Solutions · la version qui fait foi",
     kicker: "IA générative · RAG d'entreprise",
@@ -295,19 +375,48 @@ const LABS = [
     ],
     links: [{ label: "Code", href: "https://github.com/cnanaj-wq/RAG-Enterprise-Lab" }],
   },
+  // ---------------------------------------------------------------- Data Engineering
   {
-    id: "spotfire-qlik", theme: "ia", state: "soon", skin: "migration",
-    title: "Spotfire → Qlik", tag: "Migration assistée par Mistral AI",
-    kicker: "IA générative · Migration BI",
-    heading: "Migration Spotfire → Qlik assistée par Mistral AI",
-    context: "Migrer des analyses Spotfire vers Qlik impose de réécrire une à une les expressions de calcul : un travail long, répétitif et sujet aux erreurs.",
-    result: "Des expressions Spotfire converties en expressions Qlik avec Mistral AI et Python, les cas complexes étant signalés pour une validation humaine.",
+    id: "qlik-airflow", theme: "data", state: "live", skin: "ingenierie",
+    title: "Qlik × Airflow", tag: "Refuser de publier un chiffre faux",
+    kicker: "Data Engineering · Orchestration",
+    heading: "Qlik × Airflow — Refuser de publier des chiffres faux, même quand tout est vert",
+    context: "L'ordonnanceur sait dire si un reload a planté, pas si le chiffre d'affaires publié est juste. Un lot livré deux fois donne un reload SUCCEEDED… et un CA faux le lundi matin en CODIR.",
+    result: "Airflow pilote les reloads Qlik Cloud par l'API REST et place une porte qualité avant la publication : si les chiffres ne rapprochent pas la source, l'application publiée garde ceux de la veille.",
     shows: [
-      "Conversion d'expressions de calcul Spotfire vers Qlik",
-      "Mistral AI pour la traduction, Python pour l'automatisation",
-      "Contrôle humain sur les cas que l'outil ne sait pas trancher",
+      "Vert mais faux : 100 lignes en double, CA du jour +53 %, publication bloquée",
+      "Reprise : incident clos en 5 min 26 s ; panne passagère rétablie seule en 2 min 42 s",
+      "Mails d'alerte, historique des incidents, déploiement des scripts par CI/CD",
     ],
-    chips: ["Mistral AI", "Python", "Spotfire", "Qlik"],
+    chips: ["Qlik Cloud · API REST", "Apache Airflow 3.4", "PostgreSQL 16", "Docker", "GitHub Actions", "Grafana"],
+    tip: "Le schéma interactif rejoue les trois parcours : nominal, vert mais faux, reprise.",
+    demo: "https://cnanaj-wq.github.io/qlik-airflow-lab/workflow.html",
+    links: [
+      { label: "Schéma CI/CD", href: "https://cnanaj-wq.github.io/qlik-airflow-lab/cicd.html" },
+      { label: "Code", href: "https://github.com/cnanaj-wq/qlik-airflow-lab" },
+    ],
+  },
+  {
+    id: "qlik-reload-monitor", theme: "data", state: "code", skin: "monitor",
+    title: "Qlik Reload Monitor", tag: "Voir un reload pendant qu'il tourne",
+    kicker: "Data Engineering · Supervision · MCO",
+    heading: "Qlik Reload Monitor — Observer les reloads en temps réel",
+    context: "Un reload Qlik peut réussir, ralentir, échouer à moitié ou produire des QVD anormaux, sans que l'exploitation ait une vue consolidée de ce qui s'est réellement passé.",
+    result: "Une couche d'observabilité en lecture seule : section et table en cours, lignes traitées, croissance des QVD sur disque, historique détaillé et alertes mail sur échec.",
+    shows: [
+      "Vue LIVE RELOAD en temps réel (Server-Sent Events, reprise après coupure)",
+      "Suivi des QVD : en écriture, puis stables",
+      "Modèle commun Qlik Sense / QlikView ; scénarios de démo réussi, lent, en erreur",
+    ],
+    chips: ["Python", "FastAPI", "React · TypeScript", "SQLite", "Lecture seule", "Prototype"],
+    links: [{ label: "Code", href: "https://github.com/cnanaj-wq/qlik-reload-monitor" }],
+  },
+  {
+    id: "bi-migration-framework", theme: "data", state: "soon", skin: "migration",
+    title: "BI Migration Framework", tag: "Cadre de migration BI",
+    kicker: "Data Engineering · Migration BI",
+    heading: "BI Migration Framework",
+    chips: ["Migration BI"],
   },
   {
     id: "sales-data", theme: "data", state: "soon", skin: "commerce",
@@ -322,18 +431,26 @@ const LABS = [
     ],
     chips: ["Data Engineering", "Qualité des données", "Ventes"],
   },
+  // ---------------------------------------------------------------- Pilotage
   {
-    id: "qlik-airflow", theme: "data", state: "soon", skin: "ingenierie",
-    title: "Qlik × Airflow", tag: "Orchestration des rechargements",
-    kicker: "Data Engineering · Orchestration",
-    heading: "Qlik × Airflow — Orchestration des rechargements",
-    context: "Des rechargements Qlik qui s'enchaînent sans supervision : une étape échoue, les suivantes tournent quand même, et les tableaux de bord affichent des données incomplètes.",
-    result: "Une chaîne de rechargements orchestrée par Apache Airflow : dépendances explicites, reprise sur erreur, alertes.",
+    id: "veloriax", theme: "pilotage", state: "live", skin: "assurance",
+    title: "Veloriax Assurance", tag: "De « ce qui s'est passé » à « ce qu'on lance lundi »",
+    kicker: "Pilotage & performance · BI augmentée",
+    heading: "Veloriax Assurance — S/P à 70,6 % pour une cible de 68 % : que lancer lundi ?",
+    context: "Une direction technique IARD voit son ratio sinistres / primes dériver : 813 800 € de charge au-delà de la cible sur 31,8 M€ de primes. Le tableau de bord dit combien ; il ne dit ni pourquoi, ni ce qui va arriver, ni quoi faire.",
+    result: "Un tableau de bord Qlik Sense augmenté : trois modèles qui anticipent, cinq actions chiffrées en fourchette avec un responsable chacune, et un copilote qui cite ses sources.",
     shows: [
-      "Rechargements Qlik pilotés par Airflow",
-      "Dépendances, reprises et alertes",
+      "12 KPI gouvernés et 8 contrôles de chargement bloquants",
+      "3 modèles validés sur une période jamais vue (scikit-learn)",
+      "Copilote en lecture seule : 7 outils, une réponse rejetée si un nombre n'est pas dans les sources",
     ],
-    chips: ["Qlik", "Apache Airflow", "Python", "MCO"],
+    chips: ["Qlik Sense", "Python · scikit-learn", "Serveur MCP", "LLM local", "15 onglets"],
+    tip: "À voir : l'onglet « Décider » — l'écart à la cible région par région, traduit en euros.",
+    demo: "https://cnanaj-wq.github.io/veloriax-assurance-labs/",
+    links: [
+      { label: "▶ Vidéo · 40 s", href: "https://cnanaj-wq.github.io/veloriax-assurance-labs/video.html" },
+      { label: "Code", href: "https://github.com/cnanaj-wq/veloriax-assurance-labs" },
+    ],
   },
   {
     id: "churn", theme: "pilotage", state: "soon", skin: "marketing",
@@ -355,6 +472,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const STATE = {
   live: '<span class="state live"><span class="dot"></span>Démo en ligne</span>',
   demand: '<span class="state demand"><span class="dot"></span>Démo sur demande</span>',
+  code: '<span class="state code"><span class="dot"></span>Code et résultats publics</span>',
   soon: '<span class="state"><span class="dot"></span>Fiche en préparation</span>',
 };
 const num = (lab) => String(LABS.indexOf(lab) + 1).padStart(2, "0");
@@ -418,6 +536,15 @@ function demoBlock(lab) {
       <a class="btn" href="mailto:contact@cedricnana.fr" data-contact="${esc("Démo — " + lab.heading)}">✉️ Demander une démo</a>
     </div>`;
   }
+  if (lab.state === "code") {
+    const repo = (lab.links || []).find((k) => k.label === "Code");
+    return `<div class="hero-box">
+      <h3>Code et résultats sur GitHub</h3>
+      <p>Ce lab tourne en local (clés d'API, Qlik ou Docker) : le code, la méthode et les résultats mesurés sont publics sur GitHub.</p>
+      ${lab.facts ? `<div class="facts">${lab.facts.map((f) => `<div><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div>`).join("")}</div>` : ""}
+      ${repo ? `<a class="btn" href="${esc(repo.href)}" target="_blank" rel="noopener">Voir le dépôt</a>` : ""}
+    </div>`;
+  }
   return `<div class="hero-box">
     <h3>Fiche en préparation</h3>
     <p>La présentation détaillée de ce lab arrive bientôt. Vous voulez en parler dès maintenant ?</p>
@@ -443,11 +570,11 @@ function select(id) {
     <section class="panel" aria-labelledby="tab-${lab.id}">
       <div class="kicker">Lab ${num(lab)} · ${esc(lab.kicker)}</div>
       <h2>${esc(lab.heading)}</h2>
-      <div class="cols">
+      ${lab.context ? `<div class="cols">
         <div class="block"><h3>Contexte</h3><p>${esc(lab.context)}</p></div>
         <div class="block result"><h3>Résultat attendu</h3><p>${esc(lab.result)}</p></div>
-      </div>
-      <div class="shows"><h3>Ce que montre le lab</h3><ul class="points">${lab.shows.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>
+      </div>` : ""}
+      ${lab.shows ? `<div class="shows"><h3>Ce que montre le lab</h3><ul class="points">${lab.shows.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>` : ""}
       <div class="chips">${lab.chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div>
       ${lab.tip ? `<div class="tip">💡 ${esc(lab.tip)}</div>` : ""}
       <div class="actions">
