@@ -6,6 +6,11 @@ messagerie (le domaine reste géré chez Hostinger).
 
 ## Ce qui est déployé
 
+- **Portail des labs** à la racine (`/`) : liste animée des labs, volet de droite avec
+  contexte et démonstration intégrée. Le catalogue est la constante `LABS` de
+  `src/rag_enterprise_lab/multinational/static/portal.html` (rubriques : constante `THEMES`).
+- **Lab Maison Nova** sur `/maison-nova/` (interface Assistant + Journal d'audit).
+
 - Image : `Dockerfile` à la racine (Python 3.12 slim, utilisateur non root).
 - Mode **démo publique** (`RAG_LAB_PUBLIC_DEMO=1`) :
   - moteur local uniquement : aucune base de données, aucune clé API, aucun appel LLM ;
