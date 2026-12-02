@@ -8,7 +8,7 @@ messagerie (le domaine reste géré chez Hostinger).
 
 - **Portail des labs** à la racine (`/`) : liste animée des labs, volet de droite avec
   contexte et démonstration intégrée. Le catalogue est la constante `LABS` de
-  `src/rag_enterprise_lab/multinational/static/portal.html`.
+  `src/rag_enterprise_lab/multinational/static/portal.html` (rubriques : constante `THEMES`).
 - **Lab Maison Nova** sur `/maison-nova/` (interface Assistant + Journal d'audit).
 
 - Image : `Dockerfile` à la racine (Python 3.12 slim, utilisateur non root).
