@@ -6,7 +6,7 @@
 <title>Maison Nova — Assistant documentaire gouverné</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --ivory: #FBF8F2;
@@ -188,6 +188,46 @@
   [hidden] { display: none !important; }
 
   footer { max-width: 1320px; margin: 0 auto; padding: 0 24px 28px; color: var(--muted); font-size: 12px; }
+
+  /* ======================================================================
+     Univers « Maison Nova » : beauté & luxe éditorial.
+     Noir et blanc francs, touche d'or, typographie d'affiche, angles nets.
+     Registre visuel du secteur — aucun élément propre à une marque réelle.
+     ====================================================================== */
+  :root {
+    --ivory: #FFFFFF; --paper: #FFFFFF; --champagne: #F1ECE4; --champagne-soft: #F8F6F2;
+    --gold: #A88B5A; --gold-dark: #7A6340; --ink: #0A0A0A; --ink-soft: #2B2B2B; --muted: #6B6B6B;
+    --line: #E5E3DF; --radius: 2px;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.05);
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  }
+  body { background: #FFFFFF; }
+  header { background: #000 !important; border-bottom: 1px solid #000; }
+  .monogram { border-radius: 0; border-color: #FFFFFF; color: #FFFFFF; font-family: var(--serif); }
+  .brand h1 { color: #FFFFFF; letter-spacing: 7px; }
+  .brand p { color: #BDBDBD; letter-spacing: 2px; }
+  .pill, .engine { border-color: rgba(255,255,255,.35) !important; color: #E6E6E6 !important; }
+  .engine button { color: #E6E6E6; }
+  .engine button.on { background: #FFFFFF; color: #000; }
+  .card, .profile, .attr, textarea, .btn, .fact, .suggestion, select, .chip, .tag, .tile,
+  .pill, .engine, .locked, .result, .band, .demo { border-radius: 2px !important; }
+  .tab { border-radius: 0 !important; text-transform: uppercase; letter-spacing: 1.6px; font-size: 12px; }
+  .tab.on { box-shadow: inset 0 2px 0 #000; color: #000; }
+  .eyebrow, .attr b, th, .tile .k { color: #000 !important; letter-spacing: 2.2px; }
+  h2, .identity h3, .featured .name, .band .label, .tile .v { font-family: var(--serif); }
+  .profile.on { background: #F8F6F2; border-color: #000; box-shadow: inset 3px 0 0 #000; }
+  .profile:hover { border-color: #000; }
+  .chip.ELEVATED { background: #F1ECE4; border-color: #DCCFB8; color: #7A6340; }
+  .chip.EXECUTIVE { background: #000; border-color: #000; color: #FFFFFF; }
+  .btn.primary { background: #000; color: #FFFFFF; text-transform: uppercase; letter-spacing: 2.2px; font-size: 12.5px; }
+  .btn.primary:hover { background: #2B2B2B; }
+  .btn.ghost { border: 1px solid #000; color: #000; text-transform: uppercase; letter-spacing: 1.8px; font-size: 12px; }
+  .btn.ghost:hover { background: #000; color: #FFFFFF; }
+  textarea:focus { border-color: #000; box-shadow: 0 0 0 1px #000; background: #FFFFFF; }
+  .suggestion { border-style: solid; border-color: #E5E3DF; }
+  .suggestion:hover { border-color: #000; background: #FFFFFF; }
+  .attr { background: #F8F6F2; }
+  tr:hover td { background: #F8F6F2; }
 </style>
 </head>
 <body>

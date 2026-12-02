@@ -16,8 +16,21 @@ def client():
     return TestClient(create_app())
 
 
+def test_portal_and_lab_pages(client):
+    portal = client.get("/").text
+    assert "Mes labs" in portal and 'demo: "/maison-nova/"' in portal
+    for theme in ("IA & IA générative", "Data Engineering", "Pilotage & performance"):
+        assert theme in portal
+    for lab in ("spotfire-qlik", "sales-data", "qlik-airflow", "churn"):
+        assert f'id: "{lab}"' in portal
+    lab = client.get("/maison-nova/")
+    assert lab.status_code == 200 and "Journal d'audit" in lab.text
+    redirect = client.get("/maison-nova", follow_redirects=False)
+    assert redirect.status_code in (301, 302, 307, 308)
+    assert redirect.headers["location"] == "/maison-nova/"
+
+
 def test_home_page_and_meta(client):
-    assert "Maison Nova" in client.get("/").text
     meta = client.get("/api/meta").json()
     assert meta["engines"] == ["local"]
     assert meta["countries"] == 14 and meta["documents"] == 165

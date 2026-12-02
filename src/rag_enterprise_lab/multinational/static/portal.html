@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cédric Nana · Labs</title>
+<meta name="description" content="Labs d'IA appliquée, de data engineering et de pilotage de la performance : contexte métier, résultat attendu et démonstrations en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+  /* Accueil : sobre, clair, premium. Chaque lab apporte ensuite son propre univers. */
+  :root {
+    --bg: #F7F7F5; --surface: #FFFFFF; --ink: #141414; --ink-soft: #3C3C3C; --muted: #74746F;
+    --line: #E6E5E1; --line-strong: #D5D4CF;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --header: 64px;
+    /* Univers du lab sélectionné (remplacés en JavaScript) */
+    --t-bg: #FFFFFF; --t-surface: #FFFFFF; --t-ink: #141414; --t-muted: #74746F; --t-line: #E6E5E1;
+    --t-accent: #141414; --t-on-accent: #FFFFFF; --t-hero: #141414; --t-on-hero: #FFFFFF;
+    --t-display: var(--sans); --t-radius: 10px; --t-display-case: none; --t-display-weight: 600;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+
+  /* En-tête de l'accueil */
+  header { height: var(--header); background: var(--surface); border-bottom: 1px solid var(--line); }
+  header .bar { height: 100%; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
+  .mono { width: 34px; height: 34px; border-radius: 8px; background: var(--ink); color: #fff; display: grid; place-items: center; font: 700 13px/1 var(--sans); letter-spacing: .5px; flex: none; }
+  .who b { display: block; font: 600 15px/1.1 var(--sans); letter-spacing: .2px; }
+  .who span { font-size: 12px; color: var(--muted); }
+  .spacer { flex: 1; }
+  .hlink { color: var(--ink-soft); text-decoration: none; font-size: 13px; font-weight: 500; border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 14px; white-space: nowrap; background: var(--surface); }
+  .hlink:hover { border-color: var(--ink); color: var(--ink); }
+  @media (max-width: 560px) { .hide-sm { display: none; } header .bar { padding: 0 16px; } .who .long { display: none; } }
+
+  .layout { display: grid; grid-template-columns: 380px minmax(0, 1fr); height: calc(100vh - var(--header)); }
+  @media (max-width: 980px) { .layout { grid-template-columns: minmax(0, 1fr); height: auto; } }
+
+  /* Colonne des labs */
+  .rail { background: var(--surface); border-right: 1px solid var(--line); padding: 26px 22px; overflow-y: auto; }
+  .eyebrow { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .rail h1 { font: 700 28px/1.1 var(--sans); letter-spacing: -.5px; margin: 6px 0 8px; }
+  .rail p.intro { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+  .themes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .theme { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-soft); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .theme:hover { border-color: var(--ink); }
+  .theme.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .theme small { opacity: .6; margin-left: 4px; }
+  .group-title { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin: 18px 2px 8px; font-weight: 600; }
+  .group-title:first-child { margin-top: 0; }
+  .labs { display: grid; gap: 8px; }
+  @media (max-width: 980px) {
+    .rail { border-right: 0; border-bottom: 1px solid var(--line); padding: 20px 16px; }
+    .themes { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .theme { flex: none; }
+    #list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 80%); gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+    #list .group-title { display: none; }
+    #list .labs { display: contents; }
+  }
+
+  .lab {
+    --c: #999;
+    position: relative; width: 100%; text-align: left; cursor: pointer; border: 1px solid var(--line); border-radius: 12px;
+    padding: 13px 14px 12px 16px; background: var(--surface); color: var(--muted);
+    transition: color .3s, border-color .3s, transform .3s, box-shadow .3s, background .3s;
+    animation: rise .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 55ms);
+    scroll-snap-align: start; overflow: hidden;
+  }
+  .lab::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); transform: scaleY(0); transform-origin: top; transition: transform .35s; }
+  .lab .swatch { position: absolute; right: 12px; top: 13px; width: 10px; height: 10px; border-radius: 50%; background: var(--c); opacity: .35; transition: opacity .3s, transform .3s; }
+  .lab:hover, .lab:focus-visible { color: var(--ink); border-color: var(--line-strong); transform: translateX(3px); outline: none; }
+  .lab:hover::after, .lab:focus-visible::after { transform: scaleY(1); }
+  .lab:hover .swatch { opacity: 1; }
+  .lab.active { color: var(--ink); border-color: transparent; box-shadow: 0 8px 24px rgba(20,20,20,.08); }
+  .lab.active::after { transform: scaleY(1); }
+  .lab.active .swatch { opacity: 1; transform: scale(1.15); }
+  .lab.active::before {
+    content: ""; position: absolute; inset: 0; border-radius: 12px; padding: 1.5px; pointer-events: none;
+    background: conic-gradient(from var(--angle), var(--c), color-mix(in srgb, var(--c) 25%, white), var(--c));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 5s linear infinite;
+  }
+  .lab .num { font: 600 11px/1 var(--sans); letter-spacing: 1.5px; color: var(--muted); }
+  .lab .title { display: block; font: 600 16px/1.25 var(--sans); margin: 6px 0 2px; color: inherit; }
+  .lab .tag { display: block; font-size: 12.5px; color: var(--muted); }
+  .state { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #B9B8B2; }
+  .state.live { color: #2E7D52; }
+  .state.live .dot { background: #2E9E62; animation: pulse 2s infinite; }
+  .state.demand .dot { background: #C8A24A; }
+
+  /* Volet du lab : prend l'univers du lab sélectionné */
+  .stage { overflow-y: auto; background: var(--t-bg); color: var(--t-ink); transition: background .5s, color .5s; }
+  @media (max-width: 980px) { .stage { overflow: visible; } }
+  .inner { padding: 28px 32px 36px; }
+  @media (max-width: 980px) { .inner { padding: 20px 16px 28px; } }
+  .manifest { font-size: 13px; color: var(--muted); padding: 10px 32px; border-bottom: 1px solid var(--line); background: var(--bg); margin: 0; }
+  @media (max-width: 980px) { .manifest { padding: 10px 16px; } }
+  .panel { animation: swap .45s cubic-bezier(.2,.7,.2,1); }
+  .kicker { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--t-accent); font-weight: 600; }
+  .panel h2 { font-family: var(--t-display); font-weight: var(--t-display-weight); text-transform: var(--t-display-case); font-size: clamp(28px, 3.2vw, 42px); line-height: 1.1; margin: 8px 0 18px; letter-spacing: -.3px; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 1100px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  .block { background: var(--t-surface); border: 1px solid var(--t-line); border-radius: var(--t-radius); padding: 16px 18px; }
+  .block h3, .shows h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--t-muted); font-weight: 600; }
+  .block p { margin: 0; font-size: 15px; }
+  .block.result { background: color-mix(in srgb, var(--t-accent) 7%, var(--t-surface)); border-color: color-mix(in srgb, var(--t-accent) 30%, var(--t-line)); }
+  .block.result h3 { color: var(--t-accent); }
+  .shows { margin-top: 16px; }
+  ul.points { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+  ul.points li { padding-left: 20px; position: relative; font-size: 14.5px; }
+  ul.points li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 7px; height: 7px; background: var(--t-accent); border-radius: calc(var(--t-radius) / 4); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .chip { font-size: 12px; border: 1px solid var(--t-line); background: var(--t-surface); border-radius: 999px; padding: 3px 10px; color: var(--t-muted); }
+  .tip { margin-top: 14px; font-size: 13.5px; background: var(--t-surface); border: 1px dashed color-mix(in srgb, var(--t-accent) 45%, var(--t-line)); border-radius: var(--t-radius); padding: 9px 12px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: var(--t-radius); font-weight: 600; font-size: 13.5px; text-decoration: none; border: 1px solid var(--t-ink); color: var(--t-ink); background: transparent; letter-spacing: .2px; }
+  .btn:hover { background: color-mix(in srgb, var(--t-ink) 6%, transparent); }
+  .btn.solid { background: var(--t-accent); color: var(--t-on-accent); border-color: var(--t-accent); }
+  .btn.solid:hover { filter: brightness(1.08); }
+
+  .demo { position: relative; border: 1px solid var(--t-line); border-radius: calc(var(--t-radius) + 4px); overflow: hidden; background: var(--t-hero); padding: 6px; box-shadow: 0 24px 60px rgba(0,0,0,.14); }
+  .demo iframe { display: block; width: 100%; height: calc(100vh - var(--header) - 100px); min-height: 640px; border: 0; border-radius: var(--t-radius); background: #fff; }
+  @media (max-width: 980px) { .demo iframe { height: 80vh; min-height: 560px; } }
+  .loading { position: absolute; inset: 6px; border-radius: var(--t-radius); display: grid; place-content: center; text-align: center; background: var(--t-bg); color: var(--t-muted); transition: opacity .4s; }
+  .loading.done { opacity: 0; pointer-events: none; }
+  .spinner { width: 32px; height: 32px; margin: 0 auto 12px; border-radius: 50%; border: 2px solid var(--t-line); border-top-color: var(--t-accent); animation: spin2 .9s linear infinite; }
+  .hero-box { border-radius: var(--t-radius); background: var(--t-hero); color: var(--t-on-hero); padding: 36px 30px; display: grid; gap: 16px; }
+  .hero-box h3 { margin: 0; font-family: var(--t-display); font-weight: var(--t-display-weight); text-transform: var(--t-display-case); font-size: 27px; line-height: 1.15; }
+  .hero-box p { margin: 0; opacity: .82; max-width: 660px; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: color-mix(in srgb, var(--t-on-hero) 22%, transparent); border-radius: var(--t-radius); overflow: hidden; }
+  @media (max-width: 720px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .facts div { background: var(--t-hero); padding: 14px; }
+  .facts b { display: block; font: 600 21px/1.1 var(--t-display); }
+  .facts span { font-size: 12px; opacity: .75; }
+  .hero-box .btn { border-color: var(--t-accent); background: var(--t-accent); color: var(--t-on-accent); justify-self: start; }
+
+  @keyframes spin { to { --angle: 360deg; } }
+  @keyframes spin2 { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(46,158,98,.5); } 70% { box-shadow: 0 0 0 7px rgba(46,158,98,0); } 100% { box-shadow: 0 0 0 0 rgba(46,158,98,0); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes swap { from { opacity: 0; transform: translateY(10px); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="mono">CN</div>
+    <div class="who"><b>Cédric Nana</b><span>Labs<span class="long"> · IA, data &amp; pilotage de la performance</span></span></div>
+    <div class="spacer"></div>
+    <a class="hlink hide-sm" href="https://cnanaj-wq.github.io/RAG-Enterprise-Lab/">Vitrine &amp; vidéo</a>
+    <a class="hlink" href="mailto:contact@cedricnana.fr?subject=Labs%20%E2%80%94%20%C3%A9change">Contact</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="rail" aria-label="Labs">
+    <div class="eyebrow">Démonstrateurs</div>
+    <h1>Mes labs</h1>
+    <p class="intro">Des cas d'usage d'entreprise, construits de bout en bout pour être testés, pas seulement décrits. Chaque lab a son propre univers graphique, comme chez un client.</p>
+    <div class="themes" id="themes" role="tablist" aria-label="Rubriques"></div>
+    <div id="list"></div>
+  </aside>
+
+  <main class="stage" id="stage" aria-live="polite"></main>
+</div>
+
+<script>
+// ---------------------------------------------------------------------------
+// Catalogue : ajouter un lab = ajouter une entrée dans LABS.
+// state : "live" (démo en ligne), "demand" (démo sur demande), "soon" (fiche en préparation)
+// skin  : l'univers graphique du lab (couleurs, typographie, angles).
+// ---------------------------------------------------------------------------
+const THEMES = [
+  { id: "ia", label: "IA & IA générative" },
+  { id: "data", label: "Data Engineering" },
+  { id: "pilotage", label: "Pilotage & performance" },
+];
+
+const MANIFEST = "Je construis ces labs pour éprouver, sur des cas concrets, ce que l'IA et la data changent pour les métiers : des réponses fiables, des données gouvernées et des équipes plus autonomes.";
+
+const SKINS = {
+  // Beauté & luxe : noir, blanc, or ; typographie éditoriale ; angles nets.
+  luxe: { bg: "#FFFFFF", surface: "#FAF8F5", ink: "#0A0A0A", muted: "#6B6B6B", line: "#E6E2DA", accent: "#A88B5A", onAccent: "#FFFFFF", hero: "#0A0A0A", onHero: "#FFFFFF", display: '"Playfair Display", Georgia, serif', radius: "2px", case: "none", weight: 600 },
+  // ESN / conseil : bleu marine institutionnel.
+  conseil: { bg: "#F4F7FB", surface: "#FFFFFF", ink: "#0F1E33", muted: "#5B6B80", line: "#DCE4EF", accent: "#1F5AA6", onAccent: "#FFFFFF", hero: "#0F1E33", onHero: "#FFFFFF", display: '"Inter", sans-serif', radius: "10px", case: "none", weight: 700 },
+  // Migration BI : vert profond, technique.
+  migration: { bg: "#F3F8F5", surface: "#FFFFFF", ink: "#10261C", muted: "#557064", line: "#D7E6DE", accent: "#1E7A57", onAccent: "#FFFFFF", hero: "#10261C", onHero: "#FFFFFF", display: '"Space Grotesk", sans-serif', radius: "8px", case: "none", weight: 700 },
+  // Commerce : orangé chaud.
+  commerce: { bg: "#FFF8F1", surface: "#FFFFFF", ink: "#2A1A10", muted: "#7A6253", line: "#F0E0D0", accent: "#D9632B", onAccent: "#FFFFFF", hero: "#2A1A10", onHero: "#FFFFFF", display: '"Space Grotesk", sans-serif', radius: "14px", case: "none", weight: 700 },
+  // Ingénierie de données : bleu pétrole.
+  ingenierie: { bg: "#F1F6F8", surface: "#FFFFFF", ink: "#0E2A33", muted: "#557079", line: "#D5E3E8", accent: "#0F7C8C", onAccent: "#FFFFFF", hero: "#0E2A33", onHero: "#FFFFFF", display: '"Space Grotesk", sans-serif', radius: "6px", case: "none", weight: 700 },
+  // Marketing client : prune.
+  marketing: { bg: "#F7F4FA", surface: "#FFFFFF", ink: "#231633", muted: "#6E5F80", line: "#E6DDF0", accent: "#6B3FA0", onAccent: "#FFFFFF", hero: "#231633", onHero: "#FFFFFF", display: '"Inter", sans-serif', radius: "16px", case: "none", weight: 700 },
+};
+
+const LABS = [
+  {
+    id: "maison-nova", theme: "ia", state: "live", skin: "luxe",
+    title: "Maison Nova", tag: "Assistant documentaire gouverné",
+    kicker: "IA générative · Gouvernance des accès",
+    heading: "Maison Nova — Assistant documentaire gouverné",
+    context: "Un groupe international du luxe dispose d'un GPT interne et veut l'ouvrir à ses équipes dans 14 pays. Les règles commerciales diffèrent d'un pays à l'autre, et certains contrats sont confidentiels.",
+    result: "Chaque collaborateur obtient la règle de son pays, dans la version en vigueur, avec sa source — et aucun document interdit n'atteint le modèle.",
+    shows: [
+      "Droits vérifiés avant la recherche : pays, rôle par pays, habilitation",
+      "Même question, réponses différentes selon le profil",
+      "Journal d'audit : qui a demandé quoi, et pourquoi la réponse",
+    ],
+    chips: ["14 pays", "165 documents", "61 profils", "ACL · RBAC · ABAC", "PostgreSQL · pgvector", "FastAPI", "Cloud Run"],
+    tip: "À essayer : choisissez Marc Lapaul (France + Suisse), puis la question « marge distributeur prévue par l'avenant en Suisse ».",
+    demo: "/maison-nova/",
+    links: [
+      { label: "▶ Vidéo · 1 min 35", href: "https://cnanaj-wq.github.io/RAG-Enterprise-Lab/#demo" },
+      { label: "Code", href: "https://github.com/cnanaj-wq/RAG-Enterprise-Lab" },
+    ],
+  },
+  {
+    id: "axion", theme: "ia", state: "demand", skin: "conseil",
+    title: "RAG d'entreprise", tag: "Axion Solutions · la version qui fait foi",
+    kicker: "IA générative · RAG d'entreprise",
+    heading: "Axion Solutions — La version qui fait foi",
+    context: "Une ESN doit répondre à une question simple : quel délai de paiement s'applique à ce client ? Plusieurs contrats et avenants se contredisent.",
+    result: "Une réponse qui cite le document faisant foi et signale le conflit, plutôt qu'une réponse plausible mais fausse.",
+    shows: [
+      "Recherche hybride : plein texte et sémantique, fusion RRF",
+      "Résolution d'autorité : niveau du document, date d'effet",
+      "Réponse rédigée par Claude, évaluée par un LLM-as-a-Judge",
+    ],
+    chips: ["5 000 ressources modélisées", "PostgreSQL · pgvector", "Docling", "Cloudflare R2", "Claude"],
+    facts: [
+      { v: "DOC-01346", l: "document faisant foi" },
+      { v: "45 jours", l: "délai applicable" },
+      { v: "Détecté", l: "conflit documentaire" },
+      { v: "PASS", l: "évaluation du juge" },
+    ],
+    links: [{ label: "Code", href: "https://github.com/cnanaj-wq/RAG-Enterprise-Lab" }],
+  },
+  {
+    id: "spotfire-qlik", theme: "ia", state: "soon", skin: "migration",
+    title: "Spotfire → Qlik", tag: "Migration assistée par Mistral AI",
+    kicker: "IA générative · Migration BI",
+    heading: "Migration Spotfire → Qlik assistée par Mistral AI",
+    context: "Migrer des analyses Spotfire vers Qlik impose de réécrire une à une les expressions de calcul : un travail long, répétitif et sujet aux erreurs.",
+    result: "Des expressions Spotfire converties en expressions Qlik avec Mistral AI et Python, les cas complexes étant signalés pour une validation humaine.",
+    shows: [
+      "Conversion d'expressions de calcul Spotfire vers Qlik",
+      "Mistral AI pour la traduction, Python pour l'automatisation",
+      "Contrôle humain sur les cas que l'outil ne sait pas trancher",
+    ],
+    chips: ["Mistral AI", "Python", "Spotfire", "Qlik"],
+  },
+  {
+    id: "sales-data", theme: "data", state: "soon", skin: "commerce",
+    title: "Sales Data Analysis", tag: "Analyse des ventes",
+    kicker: "Data Engineering · Analyse des ventes",
+    heading: "Sales Data Analysis",
+    context: "Les données de ventes viennent de plusieurs sources ; avant de les analyser, il faut pouvoir leur faire confiance.",
+    result: "Une chaîne de préparation et d'analyse des ventes reproductible, avec des indicateurs fiables et compréhensibles par les métiers.",
+    shows: [
+      "Préparation et contrôle qualité des données de ventes",
+      "Indicateurs de ventes construits de façon reproductible",
+    ],
+    chips: ["Data Engineering", "Qualité des données", "Ventes"],
+  },
+  {
+    id: "qlik-airflow", theme: "data", state: "soon", skin: "ingenierie",
+    title: "Qlik × Airflow", tag: "Orchestration des rechargements",
+    kicker: "Data Engineering · Orchestration",
+    heading: "Qlik × Airflow — Orchestration des rechargements",
+    context: "Des rechargements Qlik qui s'enchaînent sans supervision : une étape échoue, les suivantes tournent quand même, et les tableaux de bord affichent des données incomplètes.",
+    result: "Une chaîne de rechargements orchestrée par Apache Airflow : dépendances explicites, reprise sur erreur, alertes.",
+    shows: [
+      "Rechargements Qlik pilotés par Airflow",
+      "Dépendances, reprises et alertes",
+    ],
+    chips: ["Qlik", "Apache Airflow", "Python", "MCO"],
+  },
+  {
+    id: "churn", theme: "pilotage", state: "soon", skin: "marketing",
+    title: "Fidélisation client", tag: "Pilotage du churn",
+    kicker: "Pilotage & performance · Fidélisation",
+    heading: "Pilotage de la fidélisation client (churn)",
+    context: "Repérer trop tard les clients qui partent coûte cher ; encore faut-il savoir lesquels surveiller, et pourquoi.",
+    result: "Des indicateurs de churn et des segments de clients à risque, suivis dans le temps pour piloter les actions de rétention.",
+    shows: [
+      "Indicateurs de churn et de rétention",
+      "Segments de clients à risque",
+    ],
+    chips: ["Pilotage", "Churn", "Rétention"],
+  },
+];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const STATE = {
+  live: '<span class="state live"><span class="dot"></span>Démo en ligne</span>',
+  demand: '<span class="state demand"><span class="dot"></span>Démo sur demande</span>',
+  soon: '<span class="state"><span class="dot"></span>Fiche en préparation</span>',
+};
+const num = (lab) => String(LABS.indexOf(lab) + 1).padStart(2, "0");
+let current = null;
+let filter = "all";
+
+function applySkin(name) {
+  const s = SKINS[name];
+  const root = document.documentElement.style;
+  const map = { bg: "--t-bg", surface: "--t-surface", ink: "--t-ink", muted: "--t-muted", line: "--t-line", accent: "--t-accent", onAccent: "--t-on-accent", hero: "--t-hero", onHero: "--t-on-hero", display: "--t-display", radius: "--t-radius", case: "--t-display-case", weight: "--t-display-weight" };
+  Object.entries(map).forEach(([k, v]) => root.setProperty(v, String(s[k])));
+}
+
+function renderThemes() {
+  const all = [{ id: "all", label: "Tous" }, ...THEMES];
+  $("themes").innerHTML = all.map((t) => {
+    const n = t.id === "all" ? LABS.length : LABS.filter((l) => l.theme === t.id).length;
+    return `<button class="theme ${t.id === filter ? "on" : ""}" role="tab" aria-selected="${t.id === filter}" data-theme="${t.id}">${esc(t.label)}<small>${n}</small></button>`;
+  }).join("");
+  document.querySelectorAll(".theme").forEach((el) => el.addEventListener("click", () => { filter = el.dataset.theme; renderThemes(); renderList(); }));
+}
+
+function renderList() {
+  const groups = THEMES.filter((t) => filter === "all" || t.id === filter);
+  let i = 0;
+  $("list").innerHTML = groups.map((t) => {
+    const labs = LABS.filter((l) => l.theme === t.id);
+    return `<div class="group-title">${esc(t.label)}</div><div class="labs">${labs.map((l) => `
+      <button class="lab ${l.id === current ? "active" : ""}" id="tab-${l.id}" data-id="${l.id}" style="--i:${i++};--c:${SKINS[l.skin].accent}" aria-pressed="${l.id === current}">
+        <span class="swatch"></span>
+        <span class="num">${num(l)}</span>
+        <span class="title">${esc(l.title)}</span>
+        <span class="tag">${esc(l.tag)}</span>
+        ${STATE[l.state]}
+      </button>`).join("")}</div>`;
+  }).join("");
+  document.querySelectorAll(".lab").forEach((el) => {
+    el.addEventListener("click", () => select(el.dataset.id));
+    el.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      const btns = [...document.querySelectorAll(".lab")];
+      const k = btns.indexOf(el);
+      const next = btns[(k + (e.key === "ArrowDown" ? 1 : btns.length - 1)) % btns.length];
+      select(next.dataset.id); next.focus();
+    });
+  });
+}
+
+function demoBlock(lab) {
+  if (lab.state === "live") {
+    return `<div class="demo">
+      <div class="loading" id="loading"><div><div class="spinner"></div>Chargement de la démo…</div></div>
+      <iframe id="frame" src="${esc(lab.demo)}" title="Démonstration ${esc(lab.title)}"></iframe></div>`;
+  }
+  if (lab.state === "demand") {
+    return `<div class="hero-box">
+      <h3>Démo présentée en visio</h3>
+      <p>Ce lab s'appuie sur une base PostgreSQL et des modèles d'IA sous clé : il est présenté en direct, sur demande.</p>
+      ${lab.facts ? `<div class="facts">${lab.facts.map((f) => `<div><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div>`).join("")}</div>` : ""}
+      <a class="btn" href="mailto:contact@cedricnana.fr?subject=${encodeURIComponent("Démo — " + lab.heading)}">✉️ Demander une démo</a>
+    </div>`;
+  }
+  return `<div class="hero-box">
+    <h3>Fiche en préparation</h3>
+    <p>La présentation détaillée de ce lab arrive bientôt. Vous voulez en parler dès maintenant ?</p>
+    <a class="btn" href="mailto:contact@cedricnana.fr?subject=${encodeURIComponent("Lab — " + lab.heading)}">✉️ Échanger sur ce lab</a>
+  </div>`;
+}
+
+function select(id) {
+  const lab = LABS.find((l) => l.id === id);
+  if (!lab || current === id) return;
+  current = id;
+  applySkin(lab.skin);
+  document.querySelectorAll(".lab").forEach((el) => {
+    const on = el.dataset.id === id;
+    el.classList.toggle("active", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  try { history.replaceState(null, "", "#" + id); } catch (e) { /* aperçu */ }
+  const links = (lab.links || []).map((k) => `<a class="btn" href="${esc(k.href)}" target="_blank" rel="noopener">${esc(k.label)}</a>`).join("");
+  $("stage").innerHTML = `
+    <p class="manifest">${esc(MANIFEST)}</p>
+    <div class="inner">
+    <section class="panel" aria-labelledby="tab-${lab.id}">
+      <div class="kicker">Lab ${num(lab)} · ${esc(lab.kicker)}</div>
+      <h2>${esc(lab.heading)}</h2>
+      <div class="cols">
+        <div class="block"><h3>Contexte</h3><p>${esc(lab.context)}</p></div>
+        <div class="block result"><h3>Résultat attendu</h3><p>${esc(lab.result)}</p></div>
+      </div>
+      <div class="shows"><h3>Ce que montre le lab</h3><ul class="points">${lab.shows.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>
+      <div class="chips">${lab.chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+      ${lab.tip ? `<div class="tip">💡 ${esc(lab.tip)}</div>` : ""}
+      <div class="actions">
+        ${lab.state === "live" ? `<a class="btn solid" href="${esc(lab.demo)}" target="_blank" rel="noopener">⤢ Ouvrir en plein écran</a>` : ""}
+        ${links}
+      </div>
+      ${demoBlock(lab)}
+    </section>
+    </div>`;
+  const frame = $("frame");
+  if (frame) frame.addEventListener("load", () => $("loading").classList.add("done"));
+  $("stage").scrollTop = 0;
+}
+
+renderThemes();
+const fromHash = (location.hash || "").slice(1);
+const first = LABS.some((l) => l.id === fromHash) ? fromHash : LABS[0].id;
+renderList();
+select(first);
+</script>
+</body>
+</html>

@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from fastapi import FastAPI, Header, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from rag_enterprise_lab.multinational.audit import (
@@ -252,6 +252,15 @@ def create_app(
         return payload
 
     @app.get("/", response_class=HTMLResponse)
+    def portal() -> str:
+        """Portail des labs : liste animée + volet de démonstration intégré."""
+        return (STATIC_DIR / "portal.html").read_text(encoding="utf-8")
+
+    @app.get("/maison-nova", include_in_schema=False)
+    def maison_nova_redirect() -> RedirectResponse:
+        return RedirectResponse("/maison-nova/")
+
+    @app.get("/maison-nova/", response_class=HTMLResponse)
     def index() -> str:
         return (STATIC_DIR / "index.html").read_text(encoding="utf-8")
 
