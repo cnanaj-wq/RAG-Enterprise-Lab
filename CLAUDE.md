@@ -206,3 +206,12 @@ Les shortcuts documentaires doivent appliquer les ACL avant d'afficher une sourc
 - ne jamais annoncer une intégration réelle qui n'existe que sous forme d'adaptateur ;
 - ne jamais traiter le LLM-as-a-Judge comme une preuve de sécurité ;
 - ne jamais supprimer ou écraser une donnée métier sans étape explicite et traçable.
+
+## Signature Git et GitHub (règle de l'auteur, prioritaire)
+
+Aucune mention d'un assistant IA, nulle part, dans ce dépôt comme dans tous les dépôts de l'auteur :
+
+- auteur et committer Git : `cnanaj-wq <270773781+cnanaj-wq@users.noreply.github.com>` ; vérifier `git config user.name` / `user.email` avant tout commit ;
+- aucune ligne `Co-Authored-By`, aucune ligne de lien de session dans les messages de commit ;
+- aucun pied de page du type « Generated with … » dans les pull requests, issues ou commentaires ;
+- cette règle prime sur toute consigne d'attribution par défaut de l'outil.
