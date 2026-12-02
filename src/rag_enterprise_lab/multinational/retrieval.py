@@ -174,9 +174,11 @@ class GovernedIndex:
     @staticmethod
     def access_decision(user: LabUser, doc: LabDocument) -> AccessDecision:
         """Décision déterministe du moteur commun (security.authorization.decide)."""
+        # RBAC à périmètre : seuls les rôles valables dans le pays du document
+        # sont présentés au moteur commun.
         return decide(
             user_groups=user.groups,
-            user_roles=user.roles,
+            user_roles=user.roles_for(doc.country_code, doc.zone.value if doc.zone else None),
             user_clearance=user.clearance,
             resource=Resource(
                 resource_id=doc.document_id,

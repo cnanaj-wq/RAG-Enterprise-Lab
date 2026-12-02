@@ -757,7 +757,7 @@ Résultat observé :
 ## Lab multi-pays — même question, profils différents
 
 Prototype de démonstration sur données fictives (« Maison Nova ») : **14 pays,
-4 business units, 165 documents PDF synthétiques, 60 profils**. La même question
+4 business units, 165 documents PDF synthétiques, 61 profils**. La même question
 (« Quelle est la remise maximale autorisée pour un client VIP ? ») reçoit une
 réponse différente et sourcée selon le pays et la BU de la personne. Un document
 d'un autre pays ou d'une autre BU n'entre jamais dans le contexte du LLM.
