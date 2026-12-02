@@ -56,9 +56,10 @@ def test_ask_shows_access_and_clearance_outcome(client, user_id, allowed, reason
 
 def test_compare_covers_all_displayed_profiles(client):
     data = client.post("/api/compare", json={"question": MARGIN}).json()
-    assert len(data["rows"]) == 13
+    assert len(data["rows"]) == 14
     allowed = {row["profile"]["user_id"] for row in data["rows"] if row["allowed"]}
-    assert allowed == {"NV-FR-WHOLESALE"}
+    # Marc Lapaul (KAM @ FR) lit l'avenant de son pays principal, la France.
+    assert allowed == {"NV-FR-WHOLESALE", "NV-FR-CH-DUAL"}
 
 
 def test_unknown_profile_and_engine_are_rejected(client):
@@ -122,7 +123,7 @@ def test_journal_filters_and_compare_batch():
     client = _fresh_client()
     data = client.post("/api/compare", json={"question": MARGIN}).json()
     journal = client.get("/api/audit", params={"viewer": "NV-GROUP-AUDIT"}).json()
-    assert journal["summary"]["total"] == 13
+    assert journal["summary"]["total"] == 14
     assert {e["batch_id"] for e in journal["events"]} == {data["batch_id"]}
     refused = client.get("/api/audit", params={"viewer": "NV-GROUP-AUDIT",
                                                "outcome": "RESTRICTED"}).json()

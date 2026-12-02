@@ -10,7 +10,7 @@ import random
 from datetime import date
 from enum import StrEnum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from rag_enterprise_lab.domain.organization import Clearance
 from rag_enterprise_lab.multinational.catalog import (
@@ -31,7 +31,13 @@ from rag_enterprise_lab.multinational.catalog import (
     document_acl,
     zone_management_group,
 )
-from rag_enterprise_lab.multinational.policy import LabRole, document_requirements
+from rag_enterprise_lab.multinational.policy import (
+    GROUP_SCOPE,
+    LabRole,
+    document_requirements,
+    scope_covers,
+    scoped_token,
+)
 
 DEFAULT_SEED = 2026
 
@@ -86,6 +92,13 @@ class LabDocument(BaseModel):
         return f"{self.document_id}.pdf"
 
 
+class RoleAssignment(BaseModel):
+    """Un rôle valable sur un périmètre : pays, zone ou GROUP."""
+
+    role: str
+    scope: str
+
+
 class LabUser(BaseModel):
     user_id: str
     display_name: str
@@ -96,8 +109,27 @@ class LabUser(BaseModel):
     business_unit: BusinessUnit | None
     groups: list[str]
     roles: list[str] = Field(default_factory=list)
+    # RBAC : rôles rattachés à un périmètre. Si absent, chaque rôle est rattaché
+    # au périmètre naturel du profil (pays, sinon zone, sinon groupe).
+    role_assignments: list[RoleAssignment] = Field(default_factory=list)
     clearance: Clearance = Clearance.STANDARD
     employment_type: str = "CDI"
+
+    @model_validator(mode="after")
+    def _default_role_scopes(self) -> LabUser:
+        if not self.role_assignments:
+            scope = self.country_code or (self.zone.value if self.zone else GROUP_SCOPE)
+            self.role_assignments = [RoleAssignment(role=r, scope=scope) for r in self.roles]
+        return self
+
+    def roles_for(self, country_code: str | None, zone: str | None) -> list[str]:
+        """Rôles effectifs pour un document de ce pays / cette zone."""
+        return sorted({a.role for a in self.role_assignments
+                       if scope_covers(a.scope, country_code, zone)})
+
+    @property
+    def scoped_roles(self) -> list[str]:
+        return [scoped_token(a.role, a.scope) for a in self.role_assignments]
 
 
 class LabDataset(BaseModel):
@@ -702,6 +734,31 @@ def _users(seed: int) -> list[LabUser]:
             roles=[LabRole.KEY_ACCOUNT_MANAGER.value],
             clearance=Clearance.STANDARD,
             employment_type="FREELANCE",
+        )
+    )
+    # Double rattachement : Key Account Manager en France, simple conseiller
+    # Wholesale en Suisse. Ses groupes lui ouvrent les deux BU Wholesale ; seul
+    # le rattachement des rôles à un pays l'empêche de lire les contrats suisses.
+    users.append(
+        LabUser(
+            user_id="NV-FR-CH-DUAL",
+            display_name="Marc Lapaul",
+            email=f"marc.lapaul@{CORPORATE_EMAIL_DOMAIN}",
+            job_title="Key Account Manager France · Conseiller Wholesale Suisse",
+            country_code="FR",
+            zone=Zone.EMEA,
+            business_unit=BusinessUnit.WHOLESALE,
+            groups=sorted({
+                GROUP_ALL_EMPLOYEES,
+                country_group("FR"), country_bu_group("FR", BusinessUnit.WHOLESALE),
+                country_group("CH"), country_bu_group("CH", BusinessUnit.WHOLESALE),
+            }),
+            roles=[LabRole.KEY_ACCOUNT_MANAGER.value, LabRole.SALES_ADVISOR.value],
+            role_assignments=[
+                RoleAssignment(role=LabRole.KEY_ACCOUNT_MANAGER.value, scope="FR"),
+                RoleAssignment(role=LabRole.SALES_ADVISOR.value, scope="CH"),
+            ],
+            clearance=Clearance.ELEVATED,
         )
     )
     # Profil d'audit : lit le journal des requêtes, aucun accès documentaire

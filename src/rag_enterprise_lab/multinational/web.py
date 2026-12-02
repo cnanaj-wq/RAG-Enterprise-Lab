@@ -49,7 +49,7 @@ COUNTRY_PROFILES = (
     "NV-US-RETAIL", "NV-JP-RETAIL", "NV-AE-RETAIL",
 )
 CONTROL_PROFILES = (
-    "NV-FR-WHOLESALE", "NV-FR-WHOLESALE-INTERN", "NV-FR-WHOLESALE-EXTERNAL",
+    "NV-FR-WHOLESALE", "NV-FR-WHOLESALE-INTERN", "NV-FR-WHOLESALE-EXTERNAL", "NV-FR-CH-DUAL",
     "NV-ZONE-EMEA", "NV-GROUP-DIRECTION",
 )
 AUDITOR_PROFILE = "NV-GROUP-AUDIT"
@@ -60,6 +60,7 @@ SUGGESTED_QUESTIONS = (
     "Quelle est la marge distributeur prévue par l'avenant ?",
     "Quel est le plafond de paiement en espèces ?",
     "Quel est l'outil d'IA générative autorisé pour les données clients ?",
+    "Quelle est la marge distributeur prévue par l'avenant en Suisse ?",
 )
 
 OUTCOME_LABELS: dict[Outcome, tuple[str, str]] = {
@@ -108,6 +109,7 @@ def profile_payload(user: LabUser) -> dict[str, Any]:
         "flag": flag(user.country_code),
         "business_unit": BU_LABELS[user.business_unit] if user.business_unit else None,
         "roles": user.roles,
+        "role_assignments": [f"{a.role} @ {a.scope}" for a in user.role_assignments],
         "clearance": user.clearance.value,
         "employment_type": user.employment_type,
         "groups": user.groups,
