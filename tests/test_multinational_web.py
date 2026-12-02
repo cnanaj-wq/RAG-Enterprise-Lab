@@ -19,6 +19,10 @@ def client():
 def test_portal_and_lab_pages(client):
     portal = client.get("/").text
     assert "Mes labs" in portal and 'demo: "/maison-nova/"' in portal
+    for theme in ("IA & IA générative", "Data Engineering", "Pilotage & performance"):
+        assert theme in portal
+    for lab in ("spotfire-qlik", "sales-data", "qlik-airflow", "churn"):
+        assert f'id: "{lab}"' in portal
     lab = client.get("/maison-nova/")
     assert lab.status_code == 200 and "Journal d'audit" in lab.text
     redirect = client.get("/maison-nova", follow_redirects=False)
