@@ -359,7 +359,7 @@ const LABS = [
     links: [{ label: "Code", href: "https://github.com/cnanaj-wq/bi-agent-investigator" }],
   },
   {
-    id: "immo-agent", theme: "ia", state: "code", skin: "immo",
+    id: "immo-agent", theme: "ia", state: "demand", skin: "immo",
     title: "Immo Agent AI", tag: "Repérer les opportunités immobilières, conformité d'abord",
     kicker: "IA agentique · Immobilier",
     heading: "Immo Agent AI — Un agent immobilier gouverné, de la source à la décision",
@@ -371,7 +371,7 @@ const LABS = [
       "Application web / PWA : valeur inconnue affichée « inconnue », jamais 0",
     ],
     chips: ["Node.js", "PWA", "Évaluations", "RGPD · AI Act", "Outils déterministes"],
-    links: [{ label: "Code", href: "https://github.com/cnanaj-wq/Immo-Agent-AI" }],
+    demandNote: "Ce lab est en cours de construction et son code n'est pas public : il est présenté en direct, sur demande.",
   },
   {
     id: "axion", theme: "ia", state: "demand", skin: "conseil",
@@ -559,7 +559,7 @@ function demoBlock(lab) {
   if (lab.state === "demand") {
     return `<div class="hero-box">
       <h3>Démo présentée en visio</h3>
-      <p>Ce lab s'appuie sur une base PostgreSQL et des modèles d'IA sous clé : il est présenté en direct, sur demande.</p>
+      <p>${esc(lab.demandNote || "Ce lab s'appuie sur une base PostgreSQL et des modèles d'IA sous clé : il est présenté en direct, sur demande.")}</p>
       ${lab.facts ? `<div class="facts">${lab.facts.map((f) => `<div><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div>`).join("")}</div>` : ""}
       <a class="btn" href="mailto:contact@cedricnana.fr" data-contact="${esc("Démo — " + lab.heading)}">✉️ Demander une démo</a>
     </div>`;
