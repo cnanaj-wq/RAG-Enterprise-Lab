@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Nova — Assistant documentaire gouverné</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #FBF8F2;
+    --paper: #FFFFFF;
+    --champagne: #F4E8D0;
+    --champagne-soft: #FAF3E5;
+    --gold: #B08D57;
+    --gold-dark: #85663A;
+    --ink: #1D1A16;
+    --ink-soft: #3A342C;
+    --muted: #776D60;
+    --line: #E8DFCF;
+    --allow: #2F5D43;
+    --allow-bg: #EAF1EC;
+    --deny: #7B2D2D;
+    --deny-bg: #F7EAE8;
+    --info: #4E5486;
+    --info-bg: #ECEDF5;
+    --shadow: 0 1px 2px rgba(29, 26, 22, .05), 0 8px 24px rgba(29, 26, 22, .06);
+    --radius: 14px;
+    --serif: "Cormorant Garamond", "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ivory); color: var(--ink); font: 14px/1.5 var(--sans); }
+  button, textarea { font: inherit; color: inherit; }
+
+  /* En-tête */
+  header {
+    background: linear-gradient(180deg, #1D1A16 0%, #2A251E 100%);
+    color: var(--champagne);
+    border-bottom: 1px solid var(--gold-dark);
+  }
+  .bar { max-width: 1320px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .monogram {
+    width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--gold);
+    display: grid; place-items: center; font: 600 20px/1 var(--serif); color: var(--gold); letter-spacing: .5px;
+  }
+  .brand h1 { margin: 0; font: 600 26px/1.1 var(--serif); letter-spacing: 3px; text-transform: uppercase; color: #F7EEDC; }
+  .brand p { margin: 3px 0 0; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; color: #C9B58F; }
+  .spacer { flex: 1; }
+  .pill { border: 1px solid rgba(176,141,87,.55); border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #E6D6B5; }
+  .engine { display: inline-flex; border: 1px solid rgba(176,141,87,.55); border-radius: 999px; overflow: hidden; }
+  .engine button { background: transparent; border: 0; padding: 6px 14px; cursor: pointer; color: #E6D6B5; font-size: 12px; }
+  .engine button.on { background: var(--gold); color: #1D1A16; font-weight: 600; }
+  .engine button:disabled { opacity: .4; cursor: not-allowed; }
+
+  main { max-width: 1320px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 380px 1fr; gap: 24px; }
+  @media (max-width: 980px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px; } }
+  main > * { min-width: 0; }
+
+  h2 { font: 600 20px/1.2 var(--serif); margin: 0 0 12px; letter-spacing: .4px; }
+  .eyebrow { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold-dark); margin: 18px 0 8px; font-weight: 600; }
+  .eyebrow:first-child { margin-top: 0; }
+
+  /* Profils */
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .profiles { padding: 18px; }
+  .profile {
+    width: 100%; text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px; display: grid; grid-template-columns: 30px 1fr; gap: 2px 10px; cursor: pointer;
+    transition: border-color .15s, background .15s, transform .15s;
+  }
+  .profile:hover { border-color: var(--gold); }
+  .profile.on { border-color: var(--gold); background: var(--champagne-soft); box-shadow: inset 3px 0 0 var(--gold); }
+  .profile .flag { font-size: 22px; line-height: 1; grid-row: span 2; align-self: center; }
+  .profile .name { font-weight: 600; }
+  .profile .meta { font-size: 12px; color: var(--muted); }
+  .profile .chips { grid-column: 2; display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .featured { padding: 14px 16px; border-width: 1.5px; }
+  .featured .name { font: 600 19px/1.2 var(--serif); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .profile { min-width: 0; }
+  .profile > * { min-width: 0; }
+  .grid .profile { grid-template-columns: 24px 1fr; padding: 8px 10px; }
+  .grid .profile .flag { font-size: 18px; }
+  .grid .profile .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stack { display: grid; gap: 8px; }
+
+  .chip { font-size: 11px; border-radius: 999px; padding: 2px 8px; border: 1px solid var(--line); color: var(--ink-soft); background: #fff; white-space: nowrap; }
+  .chip.STANDARD { background: #F3F1EC; }
+  .chip.ELEVATED { background: var(--champagne); border-color: #E2CC9E; color: var(--gold-dark); }
+  .chip.EXECUTIVE { background: var(--ink); color: var(--champagne); border-color: var(--ink); }
+
+  /* Zone de travail */
+  .work { display: grid; gap: 20px; align-content: start; }
+  .identity { padding: 18px 20px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+  .identity .flag { font-size: 38px; }
+  .identity h3 { margin: 0; font: 600 24px/1.1 var(--serif); }
+  .identity .sub { color: var(--muted); }
+  .attrs { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 720px) { .attrs { grid-template-columns: 1fr 1fr; } .attrs .attr:first-child { grid-column: 1 / -1; } }
+  .attr { background: var(--champagne-soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+  .attr b { display: block; font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-dark); font-weight: 600; }
+  .attr span { font-size: 12.5px; overflow-wrap: break-word; }
+
+  .ask { padding: 18px 20px; }
+  .prompt { display: flex; gap: 10px; align-items: stretch; }
+  textarea {
+    flex: 1; min-height: 64px; resize: vertical; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    background: var(--ivory); outline: none; line-height: 1.45;
+  }
+  textarea:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 3px rgba(176,141,87,.15); }
+  .btn { border: 0; border-radius: 12px; padding: 0 20px; cursor: pointer; font-weight: 600; letter-spacing: .4px; }
+  .btn.primary { background: var(--ink); color: var(--champagne); }
+  .btn.primary:hover { background: #000; }
+  .btn.ghost { background: transparent; border: 1px solid var(--gold); color: var(--gold-dark); padding: 9px 16px; }
+  .btn.ghost:hover { background: var(--champagne-soft); }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  @media (max-width: 560px) { .prompt { flex-direction: column; } .btn.primary { padding: 12px 20px; } }
+  .suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .suggestion { border: 1px dashed #D9C7A3; background: transparent; border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; color: var(--ink-soft); }
+  .suggestion:hover { border-style: solid; border-color: var(--gold); background: var(--champagne-soft); }
+
+  /* Résultat */
+  .result { overflow: hidden; }
+  .band { padding: 14px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); }
+  .band.ANSWERED { background: var(--allow-bg); color: var(--allow); }
+  .band.RESTRICTED { background: var(--deny-bg); color: var(--deny); }
+  .band.CLARIFICATION_NEEDED, .band.INSUFFICIENT_EVIDENCE { background: var(--info-bg); color: var(--info); }
+  .band .emoji { font-size: 24px; }
+  .band .label { font: 700 20px/1 var(--serif); letter-spacing: .6px; }
+  .band .time { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .body { padding: 18px 20px; display: grid; gap: 16px; }
+  .message { font-size: 15.5px; line-height: 1.6; margin: 0; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 720px) { .facts { grid-template-columns: 1fr; } }
+  .fact { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff; min-width: 0; }
+  .fact .k { font-size: 12px; color: var(--muted); }
+  .fact .v { font-weight: 600; overflow-wrap: anywhere; }
+  .trace { font-size: 12.5px; color: var(--ink-soft); display: grid; gap: 4px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  .trace code { background: var(--champagne-soft); border-radius: 6px; padding: 1px 6px; font-size: 12px; }
+  .empty { padding: 26px 20px; color: var(--muted); text-align: center; }
+
+  /* Comparaison */
+  .compare { padding: 18px 20px; }
+  .compare-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .compare-head h2 { margin: 0; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-dark); padding: 8px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  td { padding: 9px 8px; border-bottom: 1px solid #F1EADC; vertical-align: top; }
+  tr:hover td { background: var(--champagne-soft); }
+  .tag { display: inline-flex; gap: 5px; align-items: center; border-radius: 999px; padding: 2px 9px; font-weight: 600; font-size: 12px; white-space: nowrap; }
+  .tag.ANSWERED { background: var(--allow-bg); color: var(--allow); }
+  .tag.RESTRICTED { background: var(--deny-bg); color: var(--deny); }
+  .tag.CLARIFICATION_NEEDED, .tag.INSUFFICIENT_EVIDENCE { background: var(--info-bg); color: var(--info); }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .muted { color: var(--muted); font-style: italic; }
+
+  /* Onglets */
+  .tabs { max-width: 1320px; margin: 0 auto; padding: 18px 24px 0; display: flex; gap: 6px; border-bottom: 1px solid var(--line); }
+  .tab { background: transparent; border: 1px solid transparent; border-bottom: 0; border-radius: 12px 12px 0 0; padding: 10px 18px; cursor: pointer; color: var(--muted); font-weight: 600; letter-spacing: .3px; margin-bottom: -1px; }
+  .tab.on { background: var(--paper); border-color: var(--line); color: var(--ink); box-shadow: inset 0 2px 0 var(--gold); }
+  @media (max-width: 980px) { .tabs { padding: 14px 16px 0; } }
+  .journal { max-width: 1320px; margin: 0 auto; padding: 24px; display: grid; gap: 20px; }
+  @media (max-width: 980px) { .journal { padding: 16px; } }
+  .journal-head { padding: 18px 20px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .journal-head h2 { margin: 0; }
+  .viewer { color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 1100px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tile { padding: 14px 16px; }
+  .tile .k { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-dark); font-weight: 600; }
+  .tile .v { font: 600 28px/1.15 var(--serif); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .tile .s { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  .journal > * { min-width: 0; }
+  .who { font-size: 12px; color: var(--muted); }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  select { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--ivory); font: inherit; color: inherit; max-width: 100%; }
+  .locked { padding: 32px 20px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+  .locked .big { font-size: 34px; }
+  .q { max-width: 340px; }
+  .rid { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; color: var(--muted); }
+  [hidden] { display: none !important; }
+
+  footer { max-width: 1320px; margin: 0 auto; padding: 0 24px 28px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="monogram">MN</div>
+    <div class="brand">
+      <h1>Maison Nova</h1>
+      <p>Assistant documentaire gouverné · ACL · RBAC · ABAC</p>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill" id="stats">…</span>
+    <div class="engine" role="group" aria-label="Moteur">
+      <button id="eng-local" class="on" type="button">⚙️ Moteur local</button>
+      <button id="eng-postgresql" type="button">🐘 PostgreSQL</button>
+    </div>
+    <span class="pill">Lab de démonstration</span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Vues">
+  <button class="tab on" id="tab-assistant" type="button" role="tab">💬 Assistant</button>
+  <button class="tab" id="tab-journal" type="button" role="tab">📜 Journal d'audit</button>
+</nav>
+
+<main id="view-assistant">
+  <aside class="card profiles" aria-label="Profils">
+    <div class="eyebrow">Profil mis en avant</div>
+    <div id="featured"></div>
+    <div class="eyebrow">Sept autres pays</div>
+    <div class="grid" id="countries"></div>
+    <div class="eyebrow">Profils de contrôle — rôle et habilitation</div>
+    <div class="stack" id="controls"></div>
+    <div class="eyebrow">Audit & conformité — lecture du journal</div>
+    <div class="stack" id="auditor"></div>
+  </aside>
+
+  <section class="work">
+    <div class="card identity" id="identity"></div>
+
+    <div class="card ask">
+      <h2>Votre demande</h2>
+      <form class="prompt" id="form">
+        <textarea id="question" aria-label="Question" placeholder="Posez votre question…"></textarea>
+        <button class="btn primary" id="send" type="submit">Interroger</button>
+      </form>
+      <div class="suggestions" id="suggestions"></div>
+    </div>
+
+    <div class="card result" id="result">
+      <div class="empty">Choisissez un profil, saisissez une demande, puis « Interroger ».</div>
+    </div>
+
+    <div class="card compare">
+      <div class="compare-head">
+        <h2>Même question, tous les profils</h2>
+        <button class="btn ghost" id="compare" type="button">⚖️ Comparer les accès</button>
+        <span class="num" id="compare-time"></span>
+      </div>
+      <div class="table-wrap" id="compare-table">
+        <div class="empty">La comparaison pose la demande ci-dessus aux 13 profils affichés.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="journal" id="view-journal" hidden>
+  <div class="card journal-head">
+    <h2>📜 Journal d'audit — qui a demandé quoi</h2>
+    <span class="viewer" id="journal-viewer"></span>
+    <div class="spacer"></div>
+    <div class="filters" id="journal-filters">
+      <select id="f-actor" aria-label="Profil"><option value="">Tous les profils</option></select>
+      <select id="f-outcome" aria-label="Décision">
+        <option value="">Toutes les décisions</option>
+        <option value="ANSWERED">✅ Accès autorisé</option>
+        <option value="RESTRICTED">🔒 Accès refusé</option>
+        <option value="CLARIFICATION_NEEDED">🧭 Précision requise</option>
+        <option value="INSUFFICIENT_EVIDENCE">🔎 Preuves insuffisantes</option>
+      </select>
+      <button class="btn ghost" id="journal-refresh" type="button">↻ Actualiser</button>
+    </div>
+  </div>
+  <div id="journal-body"></div>
+</section>
+
+<footer>
+  Les identités sont simulées par sélection de profil : ce n'est pas une authentification.
+  Le contrôle d'accès est déterministe et appliqué avant la recherche ; aucun modèle de langage ne décide des droits.
+</footer>
+
+<script>
+const state = { user: null, engine: "local", profiles: [] };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  if (res.status === 503) throw new Error("📜 " + (await res.json()).detail);
+  if (!res.ok) throw new Error((await res.json()).detail || res.statusText);
+  return res.json();
+}
+
+function chips(p) {
+  const roles = p.roles.map((r) => `<span class="chip">${esc(r)}</span>`).join("");
+  return `${roles}<span class="chip ${esc(p.clearance)}">🔐 ${esc(p.clearance)}</span>`;
+}
+
+function profileButton(p, extra = "") {
+  return `<button type="button" class="profile ${extra}" data-user="${esc(p.user_id)}">
+    <span class="flag">${p.flag}</span>
+    <span class="name">${esc(p.display_name)}</span>
+    <span class="meta">${esc(p.scope)} · ${esc(p.job_title.split(" - ")[0])}</span>
+    <span class="chips">${chips(p)}</span>
+  </button>`;
+}
+
+function renderProfiles(data) {
+  state.profiles = [data.featured, ...data.countries, ...data.controls, data.auditor];
+  state.auditor = data.auditor;
+  $("auditor").innerHTML = profileButton(data.auditor);
+  $("featured").innerHTML = profileButton(data.featured, "featured");
+  $("countries").innerHTML = data.countries.map((p) => profileButton(p)).join("");
+  $("controls").innerHTML = data.controls.map((p) => profileButton(p)).join("");
+  $("f-actor").innerHTML += state.profiles.map((p) => `<option value="${esc(p.user_id)}">${p.flag} ${esc(p.display_name)}</option>`).join("");
+  document.querySelectorAll(".profile").forEach((el) => el.addEventListener("click", () => select(el.dataset.user)));
+}
+
+function select(userId) {
+  state.user = state.profiles.find((p) => p.user_id === userId);
+  document.querySelectorAll(".profile").forEach((el) => el.classList.toggle("on", el.dataset.user === userId));
+  const p = state.user;
+  $("identity").innerHTML = `
+    <span class="flag">${p.flag}</span>
+    <div><h3>${esc(p.display_name)}</h3><div class="sub">${esc(p.job_title)}</div></div>
+    <div class="attrs">
+      <div class="attr"><b>Groupes (ACL)</b><span>${p.groups.map(esc).join("<br>")}</span></div>
+      <div class="attr"><b>Rôle (RBAC)</b><span>${p.roles.map(esc).join(", ")}</span></div>
+      <div class="attr"><b>Habilitation (ABAC)</b><span>🔐 ${esc(p.clearance)}</span></div>
+      <div class="attr"><b>Contrat</b><span>${esc(p.employment_type)}</span></div>
+    </div>`;
+}
+
+function setEngine(name) {
+  state.engine = name;
+  ["local", "postgresql"].forEach((e) => $("eng-" + e).classList.toggle("on", e === name));
+}
+
+function denied(map) {
+  const entries = Object.entries(map || {});
+  if (!entries.length) return "aucun";
+  return entries.map(([k, v]) => `<code>${esc(k)}</code> × ${v}`).join(" · ");
+}
+
+function renderResult(r, roundTrip) {
+  const top = r.sources[0];
+  const facts = r.allowed && top ? `
+    <div class="facts">
+      <div class="fact"><div class="k">⚖️ Document faisant foi</div><div class="v">${esc(top.document_id)}</div><div class="k">${esc(top.title)}</div></div>
+      <div class="fact"><div class="k">📅 En vigueur depuis</div><div class="v">${esc(top.valid_from)}</div><div class="k">🏷️ ${esc(top.version)} · ${esc(top.status)}</div></div>
+      <div class="fact"><div class="k">🔐 Classification</div><div class="v">${esc(top.classification)}</div><div class="k">${top.minimum_clearance ? "Habilitation requise : " + esc(top.minimum_clearance) : "Pas d'habilitation requise"}</div></div>
+    </div>` : "";
+  $("result").innerHTML = `
+    <div class="band ${esc(r.outcome)}">
+      <span class="emoji">${r.emoji}</span><span class="label">${esc(r.label)}</span>
+      <span class="time">⏱️ ${r.elapsed_ms} ms <span style="font-weight:400;opacity:.75">· aller-retour ${roundTrip} ms</span><br><span class="rid">📜 ${esc(r.request_id.slice(0, 8))} journalisé</span></span>
+    </div>
+    <div class="body">
+      <p class="message">${esc(r.message)}</p>
+      ${facts}
+      <div class="trace">
+        <div>🗂️ Documents autorisés pour ce profil : <b>${r.authorized_documents}</b> · ⚙️ Moteur : <b>${esc(r.engine)}</b>${r.target_countries.length ? " · 🌍 Périmètre : " + r.target_countries.map(esc).join(", ") : ""}</div>
+        <div>🛡️ Admis par l'ACL puis refusés (RBAC / ABAC) : ${denied(r.denied_after_acl)}</div>
+        <div>🧾 Contexte transmis au LLM : ${r.context_document_ids.length ? r.context_document_ids.map((d) => `<code>${esc(d)}</code>`).join(" ") : "aucun document"}</div>
+        ${r.discarded_versions.length ? `<div>⚠️ Versions écartées (remplacées) : ${r.discarded_versions.map((d) => `<code>${esc(d)}</code>`).join(" ")}</div>` : ""}
+      </div>
+    </div>`;
+}
+
+async function ask(e) {
+  e?.preventDefault();
+  const question = $("question").value.trim();
+  if (!state.user || question.length < 3) return;
+  $("send").disabled = true;
+  const t0 = performance.now();
+  try {
+    const r = await api("/api/ask", { user_id: state.user.user_id, question, engine: state.engine });
+    renderResult(r, Math.round(performance.now() - t0));
+  } catch (err) {
+    $("result").innerHTML = `<div class="empty">Erreur : ${esc(err.message)}</div>`;
+  } finally {
+    $("send").disabled = false;
+  }
+}
+
+async function compare() {
+  const question = $("question").value.trim();
+  if (question.length < 3) return;
+  $("compare").disabled = true;
+  const t0 = performance.now();
+  try {
+    const data = await api("/api/compare", { question, engine: state.engine });
+    $("compare-time").textContent = `⏱️ ${Math.round(performance.now() - t0)} ms pour ${data.rows.length} profils`;
+    $("compare-table").innerHTML = `<table>
+      <thead><tr><th>Profil</th><th>Rôle · Habilitation</th><th>Décision</th><th>Réponse</th><th>Source</th><th>Temps</th></tr></thead>
+      <tbody>${data.rows.map((r) => `<tr>
+        <td>${r.profile.flag} <b>${esc(r.profile.display_name)}</b><br><span class="meta" style="color:var(--muted);font-size:12px">${esc(r.profile.scope)}</span></td>
+        <td>${r.profile.roles.map(esc).join(", ")}<br><span class="chip ${esc(r.profile.clearance)}">🔐 ${esc(r.profile.clearance)}</span></td>
+        <td><span class="tag ${esc(r.outcome)}">${r.emoji} ${esc(r.label)}</span></td>
+        <td>${r.allowed ? esc(r.message.replace(/\s*\[source :.*\]$/, "")) : `<span class="muted">${r.outcome === "RESTRICTED" ? "Catégorie documentaire restreinte" : esc(r.message)}</span>`}</td>
+        <td>${r.sources[0] ? `<code>${esc(r.sources[0].document_id)}</code>` : "—"}</td>
+        <td class="num">${r.elapsed_ms} ms</td>
+      </tr>`).join("")}</tbody></table>`;
+  } catch (err) {
+    $("compare-table").innerHTML = `<div class="empty">Erreur : ${esc(err.message)}</div>`;
+  } finally {
+    $("compare").disabled = false;
+  }
+}
+
+function showTab(name) {
+  $("tab-assistant").classList.toggle("on", name === "assistant");
+  $("tab-journal").classList.toggle("on", name === "journal");
+  $("view-assistant").hidden = name !== "assistant";
+  $("view-journal").hidden = name !== "journal";
+  if (name === "journal") loadJournal();
+}
+
+function tile(k, v, s = "") {
+  return `<div class="card tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+}
+
+async function loadJournal() {
+  const viewer = state.user;
+  $("journal-viewer").textContent = `Lecture en tant que ${viewer.flag} ${viewer.display_name} (${viewer.roles.join(", ")})`;
+  const params = new URLSearchParams({ viewer: viewer.user_id, actor_id: $("f-actor").value, outcome: $("f-outcome").value, limit: "200" });
+  const res = await fetch("/api/audit?" + params);
+  if (res.status === 403) {
+    $("journal-filters").hidden = true;
+    $("journal-body").innerHTML = `<div class="card locked">
+      <div class="big">🔒</div>
+      <div><b>Journal réservé aux profils d'audit.</b><br>${esc((await res.json()).detail)}</div>
+      <div class="viewer">Le journal contient les questions de tous les collaborateurs : sa lecture est elle-même un droit.</div>
+      <button class="btn ghost" id="as-auditor" type="button">Changer de profil : ${state.auditor.flag} ${esc(state.auditor.display_name)} (audit)</button>
+    </div>`;
+    $("as-auditor").addEventListener("click", () => { select(state.auditor.user_id); loadJournal(); });
+    return;
+  }
+  const data = await res.json();
+  $("journal-filters").hidden = false;
+  const s = data.summary;
+  const denied = Object.entries(s.denied_after_acl).map(([k, v]) => `${esc(k)} × ${v}`).join("<br>") || "aucun";
+  const rows = data.events.map((e) => {
+    const p = state.profiles.find((x) => x.user_id === e.actor_id);
+    const time = new Date(e.occurred_at).toLocaleTimeString("fr-FR");
+    const label = { ANSWERED: "✅ Autorisé", RESTRICTED: "🔒 Refusé", CLARIFICATION_NEEDED: "🧭 Précision", INSUFFICIENT_EVIDENCE: "🔎 Insuffisant" }[e.outcome];
+    const reasons = Object.entries(e.denied_after_acl).map(([k, v]) => `<code>${esc(k)}</code>×${v}`).join(" ") || "—";
+    return `<tr>
+      <td class="num">${esc(time)}</td>
+      <td>${p ? p.flag : "👤"} <b>${esc(e.actor_name)}</b><br><span class="who">${esc(e.actor_roles.join(", "))} · 🔐 ${esc(e.actor_clearance)}</span></td>
+      <td class="q">${esc(e.question)}</td>
+      <td><span class="tag ${esc(e.outcome)}">${label}</span></td>
+      <td>${reasons}</td>
+      <td>${e.source_ids.length ? e.source_ids.map((d) => `<code>${esc(d)}</code>`).join(" ") : "—"}</td>
+      <td>${esc(e.engine)}</td>
+      <td class="num">${e.elapsed_ms} ms</td>
+      <td class="rid">${esc(e.request_id.slice(0, 8))}${e.batch_id ? "<br>⚖️ comparaison" : ""}</td>
+    </tr>`;
+  }).join("");
+  $("journal-body").innerHTML = `
+    <div class="tiles">
+      ${tile("🧾 Requêtes", s.total, `${s.distinct_users} profil(s) distinct(s)`)}
+      ${tile("✅ Autorisées", s.outcomes.ANSWERED || 0)}
+      ${tile("🔒 Refusées", s.outcomes.RESTRICTED || 0, `taux de refus ${Math.round(s.refusal_rate * 100)} %`)}
+      ${tile("🧭 Précisions", (s.outcomes.CLARIFICATION_NEEDED || 0) + (s.outcomes.INSUFFICIENT_EVIDENCE || 0), "précision ou preuves insuffisantes")}
+      ${tile("🛡️ Refus RBAC / ABAC", Object.values(s.denied_after_acl).reduce((a, b) => a + b, 0), denied)}
+      ${tile("⏱️ Temps moyen", s.mean_ms === null ? "—" : s.mean_ms + " ms", s.p95_ms === null ? "" : `p95 ${s.p95_ms} ms`)}
+    </div>
+    <div class="card compare">
+      <div class="compare-head"><h2>Événements</h2><span class="viewer">Stockage : ${esc(data.backend)} · 200 derniers · identifiants de documents uniquement, jamais leur contenu</span></div>
+      <div class="table-wrap">${data.events.length ? `<table>
+        <thead><tr><th>Heure</th><th>Profil</th><th>Question</th><th>Décision</th><th>Refus RBAC / ABAC</th><th>Sources</th><th>Moteur</th><th>Temps</th><th>Requête</th></tr></thead>
+        <tbody>${rows}</tbody></table>` : `<div class="empty">Aucune requête journalisée pour ces filtres. Posez une question dans l'onglet Assistant.</div>`}</div>
+    </div>`;
+}
+
+async function init() {
+  const [meta, profiles] = await Promise.all([api("/api/meta"), api("/api/profiles")]);
+  $("stats").textContent = `${meta.countries} pays · ${meta.documents} documents · ${meta.users} profils`;
+  $("eng-postgresql").disabled = !meta.engines.includes("postgresql");
+  $("eng-postgresql").title = meta.engines.includes("postgresql") ? "" : "Lancer avec --dsn pour activer PostgreSQL";
+  $("eng-local").addEventListener("click", () => setEngine("local"));
+  $("eng-postgresql").addEventListener("click", () => setEngine("postgresql"));
+  $("suggestions").innerHTML = meta.suggested_questions.map((q) => `<button type="button" class="suggestion">${esc(q)}</button>`).join("");
+  document.querySelectorAll(".suggestion").forEach((el) => el.addEventListener("click", () => { $("question").value = el.textContent; ask(); }));
+  $("question").value = meta.suggested_questions[0];
+  renderProfiles(profiles);
+  select(profiles.featured.user_id);
+  $("form").addEventListener("submit", ask);
+  $("question").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) ask(e); });
+  $("compare").addEventListener("click", compare);
+  $("tab-assistant").addEventListener("click", () => showTab("assistant"));
+  $("tab-journal").addEventListener("click", () => showTab("journal"));
+  $("journal-refresh").addEventListener("click", loadJournal);
+  $("f-actor").addEventListener("change", loadJournal);
+  $("f-outcome").addEventListener("change", loadJournal);
+}
+init();
+</script>
+</body>
+</html>

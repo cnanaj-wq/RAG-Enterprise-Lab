@@ -25,7 +25,14 @@ logs/
 *.pfx
 secrets/
 credentials*
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
 .idea/
 Thumbs.db
 .DS_Store
+
+# Lab multi-pays : PDF et SQL générés localement (non versionnés)
+.local/
