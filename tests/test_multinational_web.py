@@ -166,3 +166,52 @@ def test_postgres_audit_log_roundtrip():
     events = audit.recent(5, actor_id="NV-FR-WHOLESALE-EXTERNAL")
     assert events[0].request_id == r["request_id"]
     assert events[0].denied_after_acl == {"ABAC_CLEARANCE_INSUFFICIENT": 4}
+
+
+# --- Démo publique (Cloud Run) -------------------------------------------------
+
+SESSION_A = "aaaaaaaaaaaaaaaaaaaa"
+SESSION_B = "bbbbbbbbbbbbbbbbbbbb"
+
+
+def _public_client(rate=100):
+    return TestClient(create_app(public_demo=True, rate_per_minute=rate))
+
+
+def test_public_demo_requires_a_session_and_uses_local_engine_only():
+    client = _public_client()
+    assert client.get("/api/meta").json()["engines"] == ["local"]
+    r = client.post("/api/ask", json={"user_id": "NV-CH-RETAIL", "question": VIP})
+    assert r.status_code == 400
+
+
+def test_public_demo_journal_is_isolated_per_visitor():
+    client = _public_client()
+    client.post("/api/ask", json={"user_id": "NV-CH-RETAIL", "question": VIP},
+                headers={"X-Demo-Session": SESSION_A})
+    client.post("/api/ask", json={"user_id": "NV-FR-RETAIL", "question": VIP},
+                headers={"X-Demo-Session": SESSION_B})
+    journal = client.get("/api/audit", params={"viewer": "NV-GROUP-AUDIT"},
+                         headers={"X-Demo-Session": SESSION_A}).json()
+    assert journal["public_demo"] is True
+    assert [e["actor_id"] for e in journal["events"]] == ["NV-CH-RETAIL"]
+
+
+def test_public_demo_keeps_access_control_on_the_journal():
+    client = _public_client()
+    r = client.get("/api/audit", params={"viewer": "NV-CH-RETAIL"},
+                   headers={"X-Demo-Session": SESSION_A})
+    assert r.status_code == 403
+
+
+def test_public_demo_rate_limit():
+    client = _public_client(rate=3)
+    codes = [client.post("/api/ask", json={"user_id": "NV-CH-RETAIL", "question": VIP},
+                         headers={"X-Demo-Session": SESSION_A}).status_code
+             for _ in range(4)]
+    assert codes == [200, 200, 200, 429]
+
+
+def test_public_demo_ignores_database_dsn():
+    app = create_app(dsn="postgresql://ignore.invalid/db", public_demo=True)
+    assert TestClient(app).get("/api/meta").json()["audit_backend"] == "memory"

@@ -53,6 +53,8 @@ class AuditEvent:
     denied_after_acl: dict[str, int]
     batch_id: str | None = None
     channel: str = "ui"
+    # Démo publique : identifiant de session du visiteur (cloisonne le journal).
+    session_id: str | None = None
     extra: dict[str, Any] = field(default_factory=dict)
 
 
@@ -64,6 +66,7 @@ def build_event(
     *,
     batch_id: str | None = None,
     channel: str = "ui",
+    session_id: str | None = None,
 ) -> AuditEvent:
     return AuditEvent(
         request_id=str(uuid.uuid4()),
@@ -83,6 +86,7 @@ def build_event(
         denied_after_acl=dict(answer.denied_after_acl),
         batch_id=batch_id,
         channel=channel,
+        session_id=session_id,
     )
 
 
@@ -114,12 +118,16 @@ class AuditLog(Protocol):
     def record(self, event: AuditEvent) -> None: ...
 
     def recent(self, limit: int = 200, *, actor_id: str | None = None,
-               outcome: str | None = None) -> list[AuditEvent]: ...
+               outcome: str | None = None,
+               session_id: str | None = None) -> list[AuditEvent]: ...
 
 
-def _matches(event: AuditEvent, actor_id: str | None, outcome: str | None) -> bool:
-    return (actor_id is None or event.actor_id == actor_id) and (
-        outcome is None or event.outcome == outcome
+def _matches(event: AuditEvent, actor_id: str | None, outcome: str | None,
+             session_id: str | None = None) -> bool:
+    return (
+        (actor_id is None or event.actor_id == actor_id)
+        and (outcome is None or event.outcome == outcome)
+        and (session_id is None or event.session_id == session_id)
     )
 
 
@@ -133,8 +141,10 @@ class MemoryAuditLog:
         self._events.append(event)
 
     def recent(self, limit: int = 200, *, actor_id: str | None = None,
-               outcome: str | None = None) -> list[AuditEvent]:
-        selected = [e for e in reversed(self._events) if _matches(e, actor_id, outcome)]
+               outcome: str | None = None,
+               session_id: str | None = None) -> list[AuditEvent]:
+        selected = [e for e in reversed(self._events)
+                    if _matches(e, actor_id, outcome, session_id)]
         return selected[:limit]
 
 
@@ -146,6 +156,7 @@ _INSERT = (
 _SELECT = (
     "SELECT metadata FROM audit_events WHERE action = %s "
     "AND (%s::text IS NULL OR actor_id = %s) AND (%s::text IS NULL OR decision = %s) "
+    "AND (%s::text IS NULL OR metadata ->> 'session_id' = %s) "
     "ORDER BY occurred_at DESC, id DESC LIMIT %s"
 )
 
@@ -175,9 +186,11 @@ class PostgresAuditLog:
             raise AuditUnavailableError(str(exc)) from exc
 
     def recent(self, limit: int = 200, *, actor_id: str | None = None,
-               outcome: str | None = None) -> list[AuditEvent]:
+               outcome: str | None = None,
+               session_id: str | None = None) -> list[AuditEvent]:
         with self._connect() as conn:
             rows = conn.execute(
-                _SELECT, (ACTION, actor_id, actor_id, outcome, outcome, limit)
+                _SELECT,
+                (ACTION, actor_id, actor_id, outcome, outcome, session_id, session_id, limit),
             ).fetchall()
         return [AuditEvent(**row[0]) for row in rows]
