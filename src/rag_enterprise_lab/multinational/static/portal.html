@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cédric Nana · Labs</title>
+<meta name="description" content="Démonstrateurs d'IA appliquée et de données gouvernées : contexte métier et démonstration en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  :root {
+    --ivory: #FBF8F2; --paper: #FFFFFF; --champagne: #F4E8D0; --champagne-soft: #FAF3E5;
+    --gold: #B08D57; --gold-light: #E2C48D; --gold-dark: #85663A;
+    --ink: #1D1A16; --ink-2: #26221C; --ink-soft: #3A342C; --muted: #776D60; --line: #E8DFCF;
+    --live: #2F5D43; --live-bg: #EAF1EC;
+    --serif: "Cormorant Garamond", "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --header: 68px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--ivory); color: var(--ink); font: 15px/1.55 var(--sans); }
+  a { color: inherit; }
+
+  /* En-tête */
+  header { height: var(--header); background: var(--ink); border-bottom: 1px solid var(--gold-dark); color: var(--champagne); }
+  header .bar { height: 100%; padding: 0 24px; display: flex; align-items: center; gap: 14px; }
+  .mono { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--gold); display: grid; place-items: center; color: var(--gold); font: 600 17px/1 var(--serif); flex: none; }
+  .who b { display: block; font: 600 20px/1.1 var(--serif); letter-spacing: 2.5px; text-transform: uppercase; color: #F7EEDC; }
+  .who span { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: #C9B58F; }
+  .spacer { flex: 1; }
+  .hlink { color: #D9C59C; text-decoration: none; font-size: 13px; border: 1px solid rgba(176,141,87,.5); border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+  .hlink:hover { background: rgba(176,141,87,.15); color: #fff; }
+  @media (max-width: 560px) { .hide-sm { display: none; } header .bar { padding: 0 16px; } .who b { font-size: 17px; } .who .long { display: none; } }
+
+  /* Mise en page */
+  .layout { display: grid; grid-template-columns: 380px minmax(0, 1fr); height: calc(100vh - var(--header)); }
+  @media (max-width: 960px) { .layout { grid-template-columns: minmax(0, 1fr); height: auto; } }
+
+  /* Colonne des labs */
+  .rail { background: linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 100%); color: var(--champagne); padding: 28px 22px; overflow-y: auto; border-right: 1px solid var(--gold-dark); }
+  .rail .eyebrow { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .rail h1 { font: 600 30px/1.1 var(--serif); margin: 8px 0 8px; color: #F7EEDC; }
+  .rail p.intro { margin: 0 0 24px; color: #BFAE8C; font-size: 14px; }
+  .labs { display: grid; gap: 14px; }
+  @media (max-width: 960px) {
+    .rail { border-right: 0; border-bottom: 1px solid var(--gold-dark); padding: 22px 16px; }
+    .labs { grid-auto-flow: column; grid-auto-columns: minmax(260px, 82%); overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+    .lab { scroll-snap-align: start; }
+  }
+
+  .lab {
+    position: relative; width: 100%; text-align: left; cursor: pointer; border: 0; border-radius: 16px;
+    padding: 18px 18px 16px; background: rgba(255,255,255,.04); color: inherit; font: inherit;
+    filter: grayscale(1); opacity: .5;
+    transition: opacity .35s, filter .35s, transform .35s, background .35s, box-shadow .35s;
+    animation: rise .6s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .lab:nth-child(2) { animation-delay: .08s; }
+  .lab:nth-child(3) { animation-delay: .16s; }
+  .lab::before {
+    content: ""; position: absolute; inset: 0; border-radius: 16px; padding: 1px;
+    background: rgba(176,141,87,.35);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+  }
+  .lab:hover:not(.soon), .lab:focus-visible:not(.soon) { opacity: 1; filter: none; transform: translateX(4px); background: rgba(255,255,255,.07); outline: none; }
+  .lab.active { opacity: 1; filter: none; background: rgba(176,141,87,.12); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .lab.active::before {
+    padding: 1.5px;
+    background: conic-gradient(from var(--angle), var(--gold-dark), var(--gold-light), #fff7e6, var(--gold-light), var(--gold-dark));
+    animation: spin 4s linear infinite;
+  }
+  .lab.soon { cursor: not-allowed; opacity: .32; }
+  .lab .num { font: 600 13px/1 var(--sans); letter-spacing: 2px; color: var(--gold); }
+  .lab .title { display: block; font: 600 22px/1.15 var(--serif); margin: 8px 0 4px; color: #F7EEDC; }
+  .lab .tag { display: block; font-size: 13px; color: #CDBB98; }
+  .lab .state { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: #D9C59C; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #7d7466; }
+  .state.live .dot { background: #5FBF8A; box-shadow: 0 0 0 0 rgba(95,191,138,.7); animation: pulse 2s infinite; }
+  .state.demand .dot { background: var(--gold-light); }
+
+  /* Volet de droite */
+  .stage { overflow-y: auto; padding: 28px 32px 32px; }
+  @media (max-width: 960px) { .stage { padding: 20px 16px 28px; overflow: visible; } }
+  .panel { animation: swap .45s cubic-bezier(.2,.7,.2,1); }
+  .kicker { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dark); font-weight: 600; }
+  .panel h2 { font: 600 clamp(28px, 3.2vw, 40px)/1.1 var(--serif); margin: 6px 0 12px; }
+  .context { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  @media (max-width: 1200px) { .context { grid-template-columns: minmax(0, 1fr); } }
+  .story { font-size: 16.5px; color: var(--ink-soft); margin: 0; max-width: 680px; }
+  ul.points { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  ul.points li { padding-left: 24px; position: relative; color: var(--ink-soft); font-size: 14.5px; }
+  ul.points li::before { content: "◆"; position: absolute; left: 4px; color: var(--gold); font-size: 11px; top: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .chip { font-size: 12px; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 3px 10px; color: var(--ink-soft); }
+  .tip { margin-top: 14px; font-size: 13.5px; color: var(--gold-dark); background: var(--champagne-soft); border: 1px dashed #DCC69C; border-radius: 10px; padding: 8px 12px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 18px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid var(--gold); color: var(--gold-dark); background: transparent; }
+  .btn:hover { background: var(--champagne-soft); }
+  .btn.dark { background: var(--ink); color: var(--champagne); border-color: var(--ink); }
+  .btn.dark:hover { background: #000; }
+
+  .demo { position: relative; border: 1px solid var(--gold-dark); border-radius: 16px; overflow: hidden; background: var(--ink); padding: 8px; box-shadow: 0 24px 60px rgba(29,26,22,.22); }
+  .demo iframe { display: block; width: 100%; height: calc(100vh - var(--header) - 120px); min-height: 640px; border: 0; border-radius: 10px; background: var(--ivory); }
+  @media (max-width: 960px) { .demo iframe { height: 80vh; min-height: 560px; } }
+  .loading { position: absolute; inset: 8px; border-radius: 10px; display: grid; place-content: center; text-align: center; background: var(--ivory); color: var(--muted); transition: opacity .4s; }
+  .loading.done { opacity: 0; pointer-events: none; }
+  .spinner { width: 34px; height: 34px; margin: 0 auto 12px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--gold); animation: spin2 .9s linear infinite; }
+
+  .ondemand { border-radius: 10px; background: radial-gradient(900px 400px at 80% -20%, #3A3126 0%, var(--ink) 60%); color: var(--champagne); padding: 40px 32px; display: grid; gap: 18px; }
+  .ondemand h3 { margin: 0; font: 600 28px/1.15 var(--serif); color: #F7EEDC; }
+  .ondemand p { margin: 0; color: #CDBB98; max-width: 640px; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: rgba(176,141,87,.35); border: 1px solid rgba(176,141,87,.35); border-radius: 12px; overflow: hidden; }
+  @media (max-width: 720px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .facts div { background: #221E19; padding: 14px; }
+  .facts b { display: block; font: 600 22px/1.1 var(--serif); color: #F2E3C3; }
+  .facts span { font-size: 12px; color: #BFAE8C; }
+  .ondemand .btn { border-color: var(--gold); color: var(--ink); background: var(--gold); }
+  .ondemand .btn:hover { background: #C29F68; }
+
+  @keyframes spin { to { --angle: 360deg; } }
+  @keyframes spin2 { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(95,191,138,.6); } 70% { box-shadow: 0 0 0 9px rgba(95,191,138,0); } 100% { box-shadow: 0 0 0 0 rgba(95,191,138,0); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes swap { from { opacity: 0; transform: translateY(10px); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="mono">CN</div>
+    <div class="who"><b>Cédric Nana</b><span>Labs<span class="long"> · IA appliquée &amp; données gouvernées</span></span></div>
+    <div class="spacer"></div>
+    <a class="hlink hide-sm" href="https://cnanaj-wq.github.io/RAG-Enterprise-Lab/">Vitrine &amp; vidéo</a>
+    <a class="hlink" href="mailto:contact@cedricnana.fr?subject=Labs%20%E2%80%94%20%C3%A9change">Contact</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="rail" aria-label="Labs">
+    <div class="eyebrow">Démonstrateurs</div>
+    <h1>Mes labs</h1>
+    <p class="intro">Des cas d'usage d'entreprise, construits de bout en bout pour être testés, pas seulement décrits.</p>
+    <div class="labs" id="labs" role="tablist" aria-orientation="vertical"></div>
+  </aside>
+
+  <main class="stage" id="stage" aria-live="polite"></main>
+</div>
+
+<script>
+// Catalogue des labs : ajouter un lab = ajouter une entrée ici.
+const LABS = [
+  {
+    id: "maison-nova",
+    num: "01",
+    title: "Maison Nova",
+    tag: "Assistant documentaire gouverné",
+    kicker: "Lab 01 · IA générative gouvernée",
+    heading: "Maison Nova — Assistant documentaire gouverné",
+    state: "live",
+    story: "Un groupe international du luxe dispose d'un GPT interne et veut l'ouvrir à ses équipes dans 14 pays. Chaque collaborateur doit obtenir la règle de son pays, dans la version en vigueur, sans jamais voir un document qui ne le concerne pas.",
+    points: [
+      "Droits vérifiés avant la recherche : pays, rôle, habilitation",
+      "Réponse sourcée, dans la version qui fait foi",
+      "Journal d'audit : qui a demandé quoi, et pourquoi la réponse",
+    ],
+    chips: ["14 pays", "165 documents", "61 profils", "ACL · RBAC · ABAC", "PostgreSQL · pgvector", "FastAPI", "Cloud Run"],
+    tip: "À essayer : choisissez Marc Lapaul (France + Suisse), puis la question « marge distributeur prévue par l'avenant en Suisse ».",
+    demo: "/maison-nova/",
+    links: [
+      { label: "▶ Vidéo · 1 min 35", href: "https://cnanaj-wq.github.io/RAG-Enterprise-Lab/#demo" },
+      { label: "Code", href: "https://github.com/cnanaj-wq/RAG-Enterprise-Lab" },
+    ],
+  },
+  {
+    id: "axion",
+    num: "02",
+    title: "Axion Solutions",
+    tag: "La version qui fait foi",
+    kicker: "Lab 02 · RAG d'entreprise",
+    heading: "Axion Solutions — La version qui fait foi",
+    state: "demand",
+    story: "Une ESN doit répondre à une question simple : quel délai de paiement s'applique à ce client ? Plusieurs contrats et avenants se contredisent. L'assistant doit retrouver le document qui fait foi, signaler le conflit et citer sa source.",
+    points: [
+      "Recherche hybride : plein texte et sémantique, fusion RRF",
+      "Résolution d'autorité : niveau du document, date d'effet",
+      "Réponse rédigée par Claude, évaluée par un LLM-as-a-Judge",
+    ],
+    chips: ["5 000 ressources modélisées", "PostgreSQL · pgvector", "Docling", "Cloudflare R2", "Claude"],
+    facts: [
+      { v: "DOC-01346", l: "document faisant foi" },
+      { v: "45 jours", l: "délai applicable" },
+      { v: "Détecté", l: "conflit documentaire" },
+      { v: "PASS", l: "évaluation du juge" },
+    ],
+    links: [{ label: "Code", href: "https://github.com/cnanaj-wq/RAG-Enterprise-Lab" }],
+  },
+  {
+    id: "next",
+    num: "03",
+    title: "Prochain lab",
+    tag: "En préparation",
+    state: "soon",
+  },
+];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const STATE = {
+  live: '<span class="state live"><span class="dot"></span>Démo en ligne</span>',
+  demand: '<span class="state demand"><span class="dot"></span>Démo sur demande</span>',
+  soon: '<span class="state"><span class="dot"></span>Bientôt</span>',
+};
+let current = null;
+
+function renderRail() {
+  $("labs").innerHTML = LABS.map((l) => `
+    <button class="lab ${l.state === "soon" ? "soon" : ""}" role="tab" id="tab-${l.id}" data-id="${l.id}"
+            aria-selected="false" ${l.state === "soon" ? 'aria-disabled="true" tabindex="-1"' : ""}>
+      <span class="num">${l.num}</span>
+      <span class="title">${esc(l.title)}</span>
+      <span class="tag">${esc(l.tag)}</span>
+      ${STATE[l.state]}
+    </button>`).join("");
+  document.querySelectorAll(".lab").forEach((el) => {
+    el.addEventListener("click", () => select(el.dataset.id));
+    el.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      const open = LABS.filter((l) => l.state !== "soon");
+      const i = open.findIndex((l) => l.id === el.dataset.id);
+      const next = open[(i + (e.key === "ArrowDown" ? 1 : open.length - 1)) % open.length];
+      select(next.id); $("tab-" + next.id).focus();
+    });
+  });
+}
+
+function select(id) {
+  const lab = LABS.find((l) => l.id === id);
+  if (!lab || lab.state === "soon" || current === id) return;
+  current = id;
+  document.querySelectorAll(".lab").forEach((el) => {
+    const on = el.dataset.id === id;
+    el.classList.toggle("active", on);
+    el.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  try { history.replaceState(null, "", "#" + id); } catch (e) { /* aperçu */ }
+
+  const links = (lab.links || []).map((k) => `<a class="btn" href="${esc(k.href)}" target="_blank" rel="noopener">${esc(k.label)}</a>`).join("");
+  const demo = lab.state === "live"
+    ? `<div class="demo">
+         <div class="loading" id="loading"><div><div class="spinner"></div>Chargement de la démo…</div></div>
+         <iframe id="frame" src="${esc(lab.demo)}" title="Démonstration ${esc(lab.title)}" loading="eager"></iframe>
+       </div>`
+    : `<div class="demo"><div class="ondemand">
+         <h3>Démo présentée en visio</h3>
+         <p>Ce lab s'appuie sur une base PostgreSQL et des modèles d'IA sous clé : il est présenté en direct, sur demande, avec les résultats ci-dessous.</p>
+         <div class="facts">${(lab.facts || []).map((f) => `<div><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div>`).join("")}</div>
+         <div><a class="btn" href="mailto:contact@cedricnana.fr?subject=${encodeURIComponent("Démo — " + lab.title)}">✉️ Demander une démo</a></div>
+       </div></div>`;
+
+  $("stage").innerHTML = `
+    <section class="panel" role="tabpanel" aria-labelledby="tab-${lab.id}">
+      <div class="kicker">${esc(lab.kicker)}</div>
+      <h2>${esc(lab.heading)}</h2>
+      <div class="context">
+        <p class="story">${esc(lab.story)}</p>
+        <div>
+          <ul class="points">${lab.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+        </div>
+      </div>
+      <div class="chips">${lab.chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+      ${lab.tip ? `<div class="tip">💡 ${esc(lab.tip)}</div>` : ""}
+      <div class="actions">
+        ${lab.state === "live" ? `<a class="btn dark" href="${esc(lab.demo)}" target="_blank" rel="noopener">⤢ Ouvrir en plein écran</a>` : ""}
+        ${links}
+      </div>
+      ${demo}
+    </section>`;
+  const frame = $("frame");
+  if (frame) frame.addEventListener("load", () => $("loading").classList.add("done"));
+  $("stage").scrollTop = 0;
+}
+
+renderRail();
+const fromHash = (location.hash || "").slice(1);
+select(LABS.some((l) => l.id === fromHash && l.state !== "soon") ? fromHash : LABS[0].id);
+</script>
+</body>
+</html>
