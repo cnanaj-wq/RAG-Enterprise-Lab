@@ -226,6 +226,8 @@ const SKINS = {
   commerce: { bg: "#FFF8F1", surface: "#FFFFFF", ink: "#2A1A10", muted: "#7A6253", line: "#F0E0D0", accent: "#D9632B", onAccent: "#FFFFFF", hero: "#2A1A10", onHero: "#FFFFFF", display: '"Space Grotesk", sans-serif', radius: "14px", case: "none", weight: 700 },
   // Ingénierie de données : bleu pétrole.
   ingenierie: { bg: "#F1F6F8", surface: "#FFFFFF", ink: "#0E2A33", muted: "#557079", line: "#D5E3E8", accent: "#0F7C8C", onAccent: "#FFFFFF", hero: "#0E2A33", onHero: "#FFFFFF", display: '"Space Grotesk", sans-serif', radius: "6px", case: "none", weight: 700 },
+  // Hermes Brief BI : charte du projet (bleu marine, sarcelle, Inter).
+  hermes: { bg: "#F2F4F7", surface: "#FFFFFF", ink: "#16233A", muted: "#5F6B7E", line: "#E1E6EE", accent: "#0F7F86", onAccent: "#FFFFFF", hero: "#13263F", onHero: "#FFFFFF", display: '"Inter", sans-serif', radius: "12px", case: "none", weight: 700 },
   // Marketing client : prune.
   marketing: { bg: "#F7F4FA", surface: "#FFFFFF", ink: "#231633", muted: "#6E5F80", line: "#E6DDF0", accent: "#6B3FA0", onAccent: "#FFFFFF", hero: "#231633", onHero: "#FFFFFF", display: '"Inter", sans-serif', radius: "16px", case: "none", weight: 700 },
 };
@@ -249,6 +251,27 @@ const LABS = [
     links: [
       { label: "▶ Vidéo · 1 min 45", href: "https://cnanaj-wq.github.io/RAG-Enterprise-Lab/#demo" },
       { label: "Code", href: "https://github.com/cnanaj-wq/RAG-Enterprise-Lab" },
+    ],
+  },
+  {
+    id: "hermes-brief-bi", theme: "ia", state: "live", skin: "hermes",
+    title: "Hermes Brief BI", tag: "Le brief BI dans Telegram, sans cause inventée",
+    kicker: "IA agentique · Brief BI",
+    heading: "Hermes — Le brief BI dans Telegram, sans inventer la cause",
+    context: "Une réunion commerciale commence dans cinq minutes. Le chiffre d'affaires du réseau progresse de 8,1 %, mais la marge brute recule de 2,3 %. Le responsable veut, depuis son téléphone, un brief chiffré et les bonnes questions à poser.",
+    result: "Un assistant qui lit le dashboard, recalcule les chiffres, localise l'écart (Lyon : −11 760 € de marge) et refuse d'en inventer la cause.",
+    shows: [
+      "Agent Hermes (Nous Research) sur un VPS, relié à un bot Telegram et à un modèle IA",
+      "Cinq tests métier : lecture, cause inventée, données manquantes, chiffre faux, exploration",
+      "Confiance : accès limité à un identifiant, compte sans sudo, secrets hors des captures",
+    ],
+    chips: ["Hermes Agent", "Telegram", "Mini App", "VPS Ubuntu", "5 tests métier", "Faits ≠ hypothèses"],
+    tip: "À voir : l'onglet « Cinq tests » — chaque demande, la réponse obtenue et ce qu'elle démontre.",
+    demo: "https://cnanaj-wq.github.io/hermes-brief-bi/",
+    links: [
+      { label: "▶ Vidéo · 40 s", href: "https://cnanaj-wq.github.io/hermes-brief-bi/video.html" },
+      { label: "Article", href: "https://www.linkedin.com/pulse/installer-hermes-du-vps-au-brief-bi-dans-telegram-c%C3%A9dric-nana-pvxoe/" },
+      { label: "Code", href: "https://github.com/cnanaj-wq/hermes-brief-bi" },
     ],
   },
   {
