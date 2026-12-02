@@ -152,15 +152,15 @@
     <p class="lead">Un assistant IA qui applique les droits de chacun — pays, business unit, rôle, habilitation — <b>avant même de chercher</b>.
       Aucune source interdite n'atteint le modèle, chaque réponse cite son document, chaque question est tracée.</p>
     <div class="ctas">
-      <a class="btn gold" href="#demo">▶ Voir la démo · 1 min 15</a>
+      <a class="btn gold" href="#demo">▶ Voir la démo · 1 min 35</a>
       <a class="btn line" href="https://github.com/cnanaj-wq/RAG-Enterprise-Lab">Explorer le code</a>
     </div>
     <div class="facts">
       <div class="fact"><b>14</b><span>pays</span></div>
       <div class="fact"><b>4</b><span>business units</span></div>
       <div class="fact"><b>165</b><span>documents PDF</span></div>
-      <div class="fact"><b>60</b><span>profils d'accès</span></div>
-      <div class="fact"><b>185</b><span>tests automatisés</span></div>
+      <div class="fact"><b>61</b><span>profils d'accès</span></div>
+      <div class="fact"><b>191</b><span>tests automatisés</span></div>
       <div class="fact"><b>~10 ms</b><span>par réponse, mesuré en local</span></div>
     </div>
   </div>
@@ -173,7 +173,7 @@
       Votre navigateur ne lit pas la vidéo : <a href="assets/demo.mp4">télécharger la démo (MP4)</a>.
     </video>
   </div>
-  <p class="caption">Démo réelle de l'interface, moteur PostgreSQL : Suisse, France, stagiaire, consultant externe, comparaison de 13 profils, journal d'audit.</p>
+  <p class="caption">Démo réelle de l'interface, moteur PostgreSQL : Suisse, France, stagiaire, consultant externe, collaborateur sur deux pays, comparaison de 14 profils, journal d'audit.</p>
 </div>
 
 <section id="enjeux">
@@ -216,7 +216,7 @@
         <h3>Même groupe, mais pas le bon rôle</h3>
         <p>La stagiaire Wholesale appartient au bon groupe, mais son rôle ne permet pas de lire les contrats distributeurs. Le consultant externe a le bon rôle, mais pas l'habilitation.</p>
         <ul class="ticks">
-          <li>ACL, puis rôle (RBAC), puis habilitation (ABAC) — le premier refus arrête tout</li>
+          <li>ACL, puis rôle (RBAC) sur son périmètre, puis habilitation (ABAC) — le premier refus arrête tout</li>
           <li>Message de refus neutre, sans indice sur le contenu</li>
           <li>Contexte transmis au modèle : aucun document</li>
         </ul>
@@ -224,15 +224,29 @@
     </div>
 
     <div class="show">
-      <div class="shot"><img src="assets/site_compare.jpg" alt="Comparaison de 13 profils sur la même question : un seul accès autorisé" loading="lazy"></div>
+      <div class="shot"><img src="assets/site_dual.jpg" alt="Collaborateur sur deux pays : Key Account Manager en France, conseiller en Suisse ; contrat suisse refusé" loading="lazy"></div>
       <div>
-        <span class="tag au">⚖️ Comparaison</span>
-        <h3>13 profils, une question, un tableau</h3>
-        <p>La même demande posée à tous les profils d'un coup : on voit immédiatement qui a accès, qui est refusé et pourquoi. C'est l'outil idéal pour valider une matrice d'accès avec le métier et la sécurité.</p>
+        <span class="tag no">🌍 Double rattachement</span>
+        <h3>Un rôle vaut sur son périmètre, pas partout</h3>
+        <p>Marc est Key Account Manager en France et simple conseiller en Suisse. Ses groupes lui ouvrent les deux pays : sans précaution, son rôle français lui donnerait accès aux contrats suisses.</p>
+        <ul class="ticks">
+          <li>Chaque rôle est rattaché à un pays, une zone ou au groupe</li>
+          <li>Contrat France : autorisé · contrat suisse : refusé</li>
+          <li>Le cas des mobilités et des doubles rattachements, fréquent dans un groupe international</li>
+        </ul>
       </div>
     </div>
 
     <div class="show rev">
+      <div class="shot"><img src="assets/site_compare.jpg" alt="Comparaison de 13 profils sur la même question : un seul accès autorisé" loading="lazy"></div>
+      <div>
+        <span class="tag au">⚖️ Comparaison</span>
+        <h3>14 profils, une question, un tableau</h3>
+        <p>La même demande posée à tous les profils d'un coup : on voit immédiatement qui a accès, qui est refusé et pourquoi. C'est l'outil idéal pour valider une matrice d'accès avec le métier et la sécurité.</p>
+      </div>
+    </div>
+
+    <div class="show">
       <div class="shot"><img src="assets/site_journal.jpg" alt="Journal d'audit : volume, taux de refus, refus RBAC et ABAC, temps moyen, liste des requêtes" loading="lazy"></div>
       <div>
         <span class="tag au">📜 Journal d'audit</span>
@@ -255,7 +269,7 @@
     <p class="intro">L'ordre des étapes est la garantie. Un document refusé n'est jamais classé, jamais résumé, jamais envoyé au modèle.</p>
     <div class="pipe">
       <div class="step"><h4>Identité</h4><p>Groupes, rôle et habilitation de la personne (Entra ID en cible).</p></div>
-      <div class="step key"><h4>Autorisation</h4><p>ACL → RBAC → ABAC, déterministe, refus par défaut. Appliquée dans PostgreSQL.</p></div>
+      <div class="step key"><h4>Autorisation</h4><p>ACL → RBAC par pays → ABAC, déterministe, refus par défaut. Appliquée dans PostgreSQL.</p></div>
       <div class="step"><h4>Périmètre</h4><p>Pays demandé ou pays de l'utilisateur. Demande de précision si ambigu.</p></div>
       <div class="step"><h4>Recherche</h4><p>Plein texte + vecteurs (pgvector), fusion RRF, version qui fait foi.</p></div>
       <div class="step"><h4>Réponse</h4><p>Le LLM ne voit que les extraits autorisés et cite ses sources.</p></div>
@@ -269,7 +283,7 @@
     <div class="eyebrow">Fiabilité</div>
     <h2>Ce qui est vérifié, pas seulement affirmé</h2>
     <div class="grid3">
-      <div class="card"><div class="ico">🧪</div><h3>185 tests automatisés</h3><p>Pour 60 profils et des questions types, aucun document refusé n'apparaît dans le contexte du modèle. L'ordre des refus est testé.</p></div>
+      <div class="card"><div class="ico">🧪</div><h3>191 tests automatisés</h3><p>Pour 61 profils et des questions types, aucun document refusé n'apparaît dans le contexte du modèle. L'ordre des refus est testé.</p></div>
       <div class="card"><div class="ico">🐘</div><h3>Deux moteurs, mêmes décisions</h3><p>Le moteur Python et PostgreSQL rendent la même décision d'accès pour chaque profil. La comparaison a d'ailleurs révélé — et fait corriger — deux politiques contradictoires en vigueur.</p></div>
       <div class="card"><div class="ico">📐</div><h3>Matrice d'accès testée</h3><p>La matrice décrite dans l'expression des besoins est vérifiée par un test : si une règle change, la documentation et le code ne peuvent plus diverger en silence.</p></div>
     </div>

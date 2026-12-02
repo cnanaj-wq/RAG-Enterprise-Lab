@@ -253,6 +253,82 @@ def test_documented_access_matrix_matches_engine(dataset, index):
             assert got == want, (doc_id, user_id, decision.reason)
 
 
+# --- RBAC à périmètre (double rattachement) -------------------------------------
+
+MARGIN_FR = "Quelle est la marge distributeur prévue par l'avenant en France ?"
+MARGIN_CH = "Quelle est la marge distributeur prévue par l'avenant en Suisse ?"
+
+
+def test_role_scope_coverage_rules():
+    from rag_enterprise_lab.multinational.policy import scope_covers
+
+    assert scope_covers("FR", "FR", "EMEA")
+    assert not scope_covers("FR", "CH", "EMEA")
+    assert scope_covers("EMEA", "CH", "EMEA")
+    assert not scope_covers("APAC", "CH", "EMEA")
+    assert scope_covers("GROUP", "JP", "APAC")
+    assert scope_covers("GROUP", None, None)
+    assert not scope_covers("FR", None, None)
+
+
+def test_every_profile_has_scoped_roles(dataset):
+    for user in dataset.users:
+        assert user.role_assignments, user.user_id
+        assert all("@" in token for token in user.scoped_roles)
+
+
+def test_dual_country_profile_reads_contracts_only_where_role_applies(dataset, index):
+    dual = dataset.user("NV-FR-CH-DUAL")
+    assert dual.scoped_roles == ["KEY_ACCOUNT_MANAGER@FR", "SALES_ADVISOR@CH"]
+    france = index.ask(dual, MARGIN_FR)
+    assert france.outcome is Outcome.ANSWERED
+    assert france.sources[0].country_code == "FR"
+    suisse = index.ask(dual, MARGIN_CH)
+    assert suisse.outcome is Outcome.RESTRICTED
+    assert suisse.context_document_ids == []
+    swiss_contract = next(d for d in dataset.documents_for_country("CH")
+                          if d.document_type is DocType.AVENANT_CONTRAT_DISTRIBUTION)
+    assert index.access_decision(dual, swiss_contract).reason == "RBAC_ROLE_MISSING"
+    # Sans rattachement des rôles, ses groupes l'auraient laissé lire le contrat suisse.
+    assert set(swiss_contract.allowed_groups) & set(dual.groups)
+
+
+def test_dual_country_profile_keeps_non_contract_access_in_both_countries(dataset, index):
+    dual = dataset.user("NV-FR-CH-DUAL")
+    assert index.ask(dual, VIP).sources[0].country_code == "FR"
+    assert index.ask(dual, VIP_CH).sources[0].country_code == "CH"
+
+
+def test_scoped_rbac_migration_rejects_unscoped_roles():
+    sql = (ROOT / "database" / "migrations" / "0005_scoped_rbac.sql").read_text(
+        encoding="utf-8").lower()
+    assert "create or replace function role_scope_covers" in sql
+    assert "position('@' in token) > 1" in sql
+    assert "split_part(token, '@', 1) = any(dv.required_roles)" in sql
+
+
+@pytest.mark.postgres
+@pytest.mark.skipif(not os.environ.get("RAG_LAB_PG_DSN"),
+                    reason="RAG_LAB_PG_DSN absent : pas de PostgreSQL de test")
+def test_postgres_scoped_rbac_dual_profile(dataset):
+    psycopg = pytest.importorskip("psycopg")
+    dual = dataset.user("NV-FR-CH-DUAL")
+    query = "marge or distributeur or avenant"
+    with psycopg.connect(os.environ["RAG_LAB_PG_DSN"], autocommit=True) as conn:
+        conn.execute(export_sql(dataset))
+
+        def rows(roles, countries):
+            return conn.execute(
+                "SELECT document_id FROM search_governed_chunks(%s, %s, %s, %s, %s, NULL, 5)",
+                (query, dual.groups, roles, dual.clearance.value, countries),
+            ).fetchall()
+
+        assert rows(dual.scoped_roles, ["FR"])
+        assert rows(dual.scoped_roles, ["CH"]) == []
+        # Ancien format sans périmètre : non reconnu, fail closed.
+        assert rows(["KEY_ACCOUNT_MANAGER"], ["FR"]) == []
+
+
 def test_superseded_policy_is_discarded(dataset, index):
     answer = index.ask(dataset.user("NV-FR-RETAIL"), VIP)
     superseded = [d.document_id for d in dataset.documents_for_country("FR")
@@ -415,7 +491,7 @@ def test_postgres_rbac_abac_and_parity_with_local_engine(dataset, index):
             user = dataset.user(user_id)
             rows = conn.execute(
                 "SELECT document_id FROM search_governed_chunks(%s, %s, %s, %s, %s, NULL, 5)",
-                (query, user.groups, user.roles, user.clearance.value, ["FR"]),
+                (query, user.groups, user.scoped_roles, user.clearance.value, ["FR"]),
             ).fetchall()
             assert bool(rows) is expected, user_id
         # Fonction ACL-only : fail closed sur les avenants, même pour un KAM.

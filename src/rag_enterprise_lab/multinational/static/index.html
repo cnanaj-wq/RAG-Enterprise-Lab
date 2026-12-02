@@ -84,6 +84,8 @@
   .grid .profile { grid-template-columns: 24px 1fr; padding: 8px 10px; }
   .grid .profile .flag { font-size: 18px; }
   .grid .profile .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grid .profile .chip { font-size: 10px; padding: 2px 6px; }
+  .chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .stack { display: grid; gap: 8px; }
 
   .chip { font-size: 11px; border-radius: 999px; padding: 2px 8px; border: 1px solid var(--line); color: var(--ink-soft); background: #fff; white-space: nowrap; }
@@ -97,7 +99,8 @@
   .identity .flag { font-size: 38px; }
   .identity h3 { margin: 0; font: 600 24px/1.1 var(--serif); }
   .identity .sub { color: var(--muted); }
-  .attrs { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .attrs { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .attr .line { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 720px) { .attrs { grid-template-columns: 1fr 1fr; } .attrs .attr:first-child { grid-column: 1 / -1; } }
   .attr { background: var(--champagne-soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; }
   .attr b { display: block; font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-dark); font-weight: 600; }
@@ -245,7 +248,7 @@
         <span class="num" id="compare-time"></span>
       </div>
       <div class="table-wrap" id="compare-table">
-        <div class="empty">La comparaison pose la demande ci-dessus aux 13 profils affichés.</div>
+        <div class="empty">La comparaison pose la demande ci-dessus à tous les profils affichés.</div>
       </div>
     </div>
   </section>
@@ -289,7 +292,7 @@ async function api(path, body) {
 }
 
 function chips(p) {
-  const roles = p.roles.map((r) => `<span class="chip">${esc(r)}</span>`).join("");
+  const roles = p.role_assignments.map((r) => `<span class="chip">${esc(r)}</span>`).join("");
   return `${roles}<span class="chip ${esc(p.clearance)}">🔐 ${esc(p.clearance)}</span>`;
 }
 
@@ -322,7 +325,7 @@ function select(userId) {
     <div><h3>${esc(p.display_name)}</h3><div class="sub">${esc(p.job_title)}</div></div>
     <div class="attrs">
       <div class="attr"><b>Groupes (ACL)</b><span>${p.groups.map(esc).join("<br>")}</span></div>
-      <div class="attr"><b>Rôle (RBAC)</b><span>${p.roles.map(esc).join(", ")}</span></div>
+      <div class="attr"><b>Rôle (RBAC) @ périmètre</b><span>${p.role_assignments.map((r) => `<span class="line" title="${esc(r)}">${esc(r)}</span>`).join("")}</span></div>
       <div class="attr"><b>Habilitation (ABAC)</b><span>🔐 ${esc(p.clearance)}</span></div>
       <div class="attr"><b>Contrat</b><span>${esc(p.employment_type)}</span></div>
     </div>`;
@@ -392,7 +395,7 @@ async function compare() {
       <thead><tr><th>Profil</th><th>Rôle · Habilitation</th><th>Décision</th><th>Réponse</th><th>Source</th><th>Temps</th></tr></thead>
       <tbody>${data.rows.map((r) => `<tr>
         <td>${r.profile.flag} <b>${esc(r.profile.display_name)}</b><br><span class="meta" style="color:var(--muted);font-size:12px">${esc(r.profile.scope)}</span></td>
-        <td>${r.profile.roles.map(esc).join(", ")}<br><span class="chip ${esc(r.profile.clearance)}">🔐 ${esc(r.profile.clearance)}</span></td>
+        <td>${r.profile.role_assignments.map(esc).join("<br>")}<br><span class="chip ${esc(r.profile.clearance)}">🔐 ${esc(r.profile.clearance)}</span></td>
         <td><span class="tag ${esc(r.outcome)}">${r.emoji} ${esc(r.label)}</span></td>
         <td>${r.allowed ? esc(r.message.replace(/\s*\[source :.*\]$/, "")) : `<span class="muted">${r.outcome === "RESTRICTED" ? "Catégorie documentaire restreinte" : esc(r.message)}</span>`}</td>
         <td>${r.sources[0] ? `<code>${esc(r.sources[0].document_id)}</code>` : "—"}</td>

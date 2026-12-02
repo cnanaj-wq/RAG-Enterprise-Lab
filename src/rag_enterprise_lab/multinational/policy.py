@@ -51,6 +51,33 @@ DOCUMENT_POLICIES: dict[str, tuple[tuple[LabRole, ...], Clearance]] = {
 }
 
 
+# --- Rôles rattachés à un périmètre -----------------------------------------
+#
+# Un rôle n'est valable que sur son périmètre : un pays (« FR »), une zone
+# (« EMEA ») ou le groupe entier (« GROUP »). Sans cela, une personne Key Account
+# Manager en France et simple conseiller en Suisse lirait les contrats suisses
+# (combinaison de droits que personne n'a voulu accorder).
+
+GROUP_SCOPE = "GROUP"
+SCOPE_SEPARATOR = "@"
+
+
+def scope_covers(scope: str, country_code: str | None, zone: str | None) -> bool:
+    """Le périmètre d'un rôle couvre-t-il un document de ce pays / cette zone ?
+
+    Un document groupe (sans pays) n'est couvert que par un rôle de périmètre GROUP.
+    """
+    if scope == GROUP_SCOPE:
+        return True
+    if country_code is None:
+        return False
+    return scope == country_code or (zone is not None and scope == zone)
+
+
+def scoped_token(role: str, scope: str) -> str:
+    return f"{role}{SCOPE_SEPARATOR}{scope}"
+
+
 def document_requirements(doc_type: str) -> tuple[list[str], Clearance | None]:
     """Rôles requis (un parmi la liste) et habilitation minimale d'un type de document."""
     policy = DOCUMENT_POLICIES.get(doc_type)

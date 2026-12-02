@@ -85,7 +85,8 @@ class SqlGovernedIndex:
         }
         query_terms = [t for t in tokenize(question) if t not in excluded]
         scope = targets or ([user.country_code] if user.country_code else None)
-        params = (user.groups, user.roles, user.clearance.value)
+        # Rôles transmis sous la forme ROLE@PERIMETRE (migration 0005).
+        params = (user.groups, user.scoped_roles, user.clearance.value)
 
         with self._connect() as conn:
             summary = conn.execute(_SUMMARY_SQL, (*params, scope)).fetchall()

@@ -15,6 +15,12 @@
     "roles": [
       "SALES_ADVISOR"
     ],
+    "role_assignments": [
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "FR"
+      }
+    ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
   },
@@ -33,6 +39,12 @@
     ],
     "roles": [
       "KEY_ACCOUNT_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "KEY_ACCOUNT_MANAGER",
+        "scope": "FR"
+      }
     ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
@@ -53,6 +65,12 @@
     "roles": [
       "ECOMMERCE_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "ECOMMERCE_MANAGER",
+        "scope": "FR"
+      }
+    ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
   },
@@ -71,6 +89,12 @@
     ],
     "roles": [
       "TRAVEL_RETAIL_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "TRAVEL_RETAIL_MANAGER",
+        "scope": "FR"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -94,6 +118,12 @@
     "roles": [
       "COUNTRY_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "COUNTRY_MANAGER",
+        "scope": "FR"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -113,6 +143,12 @@
     "roles": [
       "SALES_ADVISOR"
     ],
+    "role_assignments": [
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "CH"
+      }
+    ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
   },
@@ -131,6 +167,12 @@
     ],
     "roles": [
       "KEY_ACCOUNT_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "KEY_ACCOUNT_MANAGER",
+        "scope": "CH"
+      }
     ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
@@ -152,6 +194,12 @@
     "roles": [
       "COUNTRY_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "COUNTRY_MANAGER",
+        "scope": "CH"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -170,6 +218,12 @@
     ],
     "roles": [
       "SALES_ADVISOR"
+    ],
+    "role_assignments": [
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "DE"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -190,6 +244,12 @@
     "roles": [
       "KEY_ACCOUNT_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "KEY_ACCOUNT_MANAGER",
+        "scope": "DE"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -208,6 +268,12 @@
     ],
     "roles": [
       "ECOMMERCE_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "ECOMMERCE_MANAGER",
+        "scope": "DE"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -230,6 +296,12 @@
     "roles": [
       "COUNTRY_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "COUNTRY_MANAGER",
+        "scope": "DE"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -248,6 +320,12 @@
     ],
     "roles": [
       "SALES_ADVISOR"
+    ],
+    "role_assignments": [
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "IT"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -268,6 +346,12 @@
     "roles": [
       "KEY_ACCOUNT_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "KEY_ACCOUNT_MANAGER",
+        "scope": "IT"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -286,6 +370,12 @@
     ],
     "roles": [
       "ECOMMERCE_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "ECOMMERCE_MANAGER",
+        "scope": "IT"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -308,6 +398,12 @@
     "roles": [
       "COUNTRY_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "COUNTRY_MANAGER",
+        "scope": "IT"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -327,6 +423,12 @@
     "roles": [
       "SALES_ADVISOR"
     ],
+    "role_assignments": [
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "BE"
+      }
+    ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
   },
@@ -345,6 +447,12 @@
     ],
     "roles": [
       "KEY_ACCOUNT_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "KEY_ACCOUNT_MANAGER",
+        "scope": "BE"
+      }
     ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
@@ -366,6 +474,12 @@
     "roles": [
       "COUNTRY_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "COUNTRY_MANAGER",
+        "scope": "BE"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -385,6 +499,12 @@
     "roles": [
       "SALES_ADVISOR"
     ],
+    "role_assignments": [
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "ES"
+      }
+    ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
   },
@@ -403,6 +523,12 @@
     ],
     "roles": [
       "KEY_ACCOUNT_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "KEY_ACCOUNT_MANAGER",
+        "scope": "ES"
+      }
     ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
@@ -424,6 +550,12 @@
     "roles": [
       "COUNTRY_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "COUNTRY_MANAGER",
+        "scope": "ES"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -442,6 +574,12 @@
     ],
     "roles": [
       "SALES_ADVISOR"
+    ],
+    "role_assignments": [
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "GB"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -462,6 +600,12 @@
     "roles": [
       "KEY_ACCOUNT_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "KEY_ACCOUNT_MANAGER",
+        "scope": "GB"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -480,6 +624,12 @@
     ],
     "roles": [
       "ECOMMERCE_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "ECOMMERCE_MANAGER",
+        "scope": "GB"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -502,6 +652,12 @@
     "roles": [
       "COUNTRY_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "COUNTRY_MANAGER",
+        "scope": "GB"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -521,6 +677,12 @@
     "roles": [
       "SALES_ADVISOR"
     ],
+    "role_assignments": [
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "AE"
+      }
+    ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
   },
@@ -539,6 +701,12 @@
     ],
     "roles": [
       "TRAVEL_RETAIL_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "TRAVEL_RETAIL_MANAGER",
+        "scope": "AE"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -560,6 +728,12 @@
     "roles": [
       "COUNTRY_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "COUNTRY_MANAGER",
+        "scope": "AE"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -578,6 +752,12 @@
     ],
     "roles": [
       "SALES_ADVISOR"
+    ],
+    "role_assignments": [
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "US"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -598,6 +778,12 @@
     "roles": [
       "KEY_ACCOUNT_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "KEY_ACCOUNT_MANAGER",
+        "scope": "US"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -617,6 +803,12 @@
     "roles": [
       "ECOMMERCE_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "ECOMMERCE_MANAGER",
+        "scope": "US"
+      }
+    ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
   },
@@ -635,6 +827,12 @@
     ],
     "roles": [
       "TRAVEL_RETAIL_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "TRAVEL_RETAIL_MANAGER",
+        "scope": "US"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -658,6 +856,12 @@
     "roles": [
       "COUNTRY_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "COUNTRY_MANAGER",
+        "scope": "US"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -677,6 +881,12 @@
     "roles": [
       "SALES_ADVISOR"
     ],
+    "role_assignments": [
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "BR"
+      }
+    ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
   },
@@ -695,6 +905,12 @@
     ],
     "roles": [
       "KEY_ACCOUNT_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "KEY_ACCOUNT_MANAGER",
+        "scope": "BR"
+      }
     ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
@@ -716,6 +932,12 @@
     "roles": [
       "COUNTRY_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "COUNTRY_MANAGER",
+        "scope": "BR"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -734,6 +956,12 @@
     ],
     "roles": [
       "SALES_ADVISOR"
+    ],
+    "role_assignments": [
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "JP"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -754,6 +982,12 @@
     "roles": [
       "KEY_ACCOUNT_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "KEY_ACCOUNT_MANAGER",
+        "scope": "JP"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -772,6 +1006,12 @@
     ],
     "roles": [
       "TRAVEL_RETAIL_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "TRAVEL_RETAIL_MANAGER",
+        "scope": "JP"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -794,6 +1034,12 @@
     "roles": [
       "COUNTRY_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "COUNTRY_MANAGER",
+        "scope": "JP"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -812,6 +1058,12 @@
     ],
     "roles": [
       "SALES_ADVISOR"
+    ],
+    "role_assignments": [
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "CN"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -832,6 +1084,12 @@
     "roles": [
       "KEY_ACCOUNT_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "KEY_ACCOUNT_MANAGER",
+        "scope": "CN"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -851,6 +1109,12 @@
     "roles": [
       "ECOMMERCE_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "ECOMMERCE_MANAGER",
+        "scope": "CN"
+      }
+    ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
   },
@@ -869,6 +1133,12 @@
     ],
     "roles": [
       "TRAVEL_RETAIL_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "TRAVEL_RETAIL_MANAGER",
+        "scope": "CN"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -892,6 +1162,12 @@
     "roles": [
       "COUNTRY_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "COUNTRY_MANAGER",
+        "scope": "CN"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -911,6 +1187,12 @@
     "roles": [
       "SALES_ADVISOR"
     ],
+    "role_assignments": [
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "SG"
+      }
+    ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
   },
@@ -929,6 +1211,12 @@
     ],
     "roles": [
       "TRAVEL_RETAIL_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "TRAVEL_RETAIL_MANAGER",
+        "scope": "SG"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -950,6 +1238,12 @@
     "roles": [
       "COUNTRY_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "COUNTRY_MANAGER",
+        "scope": "SG"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -968,6 +1262,12 @@
     ],
     "roles": [
       "SALES_ADVISOR"
+    ],
+    "role_assignments": [
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "KR"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -988,6 +1288,12 @@
     "roles": [
       "ECOMMERCE_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "ECOMMERCE_MANAGER",
+        "scope": "KR"
+      }
+    ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
   },
@@ -1006,6 +1312,12 @@
     ],
     "roles": [
       "TRAVEL_RETAIL_MANAGER"
+    ],
+    "role_assignments": [
+      {
+        "role": "TRAVEL_RETAIL_MANAGER",
+        "scope": "KR"
+      }
     ],
     "clearance": "STANDARD",
     "employment_type": "CDI"
@@ -1028,6 +1340,12 @@
     "roles": [
       "COUNTRY_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "COUNTRY_MANAGER",
+        "scope": "KR"
+      }
+    ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
   },
@@ -1045,6 +1363,12 @@
     ],
     "roles": [
       "ZONE_DIRECTOR"
+    ],
+    "role_assignments": [
+      {
+        "role": "ZONE_DIRECTOR",
+        "scope": "EMEA"
+      }
     ],
     "clearance": "EXECUTIVE",
     "employment_type": "CDI"
@@ -1064,6 +1388,12 @@
     "roles": [
       "ZONE_DIRECTOR"
     ],
+    "role_assignments": [
+      {
+        "role": "ZONE_DIRECTOR",
+        "scope": "AMERICAS"
+      }
+    ],
     "clearance": "EXECUTIVE",
     "employment_type": "CDI"
   },
@@ -1082,6 +1412,12 @@
     "roles": [
       "ZONE_DIRECTOR"
     ],
+    "role_assignments": [
+      {
+        "role": "ZONE_DIRECTOR",
+        "scope": "APAC"
+      }
+    ],
     "clearance": "EXECUTIVE",
     "employment_type": "CDI"
   },
@@ -1099,6 +1435,12 @@
     ],
     "roles": [
       "GROUP_DIRECTOR"
+    ],
+    "role_assignments": [
+      {
+        "role": "GROUP_DIRECTOR",
+        "scope": "GROUP"
+      }
     ],
     "clearance": "EXECUTIVE",
     "employment_type": "CDI"
@@ -1119,6 +1461,12 @@
     "roles": [
       "INTERN"
     ],
+    "role_assignments": [
+      {
+        "role": "INTERN",
+        "scope": "FR"
+      }
+    ],
     "clearance": "STANDARD",
     "employment_type": "APPRENTICESHIP"
   },
@@ -1138,8 +1486,46 @@
     "roles": [
       "KEY_ACCOUNT_MANAGER"
     ],
+    "role_assignments": [
+      {
+        "role": "KEY_ACCOUNT_MANAGER",
+        "scope": "FR"
+      }
+    ],
     "clearance": "STANDARD",
     "employment_type": "FREELANCE"
+  },
+  {
+    "user_id": "NV-FR-CH-DUAL",
+    "display_name": "Marc Lapaul",
+    "email": "marc.lapaul@maison-nova.example",
+    "job_title": "Key Account Manager France · Conseiller Wholesale Suisse",
+    "country_code": "FR",
+    "zone": "EMEA",
+    "business_unit": "WHOLESALE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_CH",
+      "RAG_COUNTRY_CH_WHOLESALE",
+      "RAG_COUNTRY_FR",
+      "RAG_COUNTRY_FR_WHOLESALE"
+    ],
+    "roles": [
+      "KEY_ACCOUNT_MANAGER",
+      "SALES_ADVISOR"
+    ],
+    "role_assignments": [
+      {
+        "role": "KEY_ACCOUNT_MANAGER",
+        "scope": "FR"
+      },
+      {
+        "role": "SALES_ADVISOR",
+        "scope": "CH"
+      }
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
   },
   {
     "user_id": "NV-GROUP-AUDIT",
@@ -1154,6 +1540,12 @@
     ],
     "roles": [
       "AUDITOR"
+    ],
+    "role_assignments": [
+      {
+        "role": "AUDITOR",
+        "scope": "GROUP"
+      }
     ],
     "clearance": "ELEVATED",
     "employment_type": "CDI"
