@@ -24,6 +24,7 @@ Légende de la colonne « Lab » : ✅ couvert par le démonstrateur ·
 | Direction pays | `NV-FR-MANAGER` | Tous les documents de son pays, y compris contrats | Autres pays |
 | Direction commerciale de zone | `NV-ZONE-EMEA` | Comparer les pays de sa zone | Pays hors zone |
 | Direction commerciale groupe | `NV-GROUP-DIRECTION` | Vue tous pays | Journal d'audit |
+| Collaborateur sur deux pays | `NV-FR-CH-DUAL` | Contrats France (KAM), politiques France et Suisse | Contrats suisses (conseiller en Suisse) |
 | Audit & conformité | `NV-GROUP-AUDIT` | Journal des requêtes (qui a demandé quoi) | Contrats, documents pays |
 
 ## 2. Questions types
@@ -50,6 +51,7 @@ Légende de la colonne « Lab » : ✅ couvert par le démonstrateur ·
 | US-05 | Key Account Manager | consulter les avenants de mon pays | négocier avec le distributeur | Accès si rôle contractuel **et** habilitation ELEVATED **et** groupe BU pays | ✅ |
 | US-06 | équipe juridique | qu'un stagiaire ne lise pas les contrats, même dans le bon groupe | protéger les conditions confidentielles | Refus RBAC tracé (`RBAC_ROLE_MISSING`) ; aucun extrait dans le contexte | ✅ |
 | US-07 | équipe sécurité | qu'un externe sans habilitation ne lise pas les contrats | limiter l'exposition | Refus ABAC tracé (`ABAC_CLEARANCE_INSUFFICIENT`) ; aucun extrait dans le contexte | ✅ |
+| US-15 | équipe sécurité | qu'une personne rattachée à deux pays n'exerce chaque rôle que dans son pays | éviter les droits cumulés non voulus | KAM @ FR + conseiller @ CH : contrat France autorisé, contrat suisse refusé (`RBAC_ROLE_MISSING`) | ✅ |
 | US-08 | direction de zone | comparer les pays de ma zone | harmoniser les pratiques | Accès aux pays de la zone uniquement ; demande de précision si pays non indiqué | 🟡 (une question = un pays ; pas encore de tableau comparatif) |
 | US-09 | équipe sécurité | qu'aucune source interdite n'atteigne le modèle | éviter toute fuite par le prompt | Filtrage ACL → RBAC → ABAC avant la recherche, vérifié par test sur tous les profils | ✅ (moteur local et PostgreSQL) |
 | US-10 | utilisateur hors droits | recevoir un refus clair et neutre | comprendre sans apprendre le contenu | Message standard, sans titre ni valeur du document | ✅ |
@@ -71,6 +73,7 @@ Légende de la colonne « Lab » : ✅ couvert par le démonstrateur ·
 | RG-07 | Version qui fait foi : statut non remplacé, puis date d'entrée en vigueur la plus récente. |
 | RG-08 | Toute réponse cite au moins un identifiant de document. |
 | RG-09 | Message de refus unique : « 🔒 Cette information appartient à une catégorie documentaire restreinte à laquelle votre profil n'a pas accès. » |
+| RG-11 | Un rôle n'est valable que sur son périmètre (pays, zone ou groupe). Le contrôle RBAC ne retient que les rôles valables dans le pays du document. |
 | RG-10 | Le modèle de langage, l'adaptateur de décision et le juge d'évaluation ne décident jamais des droits. |
 
 ## 5. Matrice d'accès (exemple France)

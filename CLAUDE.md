@@ -171,7 +171,7 @@ Scénario de référence :
 .\.venv\Scripts\python.exe .\scripts\demo_multinational.py --from-pdf
 ```
 
-- Maison fictive « Maison Nova », 14 pays, 165 documents, 60 profils dont 2 profils de contrôle RBAC/ABAC et 1 profil d'audit (`data/seed/multinational/`).
+- Maison fictive « Maison Nova », 14 pays, 165 documents, 61 profils dont 3 profils de contrôle (RBAC, ABAC, double rattachement) et 1 profil d'audit (`data/seed/multinational/`).
 - Volumes FR 22, CH 7, DE 17, IT 11, BE 5 ; autres pays aléatoires reproductibles (graine 2026).
 - Groupes : `RAG_COUNTRY_{PAYS}`, `RAG_COUNTRY_{PAYS}_{BU}`, `RAG_ZONE_{ZONE}_MANAGEMENT`, `RAG_GROUP_COMMERCIAL_DIRECTION`.
 - Moteur local : ACL -> RBAC -> ABAC (`security.authorization.decide`) -> périmètre pays -> ranking -> autorité.
@@ -182,7 +182,8 @@ Scénario de référence :
 - Journal d'audit (`multinational/audit.py`) : chaque requête est tracée (`audit_events`, action `RAG_QUERY`) AVANT la réponse ; si l'écriture échoue, pas de réponse. Identifiants de documents uniquement, jamais leur contenu. Lecture réservée au rôle `AUDITOR` (`NV-GROUP-AUDIT`), qui n'a aucun accès documentaire contractuel.
 - Les PDF sont générés dans `.local/` (ignoré par Git) ; ne jamais les versionner.
 - Après modification du générateur : `python scripts/multinational_lab.py seed` puis tests.
-- SQL : migrations `0003_multinational_scope.sql` (périmètre pays) et `0004_rbac_abac_sql.sql` (RBAC/ABAC).
+- SQL : migrations `0003_multinational_scope.sql` (périmètre pays), `0004_rbac_abac_sql.sql` (RBAC/ABAC) et `0005_scoped_rbac.sql` (rôles à périmètre).
+- RBAC à périmètre : chaque rôle vaut sur un pays, une zone ou GROUP (`LabUser.role_assignments`, `policy.scope_covers`). Côté SQL, rôles transmis en `ROLE@PERIMETRE` ; un rôle sans périmètre est ignoré (fail closed).
 
 ## Shortcuts
 

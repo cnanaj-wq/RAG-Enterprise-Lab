@@ -757,7 +757,7 @@ Observed result:
 ## Multi-country lab — same question, different profiles
 
 Demonstration prototype on fictional data ("Maison Nova"): **14 countries,
-4 business units, 165 synthetic PDF documents, 60 profiles**. The same question
+4 business units, 165 synthetic PDF documents, 61 profiles**. The same question
 ("What is the maximum discount allowed for a VIP client?") gets a different,
 sourced answer depending on the person's country and business unit. A document
 from another country or business unit never enters the LLM context.

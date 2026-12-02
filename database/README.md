@@ -10,6 +10,7 @@ search provides lexical retrieval.
 2. `database/migrations/0002_phase4_hybrid_search.sql`
 3. `database/migrations/0003_multinational_scope.sql` (multi-country lab: `country_code` / `business_unit` columns and `search_authorized_chunks_in_scope`, ACL first, then country scope, then ranking)
 4. `database/migrations/0004_rbac_abac_sql.sql` (RBAC/ABAC: `required_roles` / `minimum_clearance`, `document_access_decision`, `search_governed_chunks`; ACL-only functions become fail closed on RBAC/ABAC documents)
+5. `database/migrations/0005_scoped_rbac.sql` (scoped RBAC: caller roles passed as `ROLE@SCOPE` — country, zone or `GROUP`; a role is only honoured for documents its scope covers; unscoped roles are ignored, fail closed)
 
 The migrations are intentionally plain SQL: they remain inspectable, portable
 and executable without introducing a migration framework before it is needed.

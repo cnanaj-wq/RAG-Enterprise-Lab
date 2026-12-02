@@ -66,7 +66,7 @@ Maison fictive : **Maison Nova** (aucun lien avec une marque existante).
 | Zones | EMEA, AMERICAS, APAC |
 | Business units | RETAIL, WHOLESALE, ECOMMERCE, TRAVEL_RETAIL (selon les pays) |
 | Documents | 165 : 163 documents pays + 2 chartes groupe |
-| Utilisateurs | 60 : un profil par BU et par pays, 14 directions pays, 3 directions de zone, 1 direction groupe, 2 profils de contrôle RBAC/ABAC, 1 profil d'audit |
+| Utilisateurs | 61 : un profil par BU et par pays, 14 directions pays, 3 directions de zone, 1 direction groupe, 3 profils de contrôle (RBAC, ABAC, double rattachement), 1 profil d'audit |
 
 Volumétrie par pays : FR 22, CH 7, DE 17, IT 11, BE 5 (fixés). Les 9 autres
 pays reçoivent un volume aléatoire entre 4 et 20, **reproductible** (graine
@@ -105,6 +105,14 @@ boutique France ne voit pas les avenants Wholesale France.
 | Avenants de distribution, accords de concession | `KEY_ACCOUNT_MANAGER`, `COUNTRY_MANAGER`, `ZONE_DIRECTOR`, `GROUP_DIRECTOR` |
 | Tous les autres | pas d'exigence de rôle (ACL seule) |
 
+**Chaque rôle est rattaché à un périmètre** : un pays (`KEY_ACCOUNT_MANAGER @ FR`), une
+zone (`ZONE_DIRECTOR @ EMEA`) ou le groupe (`AUDITOR @ GROUP`). Le contrôle RBAC ne retient
+que les rôles valables **dans le pays du document**. Sans cette règle, une personne Key
+Account Manager en France et simple conseiller en Suisse lirait les contrats suisses : ses
+groupes lui ouvrent les deux BU Wholesale, et son rôle français s'appliquerait partout.
+Côté SQL (migration `0005`), les rôles sont transmis sous la forme `ROLE@PERIMETRE` ;
+un rôle sans périmètre n'est pas reconnu (fail closed).
+
 ### 3. ABAC — dans quelles conditions
 
 | Documents | Habilitation minimale |
@@ -126,6 +134,12 @@ France : l'ACL seule les laisserait lire les avenants.
 | `NV-FR-WHOLESALE` (KAM) | KEY_ACCOUNT_MANAGER | ELEVATED | autorisé |
 | `NV-FR-WHOLESALE-INTERN` (stagiaire) | INTERN | STANDARD | refusé par **RBAC** |
 | `NV-FR-WHOLESALE-EXTERNAL` (consultant externe) | KEY_ACCOUNT_MANAGER | STANDARD | refusé par **ABAC** |
+
+Profil à double rattachement :
+
+| Profil | Rôles @ périmètre | Avenant France | Avenant Suisse |
+|---|---|---|---|
+| `NV-FR-CH-DUAL` (Marc Lapaul) | KEY_ACCOUNT_MANAGER @ FR, SALES_ADVISOR @ CH | autorisé | refusé par **RBAC** (rôle non valable en Suisse) |
 
 ## Chaîne de traitement
 
@@ -185,7 +199,7 @@ La démo affiche quatre blocs :
 | `scripts/multinational_lab.py sql` | produit `.local/multinational/load.sql` |
 | `scripts/multinational_lab.py sql --apply <DSN>` | charge le lab dans PostgreSQL (idempotent, aucune suppression) |
 
-Chemin SQL : appliquer `database/migrations/0001` à `0004`, puis charger le lab.
+Chemin SQL : appliquer `database/migrations/0001` à `0005`, puis charger le lab.
 
 - `search_governed_chunks(query, groups, roles, clearance, countries, embedding, limit)` :
   ACL → RBAC → ABAC (`document_access_decision`), puis périmètre pays, puis ranking hybride.
@@ -199,15 +213,15 @@ Chemin SQL : appliquer `database/migrations/0001` à `0004`, puis charger le lab
 
 ## Ce qui est vérifié
 
-- 35 tests sur le moteur et le SQL (`tests/test_multinational_lab.py`), dont 2 tests
+- 41 tests sur le moteur et le SQL (`tests/test_multinational_lab.py`), dont 2 tests
   d'intégration PostgreSQL 16 + pgvector exécutés en CI (`postgres-integration`) ;
   15 tests sur l'API web et le journal d'audit (`tests/test_multinational_web.py`).
 - Parité moteur local / PostgreSQL : même décision et même document en tête pour
-  tous les profils pays sur 4 questions types ; même décision pour les 60 profils.
+  tous les profils pays sur 4 questions types ; même décision pour les 61 profils.
 - Aucune politique contradictoire en vigueur : une seule version active par type,
   BU et pays (le test de parité a révélé deux notes de conformité espagnoles
   actives en même temps ; le générateur chaîne désormais les versions).
-- Pour les 60 profils et 7 questions types, aucun document refusé par
+- Pour les 61 profils et 7 questions types, aucun document refusé par
   ACL, RBAC ou ABAC n'apparaît dans le contexte transmis au LLM.
 - Ordre des refus vérifié : `ACL_NO_MATCH`, puis `RBAC_ROLE_MISSING`, puis
   `ABAC_CLEARANCE_INSUFFICIENT`.

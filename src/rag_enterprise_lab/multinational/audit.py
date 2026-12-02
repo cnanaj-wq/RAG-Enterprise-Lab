@@ -70,7 +70,7 @@ def build_event(
         occurred_at=datetime.now(UTC).isoformat(timespec="milliseconds"),
         actor_id=user.user_id,
         actor_name=user.display_name,
-        actor_roles=list(user.roles),
+        actor_roles=[f"{a.role}@{a.scope}" for a in user.role_assignments],
         actor_clearance=user.clearance.value,
         question=question,
         outcome=answer.outcome.value,

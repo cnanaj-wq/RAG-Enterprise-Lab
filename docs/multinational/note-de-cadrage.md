@@ -156,7 +156,8 @@ accès à la plateforme. **Elles ne sont pas estimées dans cette note.**
 
 | Élément | État |
 |---|---|
-| 14 pays, 4 BU, 165 documents PDF, 60 profils | fait |
+| 14 pays, 4 BU, 165 documents PDF, 61 profils | fait |
+| Rôles rattachés à un périmètre (double rattachement pays) | fait (moteur local et PostgreSQL) |
 | Journal d'audit des requêtes (qui a demandé quoi), lecture réservée à l'audit | fait (mémoire ou `audit_events`) |
 | ACL pays / BU avant le ranking | fait (moteur local et SQL) |
 | RBAC (rôle) et ABAC (habilitation) | fait (moteur local et PostgreSQL, parité testée) |
