@@ -179,7 +179,7 @@ Scénario de référence :
 - Chemin SQL multi-pays : `search_governed_chunks` (migration 0004) applique ACL -> RBAC -> ABAC avant le ranking. Les fonctions ACL seules sont fail closed sur les documents RBAC/ABAC.
 - La Phase 4 (Axion Solutions, `demo_rag_enterprise.py`) reste en ACL seule : ne pas confondre les deux démos.
 - Interface web : `python scripts/run_multinational_ui.py [--dsn ...]`, http://127.0.0.1:8765. Identités simulées, pas d'authentification.
-- Démo publique : `Dockerfile` racine + Cloud Run europe-west1 (`docs/multinational/deploiement-cloud-run.md`), cible https://lab.cedricnana.fr. `RAG_LAB_PUBLIC_DEMO=1` : moteur local seul, journal cloisonné par session visiteur, limite de débit. Le worker Docling garde `worker/Dockerfile`.
+- Démo publique : `Dockerfile` racine + Cloud Run europe-west1 (`docs/multinational/deploiement-cloud-run.md`), cible https://lab.cedricnana.fr (en ligne). `/` = portail des labs (`static/portal.html`, catalogue `LABS`), `/maison-nova/` = interface du lab. `RAG_LAB_PUBLIC_DEMO=1` : moteur local seul, journal cloisonné par session visiteur, limite de débit. Le worker Docling garde `worker/Dockerfile`.
 - Journal d'audit (`multinational/audit.py`) : chaque requête est tracée (`audit_events`, action `RAG_QUERY`) AVANT la réponse ; si l'écriture échoue, pas de réponse. Identifiants de documents uniquement, jamais leur contenu. Lecture réservée au rôle `AUDITOR` (`NV-GROUP-AUDIT`), qui n'a aucun accès documentaire contractuel.
 - Les PDF sont générés dans `.local/` (ignoré par Git) ; ne jamais les versionner.
 - Après modification du générateur : `python scripts/multinational_lab.py seed` puis tests.
