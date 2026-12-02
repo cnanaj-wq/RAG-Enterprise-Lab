@@ -1,0 +1,1161 @@
+[
+  {
+    "user_id": "NV-FR-RETAIL",
+    "display_name": "Claire Roussel",
+    "email": "claire.roussel@maison-nova.example",
+    "job_title": "Conseiller·e de vente boutique - France",
+    "country_code": "FR",
+    "zone": "EMEA",
+    "business_unit": "RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_FR",
+      "RAG_COUNTRY_FR_RETAIL"
+    ],
+    "roles": [
+      "SALES_ADVISOR"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-FR-WHOLESALE",
+    "display_name": "Hugo Roussel",
+    "email": "hugo.roussel@maison-nova.example",
+    "job_title": "Key Account Manager distribution - France",
+    "country_code": "FR",
+    "zone": "EMEA",
+    "business_unit": "WHOLESALE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_FR",
+      "RAG_COUNTRY_FR_WHOLESALE"
+    ],
+    "roles": [
+      "KEY_ACCOUNT_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-FR-ECOMMERCE",
+    "display_name": "Margaux Lemaire",
+    "email": "margaux.lemaire@maison-nova.example",
+    "job_title": "Responsable e-commerce - France",
+    "country_code": "FR",
+    "zone": "EMEA",
+    "business_unit": "ECOMMERCE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_FR",
+      "RAG_COUNTRY_FR_ECOMMERCE"
+    ],
+    "roles": [
+      "ECOMMERCE_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-FR-TRAVEL_RETAIL",
+    "display_name": "Theo Vasseur",
+    "email": "theo.vasseur@maison-nova.example",
+    "job_title": "Responsable Travel Retail - France",
+    "country_code": "FR",
+    "zone": "EMEA",
+    "business_unit": "TRAVEL_RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_FR",
+      "RAG_COUNTRY_FR_TRAVEL_RETAIL"
+    ],
+    "roles": [
+      "TRAVEL_RETAIL_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-FR-MANAGER",
+    "display_name": "Claire Vasseur",
+    "email": "claire.vasseur@maison-nova.example",
+    "job_title": "Directeur·rice pays - France",
+    "country_code": "FR",
+    "zone": "EMEA",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_FR",
+      "RAG_COUNTRY_FR_ECOMMERCE",
+      "RAG_COUNTRY_FR_RETAIL",
+      "RAG_COUNTRY_FR_TRAVEL_RETAIL",
+      "RAG_COUNTRY_FR_WHOLESALE"
+    ],
+    "roles": [
+      "COUNTRY_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-CH-RETAIL",
+    "display_name": "Marc Baumann",
+    "email": "marc.baumann@maison-nova.example",
+    "job_title": "Conseiller·e de vente boutique - Suisse",
+    "country_code": "CH",
+    "zone": "EMEA",
+    "business_unit": "RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_CH",
+      "RAG_COUNTRY_CH_RETAIL"
+    ],
+    "roles": [
+      "SALES_ADVISOR"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-CH-WHOLESALE",
+    "display_name": "Lea Imhof",
+    "email": "lea.imhof@maison-nova.example",
+    "job_title": "Key Account Manager distribution - Suisse",
+    "country_code": "CH",
+    "zone": "EMEA",
+    "business_unit": "WHOLESALE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_CH",
+      "RAG_COUNTRY_CH_WHOLESALE"
+    ],
+    "roles": [
+      "KEY_ACCOUNT_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-CH-MANAGER",
+    "display_name": "Nils Favre",
+    "email": "nils.favre@maison-nova.example",
+    "job_title": "Directeur·rice pays - Suisse",
+    "country_code": "CH",
+    "zone": "EMEA",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_CH",
+      "RAG_COUNTRY_CH_RETAIL",
+      "RAG_COUNTRY_CH_WHOLESALE"
+    ],
+    "roles": [
+      "COUNTRY_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-DE-RETAIL",
+    "display_name": "Jonas Hartmann",
+    "email": "jonas.hartmann@maison-nova.example",
+    "job_title": "Conseiller·e de vente boutique - Allemagne",
+    "country_code": "DE",
+    "zone": "EMEA",
+    "business_unit": "RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_DE",
+      "RAG_COUNTRY_DE_RETAIL"
+    ],
+    "roles": [
+      "SALES_ADVISOR"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-DE-WHOLESALE",
+    "display_name": "Lena Vogel",
+    "email": "lena.vogel@maison-nova.example",
+    "job_title": "Key Account Manager distribution - Allemagne",
+    "country_code": "DE",
+    "zone": "EMEA",
+    "business_unit": "WHOLESALE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_DE",
+      "RAG_COUNTRY_DE_WHOLESALE"
+    ],
+    "roles": [
+      "KEY_ACCOUNT_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-DE-ECOMMERCE",
+    "display_name": "Felix Krause",
+    "email": "felix.krause@maison-nova.example",
+    "job_title": "Responsable e-commerce - Allemagne",
+    "country_code": "DE",
+    "zone": "EMEA",
+    "business_unit": "ECOMMERCE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_DE",
+      "RAG_COUNTRY_DE_ECOMMERCE"
+    ],
+    "roles": [
+      "ECOMMERCE_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-DE-MANAGER",
+    "display_name": "Mia Krause",
+    "email": "mia.krause@maison-nova.example",
+    "job_title": "Directeur·rice pays - Allemagne",
+    "country_code": "DE",
+    "zone": "EMEA",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_DE",
+      "RAG_COUNTRY_DE_ECOMMERCE",
+      "RAG_COUNTRY_DE_RETAIL",
+      "RAG_COUNTRY_DE_WHOLESALE"
+    ],
+    "roles": [
+      "COUNTRY_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-IT-RETAIL",
+    "display_name": "Giulia Galli",
+    "email": "giulia.galli@maison-nova.example",
+    "job_title": "Conseiller·e de vente boutique - Italie",
+    "country_code": "IT",
+    "zone": "EMEA",
+    "business_unit": "RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_IT",
+      "RAG_COUNTRY_IT_RETAIL"
+    ],
+    "roles": [
+      "SALES_ADVISOR"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-IT-WHOLESALE",
+    "display_name": "Matteo Ferri",
+    "email": "matteo.ferri@maison-nova.example",
+    "job_title": "Key Account Manager distribution - Italie",
+    "country_code": "IT",
+    "zone": "EMEA",
+    "business_unit": "WHOLESALE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_IT",
+      "RAG_COUNTRY_IT_WHOLESALE"
+    ],
+    "roles": [
+      "KEY_ACCOUNT_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-IT-ECOMMERCE",
+    "display_name": "Chiara Conti",
+    "email": "chiara.conti@maison-nova.example",
+    "job_title": "Responsable e-commerce - Italie",
+    "country_code": "IT",
+    "zone": "EMEA",
+    "business_unit": "ECOMMERCE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_IT",
+      "RAG_COUNTRY_IT_ECOMMERCE"
+    ],
+    "roles": [
+      "ECOMMERCE_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-IT-MANAGER",
+    "display_name": "Luca Conti",
+    "email": "luca.conti@maison-nova.example",
+    "job_title": "Directeur·rice pays - Italie",
+    "country_code": "IT",
+    "zone": "EMEA",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_IT",
+      "RAG_COUNTRY_IT_ECOMMERCE",
+      "RAG_COUNTRY_IT_RETAIL",
+      "RAG_COUNTRY_IT_WHOLESALE"
+    ],
+    "roles": [
+      "COUNTRY_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-BE-RETAIL",
+    "display_name": "Lucas Janssens",
+    "email": "lucas.janssens@maison-nova.example",
+    "job_title": "Conseiller·e de vente boutique - Belgique",
+    "country_code": "BE",
+    "zone": "EMEA",
+    "business_unit": "RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_BE",
+      "RAG_COUNTRY_BE_RETAIL"
+    ],
+    "roles": [
+      "SALES_ADVISOR"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-BE-WHOLESALE",
+    "display_name": "Emma Janssens",
+    "email": "emma.janssens@maison-nova.example",
+    "job_title": "Key Account Manager distribution - Belgique",
+    "country_code": "BE",
+    "zone": "EMEA",
+    "business_unit": "WHOLESALE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_BE",
+      "RAG_COUNTRY_BE_WHOLESALE"
+    ],
+    "roles": [
+      "KEY_ACCOUNT_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-BE-MANAGER",
+    "display_name": "Arthur Maes",
+    "email": "arthur.maes@maison-nova.example",
+    "job_title": "Directeur·rice pays - Belgique",
+    "country_code": "BE",
+    "zone": "EMEA",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_BE",
+      "RAG_COUNTRY_BE_RETAIL",
+      "RAG_COUNTRY_BE_WHOLESALE"
+    ],
+    "roles": [
+      "COUNTRY_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-ES-RETAIL",
+    "display_name": "Lucia Molina",
+    "email": "lucia.molina@maison-nova.example",
+    "job_title": "Conseiller·e de vente boutique - Espagne",
+    "country_code": "ES",
+    "zone": "EMEA",
+    "business_unit": "RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_ES",
+      "RAG_COUNTRY_ES_RETAIL"
+    ],
+    "roles": [
+      "SALES_ADVISOR"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-ES-WHOLESALE",
+    "display_name": "Pablo Ortega",
+    "email": "pablo.ortega@maison-nova.example",
+    "job_title": "Key Account Manager distribution - Espagne",
+    "country_code": "ES",
+    "zone": "EMEA",
+    "business_unit": "WHOLESALE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_ES",
+      "RAG_COUNTRY_ES_WHOLESALE"
+    ],
+    "roles": [
+      "KEY_ACCOUNT_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-ES-MANAGER",
+    "display_name": "Carmen Navarro",
+    "email": "carmen.navarro@maison-nova.example",
+    "job_title": "Directeur·rice pays - Espagne",
+    "country_code": "ES",
+    "zone": "EMEA",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_ES",
+      "RAG_COUNTRY_ES_RETAIL",
+      "RAG_COUNTRY_ES_WHOLESALE"
+    ],
+    "roles": [
+      "COUNTRY_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-GB-RETAIL",
+    "display_name": "Oliver Hughes",
+    "email": "oliver.hughes@maison-nova.example",
+    "job_title": "Conseiller·e de vente boutique - Royaume-Uni",
+    "country_code": "GB",
+    "zone": "EMEA",
+    "business_unit": "RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_GB",
+      "RAG_COUNTRY_GB_RETAIL"
+    ],
+    "roles": [
+      "SALES_ADVISOR"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-GB-WHOLESALE",
+    "display_name": "Amelia Hughes",
+    "email": "amelia.hughes@maison-nova.example",
+    "job_title": "Key Account Manager distribution - Royaume-Uni",
+    "country_code": "GB",
+    "zone": "EMEA",
+    "business_unit": "WHOLESALE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_GB",
+      "RAG_COUNTRY_GB_WHOLESALE"
+    ],
+    "roles": [
+      "KEY_ACCOUNT_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-GB-ECOMMERCE",
+    "display_name": "Harry Barker",
+    "email": "harry.barker@maison-nova.example",
+    "job_title": "Responsable e-commerce - Royaume-Uni",
+    "country_code": "GB",
+    "zone": "EMEA",
+    "business_unit": "ECOMMERCE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_GB",
+      "RAG_COUNTRY_GB_ECOMMERCE"
+    ],
+    "roles": [
+      "ECOMMERCE_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-GB-MANAGER",
+    "display_name": "Isla Barker",
+    "email": "isla.barker@maison-nova.example",
+    "job_title": "Directeur·rice pays - Royaume-Uni",
+    "country_code": "GB",
+    "zone": "EMEA",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_GB",
+      "RAG_COUNTRY_GB_ECOMMERCE",
+      "RAG_COUNTRY_GB_RETAIL",
+      "RAG_COUNTRY_GB_WHOLESALE"
+    ],
+    "roles": [
+      "COUNTRY_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-AE-RETAIL",
+    "display_name": "Omar Khalil",
+    "email": "omar.khalil@maison-nova.example",
+    "job_title": "Conseiller·e de vente boutique - Émirats arabes unis",
+    "country_code": "AE",
+    "zone": "EMEA",
+    "business_unit": "RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_AE",
+      "RAG_COUNTRY_AE_RETAIL"
+    ],
+    "roles": [
+      "SALES_ADVISOR"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-AE-TRAVEL_RETAIL",
+    "display_name": "Layla Nasser",
+    "email": "layla.nasser@maison-nova.example",
+    "job_title": "Responsable Travel Retail - Émirats arabes unis",
+    "country_code": "AE",
+    "zone": "EMEA",
+    "business_unit": "TRAVEL_RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_AE",
+      "RAG_COUNTRY_AE_TRAVEL_RETAIL"
+    ],
+    "roles": [
+      "TRAVEL_RETAIL_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-AE-MANAGER",
+    "display_name": "Yousef Khalil",
+    "email": "yousef.khalil@maison-nova.example",
+    "job_title": "Directeur·rice pays - Émirats arabes unis",
+    "country_code": "AE",
+    "zone": "EMEA",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_AE",
+      "RAG_COUNTRY_AE_RETAIL",
+      "RAG_COUNTRY_AE_TRAVEL_RETAIL"
+    ],
+    "roles": [
+      "COUNTRY_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-US-RETAIL",
+    "display_name": "Ethan Hayes",
+    "email": "ethan.hayes@maison-nova.example",
+    "job_title": "Conseiller·e de vente boutique - États-Unis",
+    "country_code": "US",
+    "zone": "AMERICAS",
+    "business_unit": "RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_US",
+      "RAG_COUNTRY_US_RETAIL"
+    ],
+    "roles": [
+      "SALES_ADVISOR"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-US-WHOLESALE",
+    "display_name": "Ava Hayes",
+    "email": "ava.hayes@maison-nova.example",
+    "job_title": "Key Account Manager distribution - États-Unis",
+    "country_code": "US",
+    "zone": "AMERICAS",
+    "business_unit": "WHOLESALE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_US",
+      "RAG_COUNTRY_US_WHOLESALE"
+    ],
+    "roles": [
+      "KEY_ACCOUNT_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-US-ECOMMERCE",
+    "display_name": "Noah Reed",
+    "email": "noah.reed@maison-nova.example",
+    "job_title": "Responsable e-commerce - États-Unis",
+    "country_code": "US",
+    "zone": "AMERICAS",
+    "business_unit": "ECOMMERCE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_US",
+      "RAG_COUNTRY_US_ECOMMERCE"
+    ],
+    "roles": [
+      "ECOMMERCE_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-US-TRAVEL_RETAIL",
+    "display_name": "Harper Brooks",
+    "email": "harper.brooks@maison-nova.example",
+    "job_title": "Responsable Travel Retail - États-Unis",
+    "country_code": "US",
+    "zone": "AMERICAS",
+    "business_unit": "TRAVEL_RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_US",
+      "RAG_COUNTRY_US_TRAVEL_RETAIL"
+    ],
+    "roles": [
+      "TRAVEL_RETAIL_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-US-MANAGER",
+    "display_name": "Ethan Brooks",
+    "email": "ethan.brooks@maison-nova.example",
+    "job_title": "Directeur·rice pays - États-Unis",
+    "country_code": "US",
+    "zone": "AMERICAS",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_US",
+      "RAG_COUNTRY_US_ECOMMERCE",
+      "RAG_COUNTRY_US_RETAIL",
+      "RAG_COUNTRY_US_TRAVEL_RETAIL",
+      "RAG_COUNTRY_US_WHOLESALE"
+    ],
+    "roles": [
+      "COUNTRY_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-BR-RETAIL",
+    "display_name": "Rafael Rocha",
+    "email": "rafael.rocha@maison-nova.example",
+    "job_title": "Conseiller·e de vente boutique - Brésil",
+    "country_code": "BR",
+    "zone": "AMERICAS",
+    "business_unit": "RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_BR",
+      "RAG_COUNTRY_BR_RETAIL"
+    ],
+    "roles": [
+      "SALES_ADVISOR"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-BR-WHOLESALE",
+    "display_name": "Beatriz Lima",
+    "email": "beatriz.lima@maison-nova.example",
+    "job_title": "Key Account Manager distribution - Brésil",
+    "country_code": "BR",
+    "zone": "AMERICAS",
+    "business_unit": "WHOLESALE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_BR",
+      "RAG_COUNTRY_BR_WHOLESALE"
+    ],
+    "roles": [
+      "KEY_ACCOUNT_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-BR-MANAGER",
+    "display_name": "Thiago Lima",
+    "email": "thiago.lima@maison-nova.example",
+    "job_title": "Directeur·rice pays - Brésil",
+    "country_code": "BR",
+    "zone": "AMERICAS",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_BR",
+      "RAG_COUNTRY_BR_RETAIL",
+      "RAG_COUNTRY_BR_WHOLESALE"
+    ],
+    "roles": [
+      "COUNTRY_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-JP-RETAIL",
+    "display_name": "Haruto Yamada",
+    "email": "haruto.yamada@maison-nova.example",
+    "job_title": "Conseiller·e de vente boutique - Japon",
+    "country_code": "JP",
+    "zone": "APAC",
+    "business_unit": "RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_JP",
+      "RAG_COUNTRY_JP_RETAIL"
+    ],
+    "roles": [
+      "SALES_ADVISOR"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-JP-WHOLESALE",
+    "display_name": "Yui Kobayashi",
+    "email": "yui.kobayashi@maison-nova.example",
+    "job_title": "Key Account Manager distribution - Japon",
+    "country_code": "JP",
+    "zone": "APAC",
+    "business_unit": "WHOLESALE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_JP",
+      "RAG_COUNTRY_JP_WHOLESALE"
+    ],
+    "roles": [
+      "KEY_ACCOUNT_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-JP-TRAVEL_RETAIL",
+    "display_name": "Sota Kobayashi",
+    "email": "sota.kobayashi@maison-nova.example",
+    "job_title": "Responsable Travel Retail - Japon",
+    "country_code": "JP",
+    "zone": "APAC",
+    "business_unit": "TRAVEL_RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_JP",
+      "RAG_COUNTRY_JP_TRAVEL_RETAIL"
+    ],
+    "roles": [
+      "TRAVEL_RETAIL_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-JP-MANAGER",
+    "display_name": "Aoi Tanaka",
+    "email": "aoi.tanaka@maison-nova.example",
+    "job_title": "Directeur·rice pays - Japon",
+    "country_code": "JP",
+    "zone": "APAC",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_JP",
+      "RAG_COUNTRY_JP_RETAIL",
+      "RAG_COUNTRY_JP_TRAVEL_RETAIL",
+      "RAG_COUNTRY_JP_WHOLESALE"
+    ],
+    "roles": [
+      "COUNTRY_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-CN-RETAIL",
+    "display_name": "Wei Zhao",
+    "email": "wei.zhao@maison-nova.example",
+    "job_title": "Conseiller·e de vente boutique - Chine",
+    "country_code": "CN",
+    "zone": "APAC",
+    "business_unit": "RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_CN",
+      "RAG_COUNTRY_CN_RETAIL"
+    ],
+    "roles": [
+      "SALES_ADVISOR"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-CN-WHOLESALE",
+    "display_name": "Lin Zhang",
+    "email": "lin.zhang@maison-nova.example",
+    "job_title": "Key Account Manager distribution - Chine",
+    "country_code": "CN",
+    "zone": "APAC",
+    "business_unit": "WHOLESALE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_CN",
+      "RAG_COUNTRY_CN_WHOLESALE"
+    ],
+    "roles": [
+      "KEY_ACCOUNT_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-CN-ECOMMERCE",
+    "display_name": "Jun Chen",
+    "email": "jun.chen@maison-nova.example",
+    "job_title": "Responsable e-commerce - Chine",
+    "country_code": "CN",
+    "zone": "APAC",
+    "business_unit": "ECOMMERCE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_CN",
+      "RAG_COUNTRY_CN_ECOMMERCE"
+    ],
+    "roles": [
+      "ECOMMERCE_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-CN-TRAVEL_RETAIL",
+    "display_name": "Mei Chen",
+    "email": "mei.chen@maison-nova.example",
+    "job_title": "Responsable Travel Retail - Chine",
+    "country_code": "CN",
+    "zone": "APAC",
+    "business_unit": "TRAVEL_RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_CN",
+      "RAG_COUNTRY_CN_TRAVEL_RETAIL"
+    ],
+    "roles": [
+      "TRAVEL_RETAIL_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-CN-MANAGER",
+    "display_name": "Wei Chen",
+    "email": "wei.chen@maison-nova.example",
+    "job_title": "Directeur·rice pays - Chine",
+    "country_code": "CN",
+    "zone": "APAC",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_CN",
+      "RAG_COUNTRY_CN_ECOMMERCE",
+      "RAG_COUNTRY_CN_RETAIL",
+      "RAG_COUNTRY_CN_TRAVEL_RETAIL",
+      "RAG_COUNTRY_CN_WHOLESALE"
+    ],
+    "roles": [
+      "COUNTRY_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-SG-RETAIL",
+    "display_name": "Ryan Lim",
+    "email": "ryan.lim@maison-nova.example",
+    "job_title": "Conseiller·e de vente boutique - Singapour",
+    "country_code": "SG",
+    "zone": "APAC",
+    "business_unit": "RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_SG",
+      "RAG_COUNTRY_SG_RETAIL"
+    ],
+    "roles": [
+      "SALES_ADVISOR"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-SG-TRAVEL_RETAIL",
+    "display_name": "Chloe Ong",
+    "email": "chloe.ong@maison-nova.example",
+    "job_title": "Responsable Travel Retail - Singapour",
+    "country_code": "SG",
+    "zone": "APAC",
+    "business_unit": "TRAVEL_RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_SG",
+      "RAG_COUNTRY_SG_TRAVEL_RETAIL"
+    ],
+    "roles": [
+      "TRAVEL_RETAIL_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-SG-MANAGER",
+    "display_name": "Darren Lim",
+    "email": "darren.lim@maison-nova.example",
+    "job_title": "Directeur·rice pays - Singapour",
+    "country_code": "SG",
+    "zone": "APAC",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_SG",
+      "RAG_COUNTRY_SG_RETAIL",
+      "RAG_COUNTRY_SG_TRAVEL_RETAIL"
+    ],
+    "roles": [
+      "COUNTRY_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-KR-RETAIL",
+    "display_name": "Minjun Choi",
+    "email": "minjun.choi@maison-nova.example",
+    "job_title": "Conseiller·e de vente boutique - Corée du Sud",
+    "country_code": "KR",
+    "zone": "APAC",
+    "business_unit": "RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_KR",
+      "RAG_COUNTRY_KR_RETAIL"
+    ],
+    "roles": [
+      "SALES_ADVISOR"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-KR-ECOMMERCE",
+    "display_name": "Seoyeon Choi",
+    "email": "seoyeon.choi@maison-nova.example",
+    "job_title": "Responsable e-commerce - Corée du Sud",
+    "country_code": "KR",
+    "zone": "APAC",
+    "business_unit": "ECOMMERCE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_KR",
+      "RAG_COUNTRY_KR_ECOMMERCE"
+    ],
+    "roles": [
+      "ECOMMERCE_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-KR-TRAVEL_RETAIL",
+    "display_name": "Jiho Kim",
+    "email": "jiho.kim@maison-nova.example",
+    "job_title": "Responsable Travel Retail - Corée du Sud",
+    "country_code": "KR",
+    "zone": "APAC",
+    "business_unit": "TRAVEL_RETAIL",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_KR",
+      "RAG_COUNTRY_KR_TRAVEL_RETAIL"
+    ],
+    "roles": [
+      "TRAVEL_RETAIL_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-KR-MANAGER",
+    "display_name": "Haeun Jung",
+    "email": "haeun.jung@maison-nova.example",
+    "job_title": "Directeur·rice pays - Corée du Sud",
+    "country_code": "KR",
+    "zone": "APAC",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_KR",
+      "RAG_COUNTRY_KR_ECOMMERCE",
+      "RAG_COUNTRY_KR_RETAIL",
+      "RAG_COUNTRY_KR_TRAVEL_RETAIL"
+    ],
+    "roles": [
+      "COUNTRY_MANAGER"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-ZONE-EMEA",
+    "display_name": "Helene Carre",
+    "email": "helene.carre@maison-nova.example",
+    "job_title": "Directeur·rice commercial·e zone EMEA",
+    "country_code": null,
+    "zone": "EMEA",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_ZONE_EMEA_MANAGEMENT"
+    ],
+    "roles": [
+      "ZONE_DIRECTOR"
+    ],
+    "clearance": "EXECUTIVE",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-ZONE-AMERICAS",
+    "display_name": "Victor Morel",
+    "email": "victor.morel@maison-nova.example",
+    "job_title": "Directeur·rice commercial·e zone AMERICAS",
+    "country_code": null,
+    "zone": "AMERICAS",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_ZONE_AMERICAS_MANAGEMENT"
+    ],
+    "roles": [
+      "ZONE_DIRECTOR"
+    ],
+    "clearance": "EXECUTIVE",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-ZONE-APAC",
+    "display_name": "Sarah Carre",
+    "email": "sarah.carre@maison-nova.example",
+    "job_title": "Directeur·rice commercial·e zone APAC",
+    "country_code": null,
+    "zone": "APAC",
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_ZONE_APAC_MANAGEMENT"
+    ],
+    "roles": [
+      "ZONE_DIRECTOR"
+    ],
+    "clearance": "EXECUTIVE",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-GROUP-DIRECTION",
+    "display_name": "Antoine Morel",
+    "email": "antoine.morel@maison-nova.example",
+    "job_title": "Directeur·rice commercial·e groupe",
+    "country_code": null,
+    "zone": null,
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_GROUP_COMMERCIAL_DIRECTION"
+    ],
+    "roles": [
+      "GROUP_DIRECTOR"
+    ],
+    "clearance": "EXECUTIVE",
+    "employment_type": "CDI"
+  },
+  {
+    "user_id": "NV-FR-WHOLESALE-INTERN",
+    "display_name": "Lina Marchal",
+    "email": "lina.marchal@maison-nova.example",
+    "job_title": "Stagiaire distribution (Wholesale) - France",
+    "country_code": "FR",
+    "zone": "EMEA",
+    "business_unit": "WHOLESALE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_FR",
+      "RAG_COUNTRY_FR_WHOLESALE"
+    ],
+    "roles": [
+      "INTERN"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "APPRENTICESHIP"
+  },
+  {
+    "user_id": "NV-FR-WHOLESALE-EXTERNAL",
+    "display_name": "Paul Ferrand",
+    "email": "paul.ferrand@maison-nova.example",
+    "job_title": "Consultant externe Key Account Management - France",
+    "country_code": "FR",
+    "zone": "EMEA",
+    "business_unit": "WHOLESALE",
+    "groups": [
+      "RAG_ALL_EMPLOYEES",
+      "RAG_COUNTRY_FR",
+      "RAG_COUNTRY_FR_WHOLESALE"
+    ],
+    "roles": [
+      "KEY_ACCOUNT_MANAGER"
+    ],
+    "clearance": "STANDARD",
+    "employment_type": "FREELANCE"
+  },
+  {
+    "user_id": "NV-GROUP-AUDIT",
+    "display_name": "Nadia Lefort",
+    "email": "nadia.lefort@maison-nova.example",
+    "job_title": "Responsable audit & conformité groupe",
+    "country_code": null,
+    "zone": null,
+    "business_unit": null,
+    "groups": [
+      "RAG_ALL_EMPLOYEES"
+    ],
+    "roles": [
+      "AUDITOR"
+    ],
+    "clearance": "ELEVATED",
+    "employment_type": "CDI"
+  }
+]

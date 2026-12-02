@@ -10,6 +10,8 @@
 
 Blueprint technique d'un RAG d'entreprise gouverné pour **GenAI Enterprise Lab**.
 
+> ▶ **[Vitrine et démo vidéo](https://cnanaj-wq.github.io/RAG-Enterprise-Lab/)** — même question, bonne réponse, bonne personne : 14 pays, ACL · RBAC · ABAC, journal d'audit.
+
 ## Objectif
 
 > Retrouver la bonne information, dans la bonne version, pour la bonne personne, avec des sources vérifiables.
@@ -749,3 +751,27 @@ Résultat observé :
 🧪 Judge verdict         : PASS
 📊 Judge overall         : 0.97
 ```
+
+---
+
+## Lab multi-pays — même question, profils différents
+
+Prototype de démonstration sur données fictives (« Maison Nova ») : **14 pays,
+4 business units, 165 documents PDF synthétiques, 60 profils**. La même question
+(« Quelle est la remise maximale autorisée pour un client VIP ? ») reçoit une
+réponse différente et sourcée selon le pays et la BU de la personne. Un document
+d'un autre pays ou d'une autre BU n'entre jamais dans le contexte du LLM.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\demo_multinational.py --from-pdf
+```
+
+Chaîne : identité → ACL (pays/BU) → RBAC (rôle) → ABAC (habilitation) →
+périmètre pays → ranking → version qui fait foi → réponse sourcée (Claude
+optionnel). Appliquée par le moteur local et par PostgreSQL
+(`search_governed_chunks`, migration 0004). Interface web :
+`python scripts/run_multinational_ui.py` puis http://127.0.0.1:8765. Chaque question
+est tracée dans un journal d'audit (onglet « Journal »), lisible par le seul profil d'audit.
+
+Détails, modèle d'accès et limites : [`docs/multinational/README.md`](docs/multinational/README.md).
+Cadrage : [note de cadrage](docs/multinational/note-de-cadrage.md) · [besoins métier](docs/multinational/besoins-metier.md).

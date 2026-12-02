@@ -15,6 +15,7 @@ Construire et maintenir un système capable de :
 - Phase 2 — dataset documentaire synthétique : terminée
 - Phase 3 — Cloudflare R2 + Docling sur Google Cloud Run : validée
 - Phase 4 — PostgreSQL + pgvector + recherche hybride + autorité documentaire + Claude + LLM-as-a-Judge : démo fonctionnelle
+- Lab multi-pays — 14 pays, 4 BU, ACL + RBAC + ABAC (moteur local et PostgreSQL), PDF synthétiques, interface web : prototype de démonstration (`docs/multinational/README.md`)
 
 Le catalogue modélise **5 000 ressources documentaires**. La démo interactive utilise un sous-ensemble contrôlé réellement chargé, chunké et indexé.
 
@@ -163,6 +164,25 @@ Scénario de référence :
 - conflit documentaire : détecté
 - réponse : sourcée
 - Judge : PASS sur la démo validée
+
+## Démo multi-pays
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\demo_multinational.py --from-pdf
+```
+
+- Maison fictive « Maison Nova », 14 pays, 165 documents, 60 profils dont 2 profils de contrôle RBAC/ABAC et 1 profil d'audit (`data/seed/multinational/`).
+- Volumes FR 22, CH 7, DE 17, IT 11, BE 5 ; autres pays aléatoires reproductibles (graine 2026).
+- Groupes : `RAG_COUNTRY_{PAYS}`, `RAG_COUNTRY_{PAYS}_{BU}`, `RAG_ZONE_{ZONE}_MANAGEMENT`, `RAG_GROUP_COMMERCIAL_DIRECTION`.
+- Moteur local : ACL -> RBAC -> ABAC (`security.authorization.decide`) -> périmètre pays -> ranking -> autorité.
+- RBAC/ABAC portent sur les documents contractuels (avenants, concessions) : rôle contractuel + habilitation ELEVATED. Règles dans `multinational/policy.py`.
+- Chemin SQL multi-pays : `search_governed_chunks` (migration 0004) applique ACL -> RBAC -> ABAC avant le ranking. Les fonctions ACL seules sont fail closed sur les documents RBAC/ABAC.
+- La Phase 4 (Axion Solutions, `demo_rag_enterprise.py`) reste en ACL seule : ne pas confondre les deux démos.
+- Interface web : `python scripts/run_multinational_ui.py [--dsn ...]`, http://127.0.0.1:8765. Identités simulées, pas d'authentification.
+- Journal d'audit (`multinational/audit.py`) : chaque requête est tracée (`audit_events`, action `RAG_QUERY`) AVANT la réponse ; si l'écriture échoue, pas de réponse. Identifiants de documents uniquement, jamais leur contenu. Lecture réservée au rôle `AUDITOR` (`NV-GROUP-AUDIT`), qui n'a aucun accès documentaire contractuel.
+- Les PDF sont générés dans `.local/` (ignoré par Git) ; ne jamais les versionner.
+- Après modification du générateur : `python scripts/multinational_lab.py seed` puis tests.
+- SQL : migrations `0003_multinational_scope.sql` (périmètre pays) et `0004_rbac_abac_sql.sql` (RBAC/ABAC).
 
 ## Shortcuts
 
