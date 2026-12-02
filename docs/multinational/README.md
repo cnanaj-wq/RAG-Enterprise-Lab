@@ -7,6 +7,7 @@ Documents associés :
 
 - [Note de cadrage](note-de-cadrage.md) : pourquoi, pour qui, périmètre, livrables, risques.
 - [Besoins métier](besoins-metier.md) : personas, user stories, règles d'accès, critères d'acceptation.
+- [Déploiement Cloud Run](deploiement-cloud-run.md) : démo publique sur lab.cedricnana.fr.
 
 ## Interface web
 

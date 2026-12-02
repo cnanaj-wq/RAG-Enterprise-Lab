@@ -280,13 +280,25 @@
 </footer>
 
 <script>
-const state = { user: null, engine: "local", profiles: [] };
+const state = { user: null, engine: "local", profiles: [], publicDemo: false };
+
+// Identifiant de session du visiteur (démo publique : cloisonne son journal).
+const SESSION = (() => {
+  const make = () => (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join(""));
+  try {
+    let v = sessionStorage.getItem("mn-session");
+    if (!v) { v = make(); sessionStorage.setItem("mn-session", v); }
+    return v;
+  } catch (e) { return make(); }
+})();
+const HEADERS = { "X-Demo-Session": SESSION };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 async function api(path, body) {
-  const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json", ...HEADERS }, body: JSON.stringify(body) } : { headers: HEADERS });
   if (res.status === 503) throw new Error("📜 " + (await res.json()).detail);
+  if (res.status === 429) throw new Error("⏳ " + (await res.json()).detail);
   if (!res.ok) throw new Error((await res.json()).detail || res.statusText);
   return res.json();
 }
@@ -424,7 +436,7 @@ async function loadJournal() {
   const viewer = state.user;
   $("journal-viewer").textContent = `Lecture en tant que ${viewer.flag} ${viewer.display_name} (${viewer.roles.join(", ")})`;
   const params = new URLSearchParams({ viewer: viewer.user_id, actor_id: $("f-actor").value, outcome: $("f-outcome").value, limit: "200" });
-  const res = await fetch("/api/audit?" + params);
+  const res = await fetch("/api/audit?" + params, { headers: HEADERS });
   if (res.status === 403) {
     $("journal-filters").hidden = true;
     $("journal-body").innerHTML = `<div class="card locked">
@@ -467,7 +479,7 @@ async function loadJournal() {
       ${tile("⏱️ Temps moyen", s.mean_ms === null ? "—" : s.mean_ms + " ms", s.p95_ms === null ? "" : `p95 ${s.p95_ms} ms`)}
     </div>
     <div class="card compare">
-      <div class="compare-head"><h2>Événements</h2><span class="viewer">Stockage : ${esc(data.backend)} · 200 derniers · identifiants de documents uniquement, jamais leur contenu</span></div>
+      <div class="compare-head"><h2>Événements</h2><span class="viewer">${data.public_demo ? "🌐 Démo publique : ce journal ne contient que <b>vos propres questions</b> · " : ""}Stockage : ${esc(data.backend)} · 200 derniers · identifiants de documents uniquement, jamais leur contenu</span></div>
       <div class="table-wrap">${data.events.length ? `<table>
         <thead><tr><th>Heure</th><th>Profil</th><th>Question</th><th>Décision</th><th>Refus RBAC / ABAC</th><th>Sources</th><th>Moteur</th><th>Temps</th><th>Requête</th></tr></thead>
         <tbody>${rows}</tbody></table>` : `<div class="empty">Aucune requête journalisée pour ces filtres. Posez une question dans l'onglet Assistant.</div>`}</div>
@@ -477,6 +489,7 @@ async function loadJournal() {
 async function init() {
   const [meta, profiles] = await Promise.all([api("/api/meta"), api("/api/profiles")]);
   $("stats").textContent = `${meta.countries} pays · ${meta.documents} documents · ${meta.users} profils`;
+  state.publicDemo = meta.public_demo;
   $("eng-postgresql").disabled = !meta.engines.includes("postgresql");
   $("eng-postgresql").title = meta.engines.includes("postgresql") ? "" : "Lancer avec --dsn pour activer PostgreSQL";
   $("eng-local").addEventListener("click", () => setEngine("local"));
