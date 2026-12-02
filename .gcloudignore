@@ -22,3 +22,10 @@ README.md
 CLAUDE.md
 manifest.json
 *.zip
+
+# Lab multi-pays : inutile dans l image de l interface
+site
+site/**
+.local
+.local/**
+.vscode

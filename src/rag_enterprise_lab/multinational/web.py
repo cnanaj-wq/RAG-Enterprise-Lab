@@ -11,13 +11,16 @@ Identités simulées (sélection de profil) : ce n'est pas une authentification.
 from __future__ import annotations
 
 import os
+import re
+import threading
 import time
 import uuid
+from collections import deque
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Protocol
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
@@ -73,6 +76,31 @@ OUTCOME_LABELS: dict[Outcome, tuple[str, str]] = {
 
 class Engine(Protocol):
     def ask(self, user: LabUser, question: str, *, top_k: int = 4) -> GovernedAnswer: ...
+
+
+_SESSION_RE = re.compile(r"^[A-Za-z0-9-]{16,64}$")
+
+
+class RateLimiter:
+    """Fenêtre glissante en mémoire : N requêtes par minute et par client."""
+
+    def __init__(self, per_minute: int) -> None:
+        self.per_minute = per_minute
+        self._hits: dict[str, deque[float]] = {}
+        self._lock = threading.Lock()
+
+    def allow(self, key: str) -> bool:
+        now = time.monotonic()
+        with self._lock:
+            hits = self._hits.setdefault(key, deque())
+            while hits and now - hits[0] > 60:
+                hits.popleft()
+            if len(hits) >= self.per_minute:
+                return False
+            hits.append(now)
+            if len(self._hits) > 10_000:  # borne mémoire
+                self._hits.clear()
+            return True
 
 
 class AskRequest(BaseModel):
@@ -155,7 +183,19 @@ def create_app(
     dataset: LabDataset | None = None,
     dsn: str | None = None,
     audit_log: AuditLog | None = None,
+    public_demo: bool = False,
+    rate_per_minute: int = 30,
 ) -> FastAPI:
+    """``public_demo`` : démo exposée sur Internet.
+
+    - chaque visiteur a un identifiant de session (en-tête ``X-Demo-Session``) ;
+    - le journal d'audit ne montre que les questions de cette session ;
+    - limite de débit par adresse IP ;
+    - moteur local uniquement (aucune base, aucune clé).
+    """
+    if public_demo:
+        dsn = None
+    limiter = RateLimiter(rate_per_minute) if public_demo else None
     dataset = dataset or generate_lab_dataset(DEFAULT_SEED)
     audit: AuditLog = audit_log or (PostgresAuditLog(dsn) if dsn else MemoryAuditLog())
     engines: dict[str, Engine] = {"local": GovernedIndex(dataset)}
@@ -177,12 +217,29 @@ def create_app(
             raise HTTPException(status_code=400, detail=f"Moteur indisponible : {name}")
         return engines[name]
 
+    def guard(request: Request, session: str | None) -> str | None:
+        """Démo publique : session obligatoire et limite de débit."""
+        if not public_demo:
+            return session if session and _SESSION_RE.match(session) else None
+        if not session or not _SESSION_RE.match(session):
+            raise HTTPException(status_code=400, detail="Session de démo manquante.")
+        forwarded = request.headers.get("x-forwarded-for", "")
+        client = forwarded.split(",")[0].strip() or (
+            request.client.host if request.client else "inconnu"
+        )
+        assert limiter is not None
+        if not limiter.allow(client):
+            raise HTTPException(status_code=429,
+                                detail="Trop de requêtes : réessayez dans une minute.")
+        return session
+
     def run(engine: Engine, user: LabUser, question: str,
-            batch_id: str | None = None) -> dict[str, Any]:
+            batch_id: str | None = None, session_id: str | None = None) -> dict[str, Any]:
         start = time.perf_counter()
         answer = engine.ask(user, question)
         elapsed_ms = (time.perf_counter() - start) * 1000
-        event = build_event(user, question, answer, elapsed_ms, batch_id=batch_id)
+        event = build_event(user, question, answer, elapsed_ms, batch_id=batch_id,
+                            session_id=session_id)
         try:
             audit.record(event)  # pas de réponse sans trace
         except AuditUnavailableError as exc:
@@ -204,6 +261,7 @@ def create_app(
             "maison": MAISON_NAME,
             "engines": list(engines),
             "audit_backend": audit.backend,
+            "public_demo": public_demo,
             "documents": len(dataset.documents),
             "users": len(dataset.users),
             "countries": len(COUNTRY_BY_CODE),
@@ -220,33 +278,42 @@ def create_app(
         }
 
     @app.post("/api/ask")
-    def ask(request: AskRequest) -> dict[str, Any]:
+    def ask(request: AskRequest, http: Request,
+            x_demo_session: str | None = Header(default=None)) -> dict[str, Any]:
+        session = guard(http, x_demo_session)
         user = get_user(request.user_id)
-        payload = run(get_engine(request.engine), user, request.question)
+        payload = run(get_engine(request.engine), user, request.question, session_id=session)
         payload["profile"] = profile_payload(user)
         return payload
 
     @app.post("/api/compare")
-    def compare(request: CompareRequest) -> dict[str, Any]:
+    def compare(request: CompareRequest, http: Request,
+                x_demo_session: str | None = Header(default=None)) -> dict[str, Any]:
+        session = guard(http, x_demo_session)
         engine = get_engine(request.engine)
         batch_id = str(uuid.uuid4())
         rows = []
         for user_id in (FEATURED_PROFILE, *COUNTRY_PROFILES, *CONTROL_PROFILES):
             user = dataset.user(user_id)
             rows.append({"profile": profile_payload(user),
-                         **run(engine, user, request.question, batch_id)})
+                         **run(engine, user, request.question, batch_id, session)})
         return {"question": request.question, "engine": request.engine, "rows": rows,
                 "batch_id": batch_id}
 
     @app.get("/api/audit")
-    def audit_journal(viewer: str, actor_id: str | None = None, outcome: str | None = None,
-                      limit: int = 200) -> dict[str, Any]:
+    def audit_journal(http: Request, viewer: str, actor_id: str | None = None,
+                      outcome: str | None = None, limit: int = 200,
+                      x_demo_session: str | None = Header(default=None)) -> dict[str, Any]:
+        session = guard(http, x_demo_session)
         reader = get_user(viewer)
         if not can_read_audit(reader):
             raise HTTPException(status_code=403, detail=RESTRICTED_MESSAGE)
+        # Démo publique : un visiteur ne voit que ses propres questions.
         events = audit.recent(max(1, min(limit, 1000)), actor_id=actor_id or None,
-                              outcome=outcome or None)
+                              outcome=outcome or None,
+                              session_id=session if public_demo else None)
         return {
+            "public_demo": public_demo,
             "backend": audit.backend,
             "summary": summarize(events),
             "events": [asdict(e) for e in events],
@@ -256,5 +323,13 @@ def create_app(
 
 
 def app_from_env() -> FastAPI:
-    """Point d'entrée uvicorn : ``RAG_LAB_PG_DSN`` active le moteur PostgreSQL."""
-    return create_app(dsn=os.environ.get("RAG_LAB_PG_DSN") or None)
+    """Point d'entrée uvicorn.
+
+    - ``RAG_LAB_PG_DSN`` : active le moteur PostgreSQL ;
+    - ``RAG_LAB_PUBLIC_DEMO=1`` : mode démo publique (Cloud Run).
+    """
+    return create_app(
+        dsn=os.environ.get("RAG_LAB_PG_DSN") or None,
+        public_demo=os.environ.get("RAG_LAB_PUBLIC_DEMO") == "1",
+        rate_per_minute=int(os.environ.get("RAG_LAB_RATE_PER_MINUTE", "30")),
+    )
