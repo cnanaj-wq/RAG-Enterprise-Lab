@@ -141,6 +141,21 @@
   .facts span { font-size: 12px; opacity: .75; }
   .hero-box .btn { border-color: var(--t-accent); background: var(--t-accent); color: var(--t-on-accent); justify-self: start; }
 
+  /* Fenêtre de contact (un lien mailto seul ne fait rien sans logiciel de messagerie) */
+  .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(20,20,20,.45); backdrop-filter: blur(3px); animation: fade .2s; }
+  .modal[hidden] { display: none; }
+  .sheet { width: min(440px, 100%); background: var(--surface); border-radius: 16px; padding: 24px; box-shadow: 0 30px 80px rgba(0,0,0,.25); animation: swap .25s; }
+  .sheet h3 { margin: 0 0 4px; font: 700 20px/1.2 var(--sans); }
+  .sheet p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+  .mail { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 12px; font: 600 15px/1.2 var(--sans); background: var(--bg); }
+  .mail span { flex: 1; overflow-wrap: anywhere; }
+  .sheet .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .sbtn { display: inline-flex; justify-content: center; align-items: center; gap: 6px; padding: 10px 12px; border-radius: 10px; font-weight: 600; font-size: 13.5px; text-decoration: none; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .sbtn:hover { border-color: var(--ink); }
+  .sbtn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .close { float: right; border: 0; background: transparent; font-size: 22px; line-height: 1; cursor: pointer; color: var(--muted); }
+  .copied { font-size: 12.5px; color: #2E7D52; min-height: 18px; margin-top: 8px; }
+  @keyframes fade { from { opacity: 0; } }
   @keyframes spin { to { --angle: 360deg; } }
   @keyframes spin2 { to { transform: rotate(360deg); } }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(46,158,98,.5); } 70% { box-shadow: 0 0 0 7px rgba(46,158,98,0); } 100% { box-shadow: 0 0 0 0 rgba(46,158,98,0); } }
@@ -156,7 +171,7 @@
     <div class="who"><b>Cédric Nana</b><span>Labs<span class="long"> · IA, data &amp; pilotage de la performance</span></span></div>
     <div class="spacer"></div>
     <a class="hlink hide-sm" href="https://cnanaj-wq.github.io/RAG-Enterprise-Lab/">Vitrine &amp; vidéo</a>
-    <a class="hlink" href="mailto:contact@cedricnana.fr?subject=Labs%20%E2%80%94%20%C3%A9change">Contact</a>
+    <a class="hlink" href="mailto:contact@cedricnana.fr" data-contact="Labs — échange">Contact</a>
   </div>
 </header>
 
@@ -164,12 +179,26 @@
   <aside class="rail" aria-label="Labs">
     <div class="eyebrow">Démonstrateurs</div>
     <h1>Mes labs</h1>
-    <p class="intro">Des cas d'usage d'entreprise, construits de bout en bout pour être testés, pas seulement décrits. Chaque lab a son propre univers graphique, comme chez un client.</p>
+    <p class="intro">Des cas d'usage d'entreprise, construits de bout en bout pour être testés.<br>Chaque lab a sa propre charte graphique, comme chez un client.</p>
     <div class="themes" id="themes" role="tablist" aria-label="Rubriques"></div>
     <div id="list"></div>
   </aside>
 
   <main class="stage" id="stage" aria-live="polite"></main>
+</div>
+
+<div class="modal" id="contact" role="dialog" aria-modal="true" aria-labelledby="contact-title" hidden>
+  <div class="sheet">
+    <button class="close" type="button" id="contact-close" aria-label="Fermer">×</button>
+    <h3 id="contact-title">Me contacter</h3>
+    <p id="contact-subject">Un cas d'usage à éprouver, une démo à organiser : écrivez-moi.</p>
+    <div class="mail"><span id="contact-mail">contact@cedricnana.fr</span><button class="sbtn" type="button" id="contact-copy">Copier</button></div>
+    <div class="row2">
+      <a class="sbtn primary" id="contact-mailto" href="mailto:contact@cedricnana.fr">✉️ Écrire un e-mail</a>
+      <a class="sbtn" id="contact-gmail" href="#" target="_blank" rel="noopener">Ouvrir dans Gmail</a>
+    </div>
+    <div class="copied" id="contact-copied" aria-live="polite"></div>
+  </div>
 </div>
 
 <script>
@@ -218,7 +247,7 @@ const LABS = [
     tip: "À essayer : choisissez Marc Lapaul (France + Suisse), puis la question « marge distributeur prévue par l'avenant en Suisse ».",
     demo: "/maison-nova/",
     links: [
-      { label: "▶ Vidéo · 1 min 35", href: "https://cnanaj-wq.github.io/RAG-Enterprise-Lab/#demo" },
+      { label: "▶ Vidéo · 1 min 45", href: "https://cnanaj-wq.github.io/RAG-Enterprise-Lab/#demo" },
       { label: "Code", href: "https://github.com/cnanaj-wq/RAG-Enterprise-Lab" },
     ],
   },
@@ -363,13 +392,13 @@ function demoBlock(lab) {
       <h3>Démo présentée en visio</h3>
       <p>Ce lab s'appuie sur une base PostgreSQL et des modèles d'IA sous clé : il est présenté en direct, sur demande.</p>
       ${lab.facts ? `<div class="facts">${lab.facts.map((f) => `<div><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div>`).join("")}</div>` : ""}
-      <a class="btn" href="mailto:contact@cedricnana.fr?subject=${encodeURIComponent("Démo — " + lab.heading)}">✉️ Demander une démo</a>
+      <a class="btn" href="mailto:contact@cedricnana.fr" data-contact="${esc("Démo — " + lab.heading)}">✉️ Demander une démo</a>
     </div>`;
   }
   return `<div class="hero-box">
     <h3>Fiche en préparation</h3>
     <p>La présentation détaillée de ce lab arrive bientôt. Vous voulez en parler dès maintenant ?</p>
-    <a class="btn" href="mailto:contact@cedricnana.fr?subject=${encodeURIComponent("Lab — " + lab.heading)}">✉️ Échanger sur ce lab</a>
+    <a class="btn" href="mailto:contact@cedricnana.fr" data-contact="${esc("Lab — " + lab.heading)}">✉️ Échanger sur ce lab</a>
   </div>`;
 }
 
@@ -409,6 +438,36 @@ function select(id) {
   if (frame) frame.addEventListener("load", () => $("loading").classList.add("done"));
   $("stage").scrollTop = 0;
 }
+
+// --- Contact -------------------------------------------------------------------
+const EMAIL = "contact@cedricnana.fr";
+function openContact(subject) {
+  const subj = subject || "Labs — échange";
+  $("contact-subject").textContent = subject ? `Objet : ${subj}` : "Un cas d'usage à éprouver, une démo à organiser : écrivez-moi.";
+  $("contact-mailto").href = `mailto:${EMAIL}?subject=${encodeURIComponent(subj)}`;
+  $("contact-gmail").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(subj)}`;
+  $("contact-copied").textContent = "";
+  $("contact").hidden = false;
+  $("contact-copy").focus();
+}
+function closeContact() { $("contact").hidden = true; }
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-contact]");
+  if (!a) return;
+  e.preventDefault();
+  openContact(a.dataset.contact === "Labs — échange" ? "" : a.dataset.contact);
+});
+$("contact-close").addEventListener("click", closeContact);
+$("contact").addEventListener("click", (e) => { if (e.target.id === "contact") closeContact(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("contact").hidden) closeContact(); });
+$("contact-copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(EMAIL); $("contact-copied").textContent = "Adresse copiée."; }
+  catch (err) {
+    const r = document.createRange(); r.selectNodeContents($("contact-mail"));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    $("contact-copied").textContent = "Adresse sélectionnée : Ctrl+C pour la copier.";
+  }
+});
 
 renderThemes();
 const fromHash = (location.hash || "").slice(1);
